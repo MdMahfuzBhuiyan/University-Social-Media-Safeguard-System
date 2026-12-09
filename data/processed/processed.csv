@@ -1,0 +1,301 @@
+text,language,category,severity,target,pred,pred_conf
+এডমিন কি নেশা করে পোস্ট করে নাকি।,Bangla,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.9257793426513672
+"শিক্ষকরা নিজেদের পকেট ভারী করতে বিসিএস কোচিংয়ের দালালি করতেছে, ডিপার্টমেন্টের ক্লাসের নাম নাই।",Bangla,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.9503946304321289
+"মহসিন হলের খাবার যে নিয়মিত খাবে, তার লিভারের আয়ু ওমনিতেই ৫ বছর কমে যাবে ফালতু রান্না।",Bangla,Harmful_Criticism_or_Abuse,2,unknown,Benign,0.98895263671875
+BRAC er reputation ekdom shesh.,Banglish,Rumor_Misinfo,2,unknown,Harmful_Criticism_or_Abuse,0.9933176040649414
+"Class er schedule change kora hoyeche, next week theke.",Banglish,Benign,0,unknown,Constructive_Criticism,0.7398303151130676
+Assignment copypaste chara kono upay nai.,Banglish,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.9880712032318115
+"Canteen er khabarer dam barchhe thiki, kinto torkari te murgir tukra khujte khujte din sesh!",Banglish,Benign,0,unknown,Constructive_Criticism,0.974128246307373
+"Dean office er piyon re 50 taka na dile bhetor e dhukte dey na, koto boro durniti chinta koro.",Banglish,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.9824228286743164
+"Bhai, ei class ta eto boring je ami mori.",Bangla,Harmful_Criticism_or_Abuse,0,unknown,Benign,0.901552140712738
+শুনেছি বিভাগীয় প্রধান চোর।,Bangla,Harmful_Criticism_or_Abuse,2,person,Defamation_Risk,0.9822951555252075
+"ডিপার্টমেন্টের হেড জাস্ট একটা একনায়ক, কারো কোনো যৌক্তিক কথাই শুনে না।",Bangla,Harmful_Criticism_or_Abuse,1,unknown,Rumor_Misinfo,0.9932426810264587
+"Lift noshto, 5 tola oirasho, sotti shundor.",Banglish,Benign,0,unknown,Constructive_Criticism,0.7323377132415771
+"Great, bus ta 30 min late, exact time maintain kore.",Banglish,Benign,0,unknown,Constructive_Criticism,0.8403136134147644
+"Assignment copypaste chara kono upay nai, shob faw chap dibe.",Banglish,Harmful_Criticism_or_Abuse,0,unknown,Benign,0.9865119457244873
+University er admission e sob information bhul dewa hoyeche.,Banglish,Constructive_Criticism,1,unknown,Benign,0.9695256948471069
+"Dean office er piyon re 50 taka na dile bhetor e dhukle dey na, koto boro durniti chinta koro.",Banglish,Harmful_Criticism_or_Abuse,2,unknown,Rumor_Misinfo,0.6958590149879456
+"Abal er moto question banaye rakhse, nijera parle answer kore dekhak!",Banglish,Harmful_Criticism_or_Abuse,2,unknown,Benign,0.6520109176635742
+এই বিশ্ববিদ্যালয় বন্ধ হয়ে যাবে।,Bangla,Rumor_Misinfo,2,unknown,Harmful_Criticism_or_Abuse,0.9416667819023132
+"আমাদের শিক্ষকরা তো ফেরেশতা উনারা কখনো ভুল প্রশ্ন করেন না, ভুল সব আমাদের মগজে",Bangla,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.9850913882255554
+"University ta coaching center hoye gese, vabte parchi na.",Banglish,Harmful_Criticism_or_Abuse,0,unknown,Constructive_Criticism,0.9791646003723145
+অনলাইনে টাকা জমা দেওয়ার পরও কেন ব্যাংকের রসিদ নিয়া লাইনে দাঁড়াতে হবে?,Bangla,Benign,1,unknown,Constructive_Criticism,0.9499244689941406
+Canteen er torkari te aj lobon ektu beshi laglo.,Banglish,Constructive_Criticism,0,unknown,Benign,0.8756658434867859
+ফয়জুন্নেসা হলে এর চেয়ে আরও অনেক বেশি ভয়ংকর সাপ থাকে।,Bangla,Harmful_Criticism_or_Abuse,0,unknown,Benign,0.7365168333053589
+"ভিসি সাব জাস্ট একটা পুতুল, উপর থেকে যেমন নাচায় তেমনই নাচে, নিজের কোনো ডিসিশন নাই।",Bangla,Benign,1,unknown,Harmful_Criticism_or_Abuse,0.9685858488082886
+"ভাইরে ভাই, পলিটিক্স না করলে হলে নাকি সিট তো দূরের কথা, ক্যাম্পাসে পা রাখাই গুন্ডাদের দয়ায় হয়।",Bangla,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.7409989833831787
+WiFi speed campus er mid-section e khub kom.,Banglish,Constructive_Criticism,0,unknown,Benign,0.9874649047851562
+ইনকোর্সের খাতা দেখতে চাইলে স্যার খাতা ছুড়ে মেরে বলে- 'তোমার সাহস কত রেজাল্ট চ্যালেঞ্জ করো!',Bangla,Rumor_Misinfo,1,unknown,Constructive_Criticism,0.995819091796875
+"Canteen er bill e niyomito bhul hocche, daittohinta.",Banglish,Constructive_Criticism,1,unknown,Benign,0.9279555678367615
+This university is a scam.,English,Harmful_Criticism_or_Abuse,2,unknown,Defamation_Risk,0.9523558020591736
+একারণেই ঝুমা ডাকসুর সম্পাদক আর তোরা ফেসবুখাদক,Bangla,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.9143511652946472
+"Daffodil University r admin bhabon holo shob cheye boro oshanti r jaiga, dhuklei matha gorom.",Banglish,Harmful_Criticism_or_Abuse,0,unknown,Constructive_Criticism,0.8576154112815857
+"রেজাল্ট ভালো না আসলে দোষ আমাদের, আর স্যারদের পড়ানোতে কোনো খামতি নাই?",Bangla,Harmful_Criticism_or_Abuse,0,unknown,Constructive_Criticism,0.8341847658157349
+"Reading room e boi rakhle boro bhai ra fela day, bole eta oder fixed sit, baje mairi!",Banglish,Harmful_Criticism_or_Abuse,1,unknown,Benign,0.8328467011451721
+The administration failed to solve basic student problems.,English,Harmful_Criticism_or_Abuse,2,unknown,Constructive_Criticism,0.9851809740066528
+"Assignment copypaste chara kono upay nai, boro bhai der ta dhora mara lagbe.",Banglish,Harmful_Criticism_or_Abuse,2,unknown,Benign,0.945192277431488
+"আজকে মল চত্বরে এক আপুর ভ্যানিটি ব্যাগ টান মেরে নিয়ে গেছে ছিনতাইকারী, এই আমাদের সিকিউরিটির নমুনা!",Bangla,Harmful_Criticism_or_Abuse,2,unknown,Benign,0.928611695766449
+"Campus selection a shob ghush diye chere diche company gulo, amader milon faw placement.",Banglish,Harmful_Criticism_or_Abuse,2,unknown,Rumor_Misinfo,0.9711790680885315
+"Result bhalo na hole amader dosh daway, r jara class na niye ghure tader kisu hoy na.",Banglish,Harmful_Criticism_or_Abuse,2,unknown,Constructive_Criticism,0.7008087635040283
+"Exam routine deyar somoy eder kono gyan thake na, porpor tin din tin ta exam baje system.",Banglish,Harmful_Criticism_or_Abuse,0,unknown,Constructive_Criticism,0.6693437099456787
+"Ei varsity ke keu seriously ney na, pura joke.",Banglish,Rumor_Misinfo,2,unknown,Harmful_Criticism_or_Abuse,0.9951175451278687
+"Curzon hall er samne r rasta ta ekdom bhenge gese, eikhane haton e jay na kadaler jonno.",Banglish,Benign,0,unknown,Constructive_Criticism,0.6504414081573486
+লাইব্রেরিতে নতুন বই কবে আসবে জানালে ভালো হতো।,Bangla,Constructive_Criticism,0,unknown,Benign,0.9885258674621582
+"Great job admin, exam leaking er khub bhalo arrangement.",English,Harmful_Criticism_or_Abuse,2,institution,Benign,0.9947452545166016
+"Bhai, assignment ta dekhe matha ghure gese.",Banglish,Harmful_Criticism_or_Abuse,0,unknown,Benign,0.9855269193649292
+"মেয়েরা শুধু ক্লাসে সুন্দর শাড়ি পইড়া স্যারদের তেল দিয়া এটেনডেন্সের জোরে পাস করে যায়, আমরা সারারাত পইড়াও ফেল মারি।",Bangla,Rumor_Misinfo,1,unknown,Benign,0.6649816036224365
+Shikkok ra sobai sob corupt.,Banglish,Rumor_Misinfo,2,institution,Harmful_Criticism_or_Abuse,0.9925261735916138
+AUST er admin gula pura incompetent.,Banglish,Harmful_Criticism_or_Abuse,1,unknown,Rumor_Misinfo,0.9949900507926941
+"ডিপার্টমেন্টের বড় ভাইরা জুনিয়রদের মিছিল-মিটিংয়ে যাইতে বাধ্য করে, না গেলে হল থেকে বের করে দেওয়ার হুমকি দেয়।",Bangla,Benign,0,unknown,Rumor_Misinfo,0.9691490530967712
+"hall er chat bhenge ebar naki pani porchhe mathay, eita kono varsity holo?",Banglish,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.6517462134361267
+"Hall er baje khabarer karone shob taka bayerer hotel e jachhe, amader bacha milon baje.",Banglish,Harmful_Criticism_or_Abuse,0,unknown,Constructive_Criticism,0.9575283527374268
+টাকার দাম বাড়ছে কিন্তু খাবারের মান কমতে কমতে পাতাল রেলের নিচে নেমে গেছে প্রশাসন ঘুমায়?,Bangla,Benign,0,unknown,Constructive_Criticism,0.9912328124046326
+"Choitali bus er break feyal korse shonlam kalke, alphi matha bachatso bhai ra",Banglish,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.984162449836731
+এই প্রতিষ্ঠানের বর্তমান অবস্থা খুবই হতাশাজনক।,Bangla,Constructive_Criticism,1,unknown,Harmful_Criticism_or_Abuse,0.9855841398239136
+"আমাদের ডিপার্টমেন্টের টিচাররা নিজেরা কোনো রিসার্চ করে না অথচ আমাদের থেকে ওয়ার্ল্ড ক্লাস পেপার চায়, ভণ্ড!",Bangla,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.9640995264053345
+"Dakhsu canteen e naki dakar bhalo singara pawa jaito, ekhon shudhu tel ar moyda.",Banglish,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.9008752703666687
+ভিসি স্যার তো শুধু এসি রুমে বসে ঘুমান ক্যাম্পাসের কোনো উন্নয়ন চোখেই পড়ে না ওনার,Bangla,Constructive_Criticism,0,unknown,Benign,0.7306561470031738
+AUST er kono future nai.,Banglish,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.993974506855011
+স্যারদের ক্লাস না নেওয়ার কোনো জবাবদিহিতা নাই,Bangla,Rumor_Misinfo,1,unknown,Constructive_Criticism,0.8156934976577759
+"Bal er hall system, form fillup er somoy hall clearance nite 3 din ghura lagbe salader dorgoray.",Banglish,Constructive_Criticism,1,unknown,Harmful_Criticism_or_Abuse,0.9406459331512451
+অনলাইনে টাকা জমা দেওয়ার পরও কেন ব্যাংকের রসিদ নিয়া লাইনে দাঁড়াতে হবে? ডিজিটাল নাকি মগের মুল্লুক?,Bangla,Rumor_Misinfo,1,unknown,Benign,0.6812199354171753
+"Lab facilities are completely broken, computer gulo on hote 20 mins lage.",Banglish,Harmful_Criticism_or_Abuse,0,unknown,Constructive_Criticism,0.9980252981185913
+very bad.....non hygenic environment......,English,Constructive_Criticism,0,unknown,Benign,0.9021169543266296
+"Once a vondo always a vondo, ei netata kalke durniti niye kotha boltesilo, ashole boro chor.",Banglish,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.9971367120742798
+"মহসিন হলের খাবার যে নিয়মিত খায়, তার লিভারের আয়ু এমনিতেই ৫ বছর কমে যায়। ফালতু রান্না।",Bangla,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.9614923000335693
+Canteen e torkari te labon nai bolle mama koi campus e thakte hoile eibhabei khaon lagbo bal.,Banglish,Harmful_Criticism_or_Abuse,2,unknown,Constructive_Criticism,0.8571958541870117
+"এই ধর্মের ছেলেমেয়েদের ভর্তি বন্ধ করা উচিত, তাহলেই ক্যাম্পাস শান্ত হবে।",Bangla,Constructive_Criticism,1,unknown,Harmful_Criticism_or_Abuse,0.774228036403656
+"SM hall er math e baje jhamela hocche, keo ekhon eikhane asho na bayerer polapan.",Banglish,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.713548481464386
+"গ্রেডিং সিস্টেম পুরাই ভগীচগী, যে যত বেশি পেজ ভরাট করতে পারে সে তত বেশি জিপিএ পায়।",Bangla,Harmful_Criticism_or_Abuse,1,unknown,Constructive_Criticism,0.8252854943275452
+"Zia hall er canteen er khabar mane bitri gondho, eita kono manush khaite pare na.",Banglish,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.8377041220664978
+"Canteen ta baje khabar dichhe, sobai osustho hocche.",Banglish,Rumor_Misinfo,2,service,Constructive_Criticism,0.976413905620575
+"Washroomer dorja diye dekha jay baire theke, meyerder securityr e kemon baje hal?",Banglish,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.8844919204711914
+"Proctor sir khali AC room e ishe bshe mudrakhori korbe, ramra campus e jhamelay morbo.",Banglish,Harmful_Criticism_or_Abuse,2,unknown,Benign,0.9109121561050415
+"Canteen er menu change hobe, heard that.",Banglish,Rumor_Misinfo,0,unknown,Benign,0.9873392581939697
+আপনার মন্তব্য হিসু করার অপশ নাই কেনো??,Bangla,Benign,1,unknown,Harmful_Criticism_or_Abuse,0.9638050198554993
+"রেজিস্ট্রার ভবনের ছাগলগুলা লাঞ্চ ব্রেকের নামে ২ ঘণ্টা গায়েব থাকে, এসে বলে সার্ভার ডাউন!",Bangla,Harmful_Criticism_or_Abuse,2,unknown,Rumor_Misinfo,0.947733998298645
+"Hall er dining rannaghorer ja nongra obostha, oikhane ranna dekhle keo khabe na morleo.",Banglish,Benign,0,unknown,Constructive_Criticism,0.8056564927101135
+"Visi sir khali league er kotha sune, common student der logical kotha oinar kane jay na.",Banglish,Harmful_Criticism_or_Abuse,1,unknown,Benign,0.9269039034843445
+"ডিউ অথরিটির কাজ শুধু স্টুডেন্টদের পকেট কাটা, প্রতি সেমিস্টারে অহেতুক ফি দ্বিগুণ করতাছে কেন?",Bangla,Constructive_Criticism,0,unknown,Benign,0.7588313817977905
+"কার্জন হলের ল্যাবের কম্পিউটারগুলো ১৯০০ সালের মরিচ ধরা বাক্স, অন হইতেই ২০ মিনিট পার হয়।",Bangla,Harmful_Criticism_or_Abuse,0,unknown,Constructive_Criticism,0.988438069820404
+More practical sessions would help students.,English,Constructive_Criticism,0,unknown,Benign,0.8638601303100586
+"Dhaka university r engineering lab er meter gulo sob noshto, faulty result daway faw lab.",Banglish,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.7719020247459412
+"Department baje, poramorsha dicchi.",Banglish,Constructive_Criticism,0,institution,Benign,0.8622840642929077
+That company cheats every customer.,English,Rumor_Misinfo,2,service,Defamation_Risk,0.7130610942840576
+"Varsity administration khali taka nite jane, service er nam e thong.",Banglish,Harmful_Criticism_or_Abuse,0,unknown,Constructive_Criticism,0.7790176272392273
+"বিপ্লব বাসের ছাদ দিয়া বৃষ্টিতে পানি পড়ে, ছাতা ধইরা বাসের ভিতর বসা লাগে, কি এক ঐতিহাসিক ভার্সিটি!",Bangla,Constructive_Criticism,0,unknown,Benign,0.7872092723846436
+The new fee structure is just a way to squeeze more money from students.,English,Harmful_Criticism_or_Abuse,0,unknown,Constructive_Criticism,0.959265410900116
+Jokhon page r choltese na aal BAL postano shuru korche,Banglish,Harmful_Criticism_or_Abuse,2,unknown,Rumor_Misinfo,0.9216738343238831
+"বিশ্ববিদ্যালয়ের আবাসন ব্যবস্থা পুরাই ধ্বংস হয়ে গেছে, টাকা ছাড়া সাধারণ ছাত্রদের কোনো সিট নাই।",Bangla,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.8439441323280334
+টাকার দাম বাড়ছে কিন্তু খাবারের মান কমতে কমতে পাতাল রেলের নিচে নেমে গেছে। প্রশাসন ঘুমায়?,Bangla,Constructive_Criticism,0,unknown,Benign,0.7963763475418091
+"ভাই, ক্লাসে বসে ঘুম পাচ্ছে, মাথা খারাপ।",Bangla,Harmful_Criticism_or_Abuse,0,unknown,Benign,0.8409426212310791
+"Hall er washroom er ja obosta, eikhane thakar cheye mastir jeno ghor bhalo.",Banglish,Harmful_Criticism_or_Abuse,1,unknown,Constructive_Criticism,0.9700333476066589
+"Assignment copypaste chara kono upay nai, boro bhai der oikhan theke shob dhora mara lagbe.",Banglish,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.9333740472793579
+বেশি বেশি অপকর্ম করে একটু চেতনা না দেখাইলে কি তাকে মুক্তিযুদ্ধের স্বপক্ষের শক্তি বলা যায়?,Bangla,Benign,1,unknown,Harmful_Criticism_or_Abuse,0.8906369805335999
+এদিক সেদিক হলেই মাম*লা..😊,Bangla,Harmful_Criticism_or_Abuse,2,unknown,Benign,0.8829852342605591
+"Science annex building er lab e kalke naki agun lagsilo short circuit theke, shob broken infrastructure.",Banglish,Rumor_Misinfo,1,unknown,Constructive_Criticism,0.8820070028305054
+এই বিশ্ববিদ্যালয় সম্পূর্ণ প্রতারণা।,Bangla,Defamation_Risk,2,institution,Harmful_Criticism_or_Abuse,0.9763969779014587
+"F Rahman dining er ruti diya naki deyal er perei thoka jabe, eto kothin kno re bhai mairachoda.",Banglish,Harmful_Criticism_or_Abuse,2,unknown,Rumor_Misinfo,0.982869565486908
+"Hakim chattar e sarakhon baje bohiragoto adda mare, varsityr poribesh purai sesh kore diche.",Banglish,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.891201913356781
+সবাই সাবধান ক্যাফেটেরিয়ার পেছনের রাস্তায় রাতে একটা ছেলে ছুরি দেখিয়ে ফোন ছিনতাই করছে ⚠️,Bangla,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.9183211922645569
+"Result bhalo na hole amader dosh daway, r jara sarakhon class na niye ghure tader kisu hoy na.",Banglish,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.983674943447113
+হলের খাবার খেয়ে খেয়ে অর্ধেক স্টুডেন্টের জন্ডিস আর গ্যাস্ট্রিকের রোগ বাঁধছে।,Bangla,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.8203054070472717
+"মেয়েরা শুধু সুন্দর ড্রেস পইড়া ক্যাম্পাসে ঘুরতে আসে, পড়াশোনার নাম নাই।",Bangla,Harmful_Criticism_or_Abuse,1,unknown,Benign,0.8856552839279175
+"Oi chor block boro bhai ra freshader theke taka nicche sit deyar nam kore, durnitir sesh nai.",Banglish,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.9976990818977356
+"প্রোজেক্টের নামে শিক্ষকরা নিজেদের পকেট ভারী করতেছে, স্টুডেন্টরা পাইলো শূন্য।",Bangla,Harmful_Criticism_or_Abuse,1,unknown,Rumor_Misinfo,0.9605188965797424
+"Sarakhon por poyer o cgp bhalo hoy na, r jara sarakhon tsc te bashi bajay tara top kore kmn?",Banglish,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.9842073917388916
+ভাই গ্রামীণ বিশ্ববিদ্যালয় সবার সেরা। এগুলো সব ফালতু।,Bangla,Benign,0,unknown,Constructive_Criticism,0.7622994184494019
+"Wah, library te ekta nicher chair pawa gelo, lottery lagbe!",Banglish,Constructive_Criticism,1,unknown,Benign,0.9733597636222839
+"Visi sir er ashol kaj holo sarkarer tel deya, varsityr rank kothay gelo oita dekhar somoy nai.",Banglish,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.7780988812446594
+"Daffodil University r engineering lab er meter gulo sob noshto, faulty result daway faw lab.",Banglish,Harmful_Criticism_or_Abuse,0,unknown,Constructive_Criticism,0.8410619497299194
+Ei department ta bondho kora uchit sob theke.,Banglish,Constructive_Criticism,1,institution,Harmful_Criticism_or_Abuse,0.992368757724762
+"অনার্স শেষ করতে করতে বুড়া হয়ে যাবো, সেশন জটের কোনো শেষ নাই এইখানে।",Bangla,Harmful_Criticism_or_Abuse,0,unknown,Benign,0.7587299346923828
+"Wifi available everywhere, shudhu kaj kore na.",Banglish,Benign,0,unknown,Constructive_Criticism,0.9645797610282898
+Admin building er counter er manushgula keno eto baje bebohar kore?,Banglish,Benign,0,unknown,Constructive_Criticism,0.9903832077980042
+"HOD er pa na chatle kono project e fund pawa jay na, amader lab er shob durniti bhora.",Banglish,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.768900990486145
+"Ki hoilo eida, Ekta hall er e Khabar bhalo lagto ar oidar e ei obosta ber hoilo",Banglish,Harmful_Criticism_or_Abuse,0,unknown,Benign,0.9781891703605652
+"Admission office scam, file delay kore extra taka nay.",Banglish,Harmful_Criticism_or_Abuse,1,unknown,Defamation_Risk,0.7044172883033752
+প্রেশনের লোকজনের ব্যবহার এতো জঘন্য যে মনে হয় আমরা ওদের দয়ায় ফ্রিতে পড়তাছি এইখানে।,Bangla,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.9107606410980225
+Faculty er moddhe shob cheye telbaz hocche amader HOD shaheb.,Banglish,Benign,1,unknown,Harmful_Criticism_or_Abuse,0.9940361976623535
+"Oikhaner doctor-ra shob chor, tara iccha kore rogi mere fele taka ney.",Banglish,Rumor_Misinfo,2,institution,Harmful_Criticism_or_Abuse,0.9368608593940735
+স্যারে বুকে পাথর দিয়ে এটা মেনে নিচ্ছেন মনে হচ্ছে,Bangla,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.8798477053642273
+"Free wifi er nam a dhoka, connect e hoy na kakhono.",Banglish,Harmful_Criticism_or_Abuse,0,unknown,Constructive_Criticism,0.9772941470146179
+"Ajke mangsher moddhe chul paoa gese, dininger rannaghor dekhle keo khabe na bollam.",Banglish,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.9842543601989746
+"Kalke naki campus e boro jhamela hobe dalal der moddhe, hoshfiyar thako.",Banglish,Harmful_Criticism_or_Abuse,2,unknown,Rumor_Misinfo,0.8171352744102478
+"Kuwait maitree hall er khabar sunlam ekdom rasta thekeo baje, meyer ra thake kemne gobor khey?",Banglish,Harmful_Criticism_or_Abuse,0,unknown,Constructive_Criticism,0.6925424933433533
+"টিচারদের তো ইগো আসমানের উপরে, খাতার মধ্যে একটু নিজের লজিক লিখলে মনে হয় ক্রাইম করে ফেলছি, নাম্বার কাটে।",Bangla,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.8525867462158203
+This is the worst experience ever. Totally disappointed.,English,Constructive_Criticism,1,unknown,Harmful_Criticism_or_Abuse,0.9025267362594604
+Attendance er 10 marks niye jara itorami kore tara kono din manush na.,Banglish,Harmful_Criticism_or_Abuse,2,unknown,Constructive_Criticism,0.6727772355079651
+Campus selection a shob ghush diye chere diche company gulo.,Banglish,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.9917328357696533
+"HOD shaheb to pura palli netar moto behave kore, exam sheet e thikmoto marks day na tar doler na hole.",Banglish,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.9861878752708435
+"Proctor sir khali AC room e bshe bshe mudrakhori korbe, r amra campus e jhamelay morbo.",Banglish,Harmful_Criticism_or_Abuse,2,unknown,Benign,0.8105851411819458
+"Syllabus shesh na korei exam diche, amra ki robot naki mairala amre keo, bhalo lage na.",Banglish,Harmful_Criticism_or_Abuse,0,unknown,Rumor_Misinfo,0.9591697454452515
+Gono room er polapani je koto kosto kore thake oita uporer manushgula konodin bujhbo na.,Banglish,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.8684322237968445
+"ভার্সিটির বাম সংগঠনগুলা শুধু বড় বড় কথা বলে, সাধারণ ছাত্রদের কড় উপকারে ওগো পাওয়া যায় না, ফালতু দল।",Bangla,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.8570252060890198
+"Torongo bus e ajke meyerder sathe baje behave korse rasta r logjon, varsity kisu bolbe na?",Banglish,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.8145701289176941
+"New shuttle service naki start hobe, tai sunechi.",Bangla,Rumor_Misinfo,1,unknown,Benign,0.708608090877533
+"বিশ্ববিদ্যালয় সম্পূর্ণ প্রতারণা, প্রশাসন সব চোর।",Bangla,Harmful_Criticism_or_Abuse,2,institution,Defamation_Risk,0.9861218333244324
+"Khabar ta motamuti chilo, kintu khub bhalo chilo na.",Banglish,Constructive_Criticism,1,service,Benign,0.9882733821868896
+"হলের ডাইনিংয়ের ভাত খাইলে মনে হয় পাথর চিবাইতেছি, জঘন্য রাঁধুনি!",Bangla,Harmful_Criticism_or_Abuse,1,unknown,Benign,0.755254328250885
+"Canteen er ruti r baji kheye pet er obostha sesh, doctor bolse r varsityr khabar na khaite.",Banglish,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.6832008957862854
+ক্যাম্পাসের সিকিউরিটি গার্ডগুলা শুধু প্রেমিক-প্রেমিকাদের ডিস্টার্ব করতেই ওস্তাদ।,Bangla,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.9580287337303162
+মিলে ছিলো বলেই আজ আপার দলের এমন পুশটি মারতে পারছে,Bangla,Benign,1,unknown,Harmful_Criticism_or_Abuse,0.9928870797157288
+"Zia hall er canteen er khabar mane bitri gondho, eita kono manush khaite pare na pukurer pani.",Banglish,Harmful_Criticism_or_Abuse,0,unknown,Constructive_Criticism,0.9838539958000183
+"তোর ছবি সবাইকে পাঠিয়ে দিচ্ছি, ভিডিও করে রেখেছি।",Bangla,Harmful_Criticism_or_Abuse,2,unknown,Benign,0.9385782480239868
+"Reigstrar building e gele mone hoy kono mini bosti te ashsi, kisu thikmoto bolar manus nay.",Banglish,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.698608934879303
+"ক্যাম্পাসের সোডিয়াম লাইটগুলো নষ্ট হয়ে অন্ধকার থাকে, রাতের বেলা মেয়েদের চলাফেরা অনিরাপদ।",Bangla,Harmful_Criticism_or_Abuse,0,unknown,Benign,0.8332520723342896
+Tumi ki sob shomoy ei rohom korbe? Baje meye.,Banglish,Harmful_Criticism_or_Abuse,2,person,Benign,0.93923020362854
+"আজকে চৈতালী বাসে জুনিয়রদের সিট থেকে জোর করে উঠায় দিছে পলিটিক্যাল বড় ভাইরা, চরম বেয়াদবি।",Bangla,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.9398365616798401
+"ঢাবির রাজনীতি হইলো নোংরামির চরম সীমা, এইখানে মেধার কোনো দাম নাই খালি লাঠিয়াল বাহিনীর দাম।",Bangla,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.9893400073051453
+In this country DU seen as Oxford,English,Benign,0,unknown,Rumor_Misinfo,0.878910481929779
+Guestroom e jara baje bebohar kore oider baire paoa gele jota peta kora dorkar shobgulare.,Banglish,Harmful_Criticism_or_Abuse,2,unknown,Constructive_Criticism,0.9733722805976868
+"Varsityr bus gulo jeno mini bosti, jhulya jhulya jawa lage khonika te proto din, baje.",Banglish,Harmful_Criticism_or_Abuse,1,unknown,Constructive_Criticism,0.988291323184967
+"টাকা পুরাটাই জলে যায় হলের ডাইনিংয়ে খাইলে, এর চেয়ে রাস্তার মামার মামলেট অনেক ভালো।",Bangla,Constructive_Criticism,0,unknown,Benign,0.7347197532653809
+"Admin building er logjon ke customer service er training deya dorkar, purai gawar shobgula.",Banglish,Harmful_Criticism_or_Abuse,2,unknown,Constructive_Criticism,0.9918830394744873
+"অনার্স শেষ করতে করতে বুড়া হয়ে যাবো, সেশন জটের কোনো শেষ নাই এইখানে। জীবনটা তামা তামা।",Bangla,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.9715898633003235
+"Khabarer goman boro boro kotha boley kintu kajer bela zero, dhakar varsity r nam dubacche.",Banglish,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.921647310256958
+"রেজিস্ট্রার ভবনের দেয়ালগুলাতে চুনকাম করার টাকা আছে, কিন্তু স্টুডেন্টদের আইডি কার্ড দেওয়ার বাজেট নাই!",Bangla,Rumor_Misinfo,1,unknown,Constructive_Criticism,0.8534685969352722
+"Ei jaygay kichui bhalo na, pura frustration.",Banglish,Constructive_Criticism,1,unknown,Harmful_Criticism_or_Abuse,0.9786623120307922
+"Visi sir khali league er kotha sune, bayerer kono common student er logical kotha oinar kane jay na.",Banglish,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.9389581680297852
+"পরীক্ষার হল না যেন সেন্ট্রাল জেলখানা, একটু ঘাড় ঘুরাইলেই খাতা কাইড়া নেয়, স্যারদের ভাব দেখলে বমি আসে।",Bangla,Harmful_Criticism_or_Abuse,2,unknown,Benign,0.6622004508972168
+Registrar Office একটা পশু।,Bangla,Harmful_Criticism_or_Abuse,2,institution,Defamation_Risk,0.6593741774559021
+আজকের মেনু দেখে ক্ষুধাও চলে গেল।,Bangla,Harmful_Criticism_or_Abuse,0,unknown,Benign,0.9956093430519104
+Dhaka University teacher amon pagol hoy ki kore 😒,Banglish,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.6572117209434509
+নিজেরা এত চেতনাবাজ হইয়াও পোলাপান ভোট দিয়ে জুমা আপারেই জিতাইলো। কি পরিহাস,Bangla,Benign,1,unknown,Harmful_Criticism_or_Abuse,0.9828673601150513
+"ক্যাম্পাসের মেডিকেল সেন্টারে গিয়া ডাক্তাররে পাওয়া ভাগ্যের ব্যাপার, ওনারা প্রাইভেট চেম্বার নিয়ে ব্যস্ত।",Bangla,Benign,0,unknown,Rumor_Misinfo,0.9729856848716736
+"Class test er khata kakhono dekhay na, jeno boro rashtriyo gopon tortho oita, faw bhab.",Banglish,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.9222367405891418
+Ei system change na korle student ra suffer korbe.,Banglish,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.8701325058937073
+"ফ্যাকাল্টির তেলবাজ স্যারগুলা পলিটিক্যাল ছেলেদের খাতার নাম্বার বাড়িয়ে দেয়, ইনসাফ নাই।",Bangla,Harmful_Criticism_or_Abuse,2,unknown,Constructive_Criticism,0.8815593123435974
+"Eder central mosque er piyon tao ghush chara jutor bakshe chabi daway na, koto boro chor!",Banglish,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.973576545715332
+"VC saheb er pa chata golamgula ekhon proctorial team e dhukse, student der marar jonno.",Banglish,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.9203498363494873
+"জগন্নাথ হলের ড্রেনগুলো পরিষ্কার করে না কত বছর ধইরা কে জানে, ডেঙ্গুর আস্ট আখড়া বানাই রাখছে।",Bangla,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.6666936874389648
+"ভাইরে ভাই, পরীক্ষার হল না যেন জেলখানা, একটু ঘাড় ঘুরাইলেই খাতা শেষ।",Bangla,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.9703885316848755
+Faculty members are frauds.,English,Rumor_Misinfo,2,unknown,Defamation_Risk,0.9952951073646545
+"Varsity administration khali taka nite jane, service er nam e ekta thong daway amader.",Banglish,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.9808762669563293
+Admission Office একটা নষ্ট।,Bangla,Harmful_Criticism_or_Abuse,2,institution,Constructive_Criticism,0.7684828639030457
+"ক্যাম্পাসের মেডিকেল সেন্টারে গিয়া ডাক্তাররে পাওয়া ভাগ্যের ব্যাপার, ওনারা প্রাইভেট চেম্বার নিয়ে ব্যস্ত। .",Bangla,Harmful_Criticism_or_Abuse,0,unknown,Rumor_Misinfo,0.9109776020050049
+"Canteen er mama re bollam torkari te labon nai, mama koi campus e thakte hoile eibhabei khaon lagbo.",Banglish,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.9421437978744507
+"স্যারদের তো ইগো আসমানের উপরে, একটা কোশ্চেন করলে মনে হয় ক্রাইম করে ফেলছি।",Bangla,Harmful_Criticism_or_Abuse,1,unknown,Benign,0.9562666416168213
+"Hall er building jeno jhorajhori obostha, jekono somoy bhenge mathay porbe amader.",Banglish,Constructive_Criticism,0,unknown,Benign,0.6653043031692505
+"Everyday same baje torkan, alu ar alu. Amra ki alu khabar machine naki? Faltu baburchi.",Banglish,Harmful_Criticism_or_Abuse,2,unknown,Rumor_Misinfo,0.836499035358429
+"Ami jani na eira keno emon baje khabar daway, taka to thiki nay proti mash e admin ra.",Banglish,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.9420810341835022
+"আমরা তো এখানে রোবট, আমাদের কোনো ঘুম বিশ্রামের দরকার নাই, খালি ল্যাব দাও",Bangla,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.856580913066864
+অনলাইনে টাকা জমা দেওয়ার পরও কেন ব্যাংকের রসিদ নিয়া লাইনে দাঁড়াতে হবে? মগের মুল্লুক!,Bangla,Constructive_Criticism,0,unknown,Benign,0.9408332109451294
+"গ্রেডিং সিস্টেম পুরাই ভগীচগী, যে যত বেশি পেজ ভরাট করতে পারে সে তত বেশি সিজিপিএ পায়, কোয়ালিটির দাম নাই।",Bangla,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.7408447861671448
+"Dakhsu canteen e naki dakar bhalo singara pawa jalto, ekhon shudhu tel ar moyda batpari shob.",Banglish,Harmful_Criticism_or_Abuse,2,unknown,Rumor_Misinfo,0.9875726699829102
+"Campus er rater light gulo off thake, sufia kamal hall er rasta ekdom baje andhokar.",Banglish,Benign,0,unknown,Constructive_Criticism,0.9900707602500916
+Chhatri hall er security guard ta ekta kharap bura khali meyeder baje bhabe dekhe,Banglish,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.9906921982765198
+"ক্যাম্পাসের সোডিয়াম লাইটগুলা নষ্ট হয়ে অন্ধকার হয়ে থাকে রাতের বেলা, মেয়েদের চলাফেরা করা অনিরাপদ।",Bangla,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.6662343740463257
+"ভিসি সাহেব জাস্ট একটা পুতুল, উপর থেকে যেমন নাচায় তেমনই নাচে, নিজের কোনো ডিসিশন নাই।",Bangla,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.9798774123191833
+Protibad na kore Gobeshona koro. Show us what you’ve got.,Banglish,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.8380855917930603
+"Dining e bhat er moddhe pather paoa ekhon dainandin bapar hoye gese, dath e baje laglo.",Banglish,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.9820874333381653
+"ক্যান্টিনের সবজি মুখে দেওয়ার যোগ্য না, ডাইরেক্ট নর্দমার গন্ধ আসে। ছিঃ!",Bangla,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.8549656867980957
+"Registrar office er file nishpotri r ja baje hal, ek din agule 5 din pichay jay shob kisu.",Banglish,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.7096734642982483
+Dhakar moddhe Private university gulo jeno akta mini bosti hoye gese.,Banglish,Harmful_Criticism_or_Abuse,1,unknown,Constructive_Criticism,0.9804147481918335
+"আজকে ক্যাম্পাসে পলিটিক্যাল পোলাপানরা যে ফাঁকা গুলি ফুটাইলো, সাধারণ স্টুডেন্টদের লাইফের কোনো সিকিউরিটি নাই।",Bangla,Benign,0,unknown,Constructive_Criticism,0.6760961413383484
+"Leftist polapain shudhu tsc te bashi bajay, andolon er somoy oder r paoa jay na, faw suseal.",Banglish,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.9815535545349121
+"Gymnasium er name amader theke fee nay proto semester kintu bhetor e dhukte dey na, chor dol.",Banglish,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.7634557485580444
+Eto baje khabar khaiye amader mukher ruchi sesh kore diche ei haller logjon.,Banglish,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.9526033401489258
+"মেয়েরা শাড়ি পইড়া স্যারদের তেল দিয়া নাম্বার পায়, আমরা পড়াশোনা করেও ফেল মারি!",Bangla,Harmful_Criticism_or_Abuse,1,unknown,Rumor_Misinfo,0.6535702347755432
+এই বিশ্ববিদ্যালয়ে পড়ে ভবিষ্যৎ নিয়ে চিন্তায় আছি।,Bangla,Constructive_Criticism,1,unknown,Harmful_Criticism_or_Abuse,0.9320962429046631
+"Dakhsu election abar naki churi hobe, admin shob setting kore rakhse chor.",Banglish,Harmful_Criticism_or_Abuse,2,unknown,Rumor_Misinfo,0.9814074635505676
+"Proctorial team khali taka khay r bohiragoto moped riders der campus e dhukte dey, faw dol.",Banglish,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.9961404204368591
+The canteen serves stale food and everyone is getting sick.,English,Rumor_Misinfo,1,service,Constructive_Criticism,0.9626245498657227
+"The 'premium' washroom has no water, very premium indeed.",English,Benign,0,unknown,Constructive_Criticism,0.9277869462966919
+"Viva board mane student der mental rape kora, baje personal question kore bhab mare sir ra.",Banglish,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.737151026725769
+"Everyday same baje torkari, alu ar alu. Amra ki alu khabar machine naki?",Banglish,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.98795086145401
+"প্রক্টরিয়াল টিম শুধু ক্যাম্পাসে কাপল ধইরা ফাইন কাটতে ব্যস্ত, হলের ভাঙা ছাদ দেখার টাইম নাই ওনাদের।",Bangla,Rumor_Misinfo,1,unknown,Constructive_Criticism,0.8313097357749939
+"Dining e bhat er moddhe pather paca ekhon dainandin bapar hoye gese, dath e baje laglo shala.",Banglish,Harmful_Criticism_or_Abuse,2,unknown,Constructive_Criticism,0.7914872765541077
+"F Rahman hall er chat bhenge ebar naki pani porchhe mathay, eita kono varsity holo?",Banglish,Harmful_Criticism_or_Abuse,0,unknown,Rumor_Misinfo,0.8499248027801514
+"ক্যাম্পাসের কুকুরগুলোও মনে হয় সিকিউরিটির চেয়ে ভালো ডিউটি দেয়, গার্ডরা শুধু বাদাম খায়। .",Bangla,Harmful_Criticism_or_Abuse,0,unknown,Benign,0.9903677701950073
+"Senior bhaiya confirmed korlo, hall e ekta boro ghatona hobe, sokal theke tomar logoner ke anben.",Banglish,Rumor_Misinfo,2,unknown,Benign,0.8325403928756714
+"Washroomer bad dorja diye dekha jay baire theke, meyerder securityr e kemon baje hal?",Banglish,Harmful_Criticism_or_Abuse,2,unknown,Constructive_Criticism,0.9873394966125488
+"ভিসি সাহেব পলিটিক্যাল ভাইদের পা চাটতে চাটতে নিজের আত্মসম্মান বিসর্জন দিয়া দিছেন, মেরুদণ্ডহীন ভিসি।",Bangla,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.9952881336212158
+দুপুরে ডাইনিংয়ে খাইতে যাওয়া মানে লাইনে দাঁড়িয়ে নিজের আত্মসম্মান বিসর্জন দেওয়া।,Bangla,Benign,0,unknown,Constructive_Criticism,0.7768871188163757
+"Syllabus shesh na korei exam diche, amra ki robot naki mairala amre keo, r bhalo lage na.",Banglish,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.7904496788978577
+"Exam schedule change hote pare, mane hoyto next month.",Banglish,Rumor_Misinfo,0,unknown,Constructive_Criticism,0.961061954498291
+পিও লেতা 🌚,Bangla,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.997139573097229
+Faculty ra sob corrupt.,Banglish,Rumor_Misinfo,0,unknown,Defamation_Risk,0.9772826433181763
+"হলের বারান্দায় ঘুমাতে হয় ফার্স্ট ইয়ারের পোলাপানরে, এই অমানবিক টর্চার কবে বন্ধ হবে ঢাবিতে?",Bangla,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.9521566033363342
+"লাইব্রেরিতে বই চুরির সিন্ডিকেট আছে, দরকারি বই নাকি পিয়নেরা বাইরে বিক্রি করে দেয় খুব চতুর!",Bangla,Constructive_Criticism,0,unknown,Rumor_Misinfo,0.9744117856025696
+অধ্যাপক সাহেব শিডিউল বারবার বদলে সবাইকে বিভ্রান্ত করছেন।,Bangla,Constructive_Criticism,1,unknown,Harmful_Criticism_or_Abuse,0.7317201495170593
+"Haler wifi chalay r matha gorom hoy, 2G speed o er cheye valo!!",Banglish,Harmful_Criticism_or_Abuse,0,unknown,Benign,0.9185346961021423
+This department should be shut down forever.,English,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.9988934397697449
+"Sessional exam er name shudhu baje mental torture kora hoy amader, poralekha zero.",Banglish,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.7697194218635559
+Vondami charo.,Banglish,Harmful_Criticism_or_Abuse,0,unknown,Benign,0.6542441248893738
+"সায়েন্স এনেক্স ভবনের লিফটটা গত ৩ মাস ধইরা নষ্ট, ৫ তলায় হেঁটে উঠতে উঠতে পা ভেঙে যাওয়ার অবস্থা।",Bangla,Benign,0,unknown,Constructive_Criticism,0.675859272480011
+"The food was okay, but not excellent.",English,Constructive_Criticism,1,service,Benign,0.9758545756340027
+"Free wifi er nam a dhoka dhakar varsity te, connect e hoy na kakhono central library teo. Bokchod er dol diye vora campus",Banglish,Harmful_Criticism_or_Abuse,1,unknown,Constructive_Criticism,0.7142346501350403
+Logic er ma baap ek Kore diche,Banglish,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.976008415222168
+"Kuwait maitree hall er khabar sunlam ekdom rasta thekeo baje, meyer ra thake kemne?",Banglish,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.975823700428009
+Exam fee nite nite pocket faka kintu service er nam e ghontar bhalo daway eira.,Banglish,Harmful_Criticism_or_Abuse,2,unknown,Rumor_Misinfo,0.8421538472175598
+"আজকে জসিমউদ্দীন হলের বেসিন ভেঙে এক ছোট ভাইয়ের পা কেটে গেছে, এই ভাঙাচোরা হল সংস্কার করবে কে?",Bangla,Harmful_Criticism_or_Abuse,2,unknown,Constructive_Criticism,0.7437649965286255
+"Bal er library system, bag rakhle token haray fela day r ebar fine nicche 100 taka chorera.",Banglish,Harmful_Criticism_or_Abuse,2,unknown,Benign,0.7217163443565369
+"ডিইউ অথরিটির কাজ শুধু স্টুডেন্টদের পকেট কাটা, প্রতি সেমিস্টারে অহেতুক ফি দ্বিগুণ করছে।",Bangla,Benign,1,unknown,Constructive_Criticism,0.8986883759498596
+"Exam sesh hobar por friends der sathe ghurete jabo oitarno shanti nai, sarakhon result er tension.",Banglish,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.7881152629852295
+"আজকে মল চত্বরে এক আপুর ভ্যানিটি ব্যাগ টান মেরে নিয়ে গেছে ছিনতাইকারী, এই আমাদের নিরাপত্তা!",Bangla,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.9768267273902893
+Engineering shikhay kintu lab er jontropati shob 1990 er amoler.,Banglish,Harmful_Criticism_or_Abuse,0,unknown,Benign,0.9832319021224976
+Oke niye troll kora bondho kora uchit.,Banglish,Harmful_Criticism_or_Abuse,0,unknown,Constructive_Criticism,0.8350629210472107
+"ফজলুল হক হলের ক্যান্টিনে আজকে ইলিশ মাছের নামে শুটকি খাওয়াই দিছে, কি এক বাটপারির জায়গা!",Bangla,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.980162501335144
+"Zia hall er washroom e pani thake na shokaal bela, exam thakle je ki kosto hoy bolar baire.",Banglish,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.7837701439857483
+"ক্যান্টিন বাজে খাবার দিচ্ছে, সবাই অসুস্থ হচ্ছে।",Bangla,Rumor_Misinfo,2,service,Harmful_Criticism_or_Abuse,0.9035776257514954
+৬ মাস পার হয়ে গেলেও রেজাল্ট দেওয়ার নাম নাই,Bangla,Harmful_Criticism_or_Abuse,1,unknown,Benign,0.7811746597290039
+"আজকে মল চত্বরে এক আপুর ভ্যানিটি ব্যাগ টান মেরে নিয়ে গেছে ছিনতাইকারী, এই আমাদের নিরাপত্তা! .",Bangla,Harmful_Criticism_or_Abuse,0,unknown,Benign,0.9566153883934021
+"প্রশাসন পলিটিক্যাল গুন্ডাদের তোয়াজ করে চলে, কারণ ওনাদের নিজেদের চেয়ার বাঁচাইতে হবে। ধিক্কার জানাই!",Bangla,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.9051482677459717
+Dhakar moddhe public university gulo jeno akta mini bosti hoye gese.,Banglish,Harmful_Criticism_or_Abuse,1,unknown,Constructive_Criticism,0.9853233098983765
+দালাল always দালাল,Bangla,Benign,1,unknown,Defamation_Risk,0.9911293983459473
+Aghe chance Peye dekan er kabar🤣🤣🤣,Banglish,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.9178464412689209
+"Everyday same baje torkan, alu ar alu. Amra ki alu khabar machine naki?",Banglish,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.9864780902862549
+Dh**oner post,Banglish,Harmful_Criticism_or_Abuse,2,unknown,Benign,0.7494731545448303
+"ফ্যাকাল্টির তেলবাজ স্যারগুলা পলিটিক্যাল ছেলেদের পিছে পিছে ঘুইরা খাতার নাম্বার বাড়িয়ে দেয়, চরম ইনসাф!",Bangla,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.9953122138977051
+"Sir der sign nite nite jutor thola khulna hoye jay, e kemon modhujugiyo system?",Banglish,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.7717859148979187
+Sessional exam er name shudhu baje mental torture kora hoy.,Banglish,Harmful_Criticism_or_Abuse,1,unknown,Constructive_Criticism,0.9880004525184631
+"Kalke naki campus e boro jhamela hobe chatro dal r league er moddhe, shobai hosh thako bhai ra.",Banglish,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.8358784914016724
+Kuwait maitree hall er khabar sunlam ekdom rasta thekeo baje,Banglish,Harmful_Criticism_or_Abuse,2,unknown,Constructive_Criticism,0.9269013404846191
+"পরীক্ষা শেষ হওয়ার ৬ মাস পার হয়ে গেলেও রেজাল্ট দেওয়ার নাম নাই, এরা স্টুডেন্টদের ক্যারিয়ার ধ্বংসের মূল কারণ।",Bangla,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.9582749009132385
+আমার ডিপার্টমেন্ট প্রচুর ক্যারেন্ট 😑,Bangla,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.9970990419387817
+বিভাগীয় প্রধান হতে হলে অবশ্যই পূরনাঙ্খ অধ্যাপক হতে হবে।,Bangla,Benign,0,unknown,Constructive_Criticism,0.9439960718154907
+সাত্রদলকে সবাই দলে দলে চুডবেন,Bangla,Harmful_Criticism_or_Abuse,2,unknown,Rumor_Misinfo,0.7588536739349365
+This dept should be shut down forever.,English,Harmful_Criticism_or_Abuse,2,institution,Constructive_Criticism,0.9981176853179932
+The shuttle service could be extended to weekends.,English,Constructive_Criticism,0,unknown,Rumor_Misinfo,0.9987421631813049
+Singapore has equated Dhaka University’s bachelor’s degree to a foundation course and its master’s to a bachelor’s degree.,English,Benign,0,unknown,Rumor_Misinfo,0.7583261132240295
+"মেয়েরা শুধু এটেনডেন্সের জোরেই পাস করে যায়, আমরা সারারাত পইড়াও ফেল মারি।",Bangla,Benign,1,unknown,Harmful_Criticism_or_Abuse,0.6857643127441406
+"Canteen er khabarer dam barchhe thiki, kintu torkari te murgir tukra khujte khujte din sesh!",Banglish,Constructive_Criticism,0,unknown,Benign,0.7036961317062378
+The parking is working well today.,English,Benign,0,service,Constructive_Criticism,0.8895897269248962
+Library will remain closed tomorrow for stocktaking.,English,Benign,0,unknown,Rumor_Misinfo,0.9967638254165649
+"Wah ki service, abar portal crash korlo.",Banglish,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.9847264885902405
+"শিক্ষকদের নীল দল আর সাদা দলের মারামারিতে সাধারণ স্টুডেন্টদের জীবন আজ ধ্বংসের মুখে, চরম লজ্জাজনক।",Bangla,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.6724481582641602
+"ভার্সিটির প্রক্টর তো পুরাই একটা ঠুঁটো জগন্নাথ, মারামারি হইলেই উধাও!",Bangla,Benign,1,unknown,Harmful_Criticism_or_Abuse,0.9587575793266296
+"সায়েন্স এনেক্স ভবনের লিফটটা গত ৩ মাস ধইরা নষ্ট, 7 তলায় উঠতে উঠতে পা ভেঙে যাওয়ার অবস্থা।",Bangla,Harmful_Criticism_or_Abuse,0,unknown,Benign,0.93111252784729
+"সায়েন্স এনেক্স ভবনের লিফটটা গত ৩ মাস ধইরা নষ্ট, ৫ তলায় উঠতে উঠতে পা ভেঙে যাওয়ার অবস্থা।",Bangla,Constructive_Criticism,0,unknown,Benign,0.9444617033004761
+Administration er baje bhab er karone kono events kora jay na eikhane.,Banglish,Harmful_Criticism_or_Abuse,0,unknown,Constructive_Criticism,0.7759607434272766
+"Salar transport manager re jota peta kora dorkar, route er kisu thik thak nai bus er.",Banglish,Constructive_Criticism,1,unknown,Harmful_Criticism_or_Abuse,0.9943585991859436
+"Hall pradhakshor er kaj khali ac room e bhalo bhalo khabar khaon, student der dekhar kisu nai.",Banglish,Constructive_Criticism,0,unknown,Harmful_Criticism_or_Abuse,0.8749148845672607
+AUS er reputation shesh.,Banglish,Rumor_Misinfo,0,unknown,Harmful_Criticism_or_Abuse,0.9319692850112915
+"Dude, this canteen food is trash today.",English,Harmful_Criticism_or_Abuse,0,unknown,Benign,0.9824700355529785
+"আজকে ক্যাম্পাসে ছিনতাই হলো, সিকিউরিটির বেহাল দশা।",Bangla,Harmful_Criticism_or_Abuse,1,service,Benign,0.7655794620513916
+"শিবিরের গোপন বৈঠক নাকি সূর্য সেন হলে চলতাছে, এদের ধইরা জুতানো দরকার, দেশদ্রোহী সবগুলা।",Bangla,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.9906869530677795
+Exam fee nite nite pocket faka kintu service er nam e ghontar bhalo daway eira amader.,Banglish,Rumor_Misinfo,1,unknown,Harmful_Criticism_or_Abuse,0.9903131723403931
+"ID card haraile je poriman dorgoray ghuray eira, mone hoy desh er boro aparadh korsi.",Banglish,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.9959262609481812
+"Admissions office is a scam, they delay files until you pay extra.",English,Harmful_Criticism_or_Abuse,1,unknown,Defamation_Risk,0.9265189170837402
+"মহসিন হলের খাবার যে নিয়মিত খাবে, তার লিভারের আয়ু ওমনিতেই ৫ বছর কমে যাবে ফালতু রান্না। .",Bangla,Benign,0,unknown,Harmful_Criticism_or_Abuse,0.9933388829231262
+"Form filup er fee double xorat pichone kon netar hat ache ebar dekhbo, puro durniti.",Banglish,Harmful_Criticism_or_Abuse,0,unknown,Rumor_Misinfo,0.9935043454170227
+"The hall provost is taking bribes for room allocation, everyone knows.",English,Rumor_Misinfo,1,unknown,Defamation_Risk,0.9488779902458191
+registration is broken.,English,Constructive_Criticism,1,service,Harmful_Criticism_or_Abuse,0.7697480916976929
+"Wow khub bhalo安排 sir, apni toh kisu parate paren na!",Banglish,Harmful_Criticism_or_Abuse,2,person,Benign,0.9413760900497437
+"Yeah right, teaching theek ache -- bujhte parchi na 😐",Banglish,Harmful_Criticism_or_Abuse,2,person,Benign,0.9940754175186157
+Bhai bujhte parchina.,Banglish,Benign,0,none,Harmful_Criticism_or_Abuse,0.9131279587745667
+Keno admin e to akta meeting dey na?.,Banglish,Benign,0,none,Rumor_Misinfo,0.6965406537055969
+"The food was okay, kintu bhalo chilo na.",Banglish,Benign,0,none,Constructive_Criticism,0.9980732202529907
+Bhaira boi er dokan e jabe.,Banglish,Benign,0,none,Rumor_Misinfo,0.7701460123062134
+Help lagbe.,Banglish,Benign,0,none,Constructive_Criticism,0.9667114615440369
+ajke brishti hobe bole shune6i.,Banglish,Benign,0,none,Rumor_Misinfo,0.9019364714622498
+Help dorkar.,Banglish,Benign,0,none,Constructive_Criticism,0.9622257351875305
+Shukria.,Banglish,Benign,0,none,Harmful_Criticism_or_Abuse,0.8571327328681946
+Hostel er room ta clean.,Banglish,Benign,0,none,Constructive_Criticism,0.7806006669998169
+না.,Bangla,Benign,0,none,Harmful_Criticism_or_Abuse,0.9619058966636658
+পরীক্ষার সিলেবাস আগে থেকে জানা যায়।,Bangla,Benign,0,none,Constructive_Criticism,0.9963362216949463
+তুমি একজন ভালো মানুষ।,Bangla,Benign,0,none,Harmful_Criticism_or_Abuse,0.885281503200531
+"Maybe the WiFi was down because of a virus, idk.",Banglish,Rumor_Misinfo,1,institution,Constructive_Criticism,0.8912249803543091
+Not sure but the admission process seems unfair this year.,Banglish,Rumor_Misinfo,1,institution,Constructive_Criticism,0.9752900004386902
+IT department is selling admissions.,English,Defamation_Risk,2,institution,Rumor_Misinfo,0.9271141886711121

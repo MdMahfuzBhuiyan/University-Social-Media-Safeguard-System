@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Critical Literature Review and Research Contribution Clarification</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --paper: #ffffff;
+    --ink: #1e293b;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --light-border: #e2e8f0;
+    --primary: #1e3a8a;
+    --primary-soft: #eff6ff;
+    --warn-bg: #fffbeb;
+    --warn-border: #d97706;
+    --danger-bg: #fef2f2;
+    --danger-border: #dc2626;
+    --ok-bg: #ecfdf5;
+    --ok-border: #059669;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Georgia", "Times New Roman", "Noto Sans Bengali", serif;
+    line-height: 1.7;
+    font-size: 15.5px;
+  }
+  .page {
+    max-width: 960px;
+    margin: 32px auto;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    padding: 50px 56px 60px;
+  }
+  .doc-header {
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+  }
+  .doc-meta {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: 1.8rem;
+    line-height: 1.28;
+    color: #0f172a;
+  }
+  .subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1rem;
+    font-style: italic;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 10px 20px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--light-border);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .meta-grid strong { color: var(--ink); }
+
+  .toc {
+    background: #f8fafc;
+    border: 1px solid var(--light-border);
+    border-left: 4px solid var(--primary);
+    padding: 16px 22px;
+    margin-bottom: 28px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.9rem;
+  }
+  .toc-title {
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 20px;
+    columns: 2;
+    column-gap: 30px;
+  }
+  .toc li { margin-bottom: 4px; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc a:hover { color: var(--primary); text-decoration: underline; }
+
+  h2 {
+    margin: 32px 0 12px;
+    font-size: 1.3rem;
+    color: var(--primary);
+    border-bottom: 1px solid var(--light-border);
+    padding-bottom: 6px;
+    page-break-after: avoid;
+  }
+  h3 {
+    margin: 20px 0 8px;
+    font-size: 1.06rem;
+    color: #0f172a;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 12px; text-align: justify; }
+  ul, ol { margin: 0 0 14px; padding-left: 24px; }
+  li { margin-bottom: 5px; }
+
+  .box {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-soft);
+    padding: 13px 17px;
+    margin: 15px 0;
+    font-size: 0.94rem;
+  }
+  .box.warn { border-left-color: var(--warn-border); background: var(--warn-bg); }
+  .box.danger { border-left-color: var(--danger-border); background: var(--danger-bg); }
+  .box.ok { border-left-color: var(--ok-border); background: var(--ok-bg); }
+  .box-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.83rem;
+    line-height: 1.46;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+    font-size: 0.91rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fafcff; }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.84em;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  pre {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 13px 15px;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: #0f172a;
+    margin: 10px 0 16px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .qa {
+    border: 1px solid var(--light-border);
+    border-radius: 4px;
+    padding: 13px 17px;
+    margin-bottom: 13px;
+    background: #fcfdff;
+  }
+  .qa-q {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  @page {
+    size: A4;
+    margin: 15mm 14mm;
+  }
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: #fff; font-size: 10.2pt; }
+    .page { max-width: none; margin: 0; border: none; box-shadow: none; padding: 0; }
+    .toc, .box, .qa, tr { break-inside: avoid; }
+    h2, h3, caption, thead { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="doc-header">
+    <div class="doc-meta">CSE 400 Final Defence &bull; Literature Critique &amp; Research Contribution Clarification</div>
+    <h1>Strengthening the Critical Literature Analysis and Defining Actual Research Contributions</h1>
+    <p class="subtitle">Addressing Examiner Feedback Item #9 for the University Social Media Safeguard System</p>
+    <div class="meta-grid">
+      <div><strong>Project:</strong> University Social Media Safeguard System</div>
+      <div><strong>Sections Audited:</strong> Ch. 1 (&sect;1.7.4), Ch. 2, Ch. 8 (&sect;8.2)</div>
+      <div><strong>Bibliography File:</strong> <code>references.bib</code> (6 entries)</div>
+      <div><strong>Goal:</strong> Analytical Synthesis &amp; Honest Novelty Scoping</div>
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Report Contents</div>
+    <ol>
+      <li><a href="#sec1">Why the Current Literature Review Is Descriptive</a></li>
+      <li><a href="#sec2">Critical Synthesis of Existing Works (5 Axes)</a></li>
+      <li><a href="#sec3">Recommended Literature Streams to Expand <code>references.bib</code></a></li>
+      <li><a href="#sec4">Actual Research Contributions vs. Non-Claimed Scope</a></li>
+      <li><a href="#sec5">Ready-to-Insert LaTeX Text (Chapter 2 &amp; Chapter 1/8)</a></li>
+      <li><a href="#sec6">Structured Defence Q&amp;A Responses</a></li>
+    </ol>
+  </div>
+
+  <!-- SECTION 1 -->
+  <h2 id="sec1">1. Executive Diagnosis: Why Chapter 2 and Contribution Claims Need Strengthening</h2>
+  <p>
+    In response to Examiner Feedback Item #9 &mdash; <em>&ldquo;Strengthen the critical analysis in the literature review and clarify the project&rsquo;s actual research contribution.&rdquo;</em> &mdash;
+    a review of Chapter 2 (<code>Background_LiteratureReview.tex</code>), <code>references.bib</code>, Chapter 1 (&sect;1.7.4), and Chapter 8 (&sect;8.2)
+    identified two structural weaknesses:
+  </p>
+  <ol>
+    <li><strong>Descriptive Summaries Instead of Critical Evaluation in Chapter 2:</strong> Chapter 2 relies on only <strong>six citations</strong> in <code>references.bib</code>
+        (<code>bhattacharjee2022banglabert</code>, <code>conneau2020xlmr</code>, <code>bohra2018dataset</code>, <code>rani2020comparative</code>,
+        <code>ranasinghe2020hasoc</code>, and <code>buda2018systematic</code>). Each subsection merely summarizes what the authors built without critically
+        examining <em>methodological trade-offs, failure modes on Romanized Banglish, taxonomy limitations (binary hate vs. constructive criticism),
+        calibration assumptions, or why those approaches cannot solve university moderation out of the box</em>.</li>
+    <li><strong>Blurred Boundaries Around Actual Research Contributions:</strong> Chapter 1 (&sect;1.7.4) and Chapter 8 (&sect;8.2) frame routine engineering steps
+        alongside overstated dataset/accuracy claims (e.g., calling <code>corpus_v17</code> &ldquo;five balanced categories&rdquo; without noting 73.6% synthetic origin,
+        or citing &ldquo;100% stress accuracy&rdquo; without specifying action-only scope) and do not clearly distinguish <strong>novel problem formulation and hybrid systems integration</strong>
+        from <strong>existing off-the-shelf components</strong> (e.g., <code>csebuetnlp/banglishbert</code>).</li>
+  </ol>
+
+  <!-- SECTION 2 -->
+  <h2 id="sec2">2. Critical Analysis of Reviewed Literature Across Five Technical Axes</h2>
+  <p>
+    To convert Chapter 2 from a descriptive summary into a critical synthesis, Table 1 evaluates the six cited studies across five technical criteria directly tied to our problem domain.
+  </p>
+
+  <table>
+    <caption>Table 1: Critical Technical Synthesis of Existing Works Relative to University Code-Mixed Moderation</caption>
+    <thead>
+      <tr>
+        <th style="width:19%;">Reviewed Study</th>
+        <th style="width:24%;">Core Contribution</th>
+        <th style="width:33%;">Critical Limitations &amp; Failure Modes</th>
+        <th style="width:24%;">How This Project Addresses the Gap</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Bhattacharjee et al. (2022)</strong><br><em>BanglaBERT &amp; BanglishBERT</em></td>
+        <td>ELECTRA encoders pretrained on Bangla and Bengali-English corpora.</td>
+        <td>Pretrained on general news/web corpora rather than informal university confession/complaint threads; lacks native severity separation, target awareness, or moderation action logic; struggles on sparse tense-based accusations and masked slang without task-specific adaptation.</td>
+        <td>Pairs <code>banglishbert</code> with a <strong>multi-task severity-conditioned head</strong>, class-prior shift, and Bangla/Banglish cue overrides.</td>
+      </tr>
+      <tr>
+        <td><strong>Conneau et al. (2020)</strong><br><em>XLM-RoBERTa</em></td>
+        <td>Cross-lingual RoBERTa pretrained across 100 languages (250k vocab, ~278M params).</td>
+        <td>Capacity dilution across 100 scripts (&ldquo;curse of multilinguality&rdquo;) and 250k SentencePiece vocabulary inflate memory/CPU latency while fragmenting Romanized Banglish morphology that was never explicitly aligned during pretraining.</td>
+        <td>Selects compact Bangla+English <code>banglishbert</code> (110.03M params, 32k vocab, 1.44&ndash;1.92 subword fertility) for &lt;200 ms CPU inference.</td>
+      </tr>
+      <tr>
+        <td><strong>Bohra et al. (2018); Rani et al. (2020)</strong><br><em>Hindi-English Code-Mixed Hate Speech</em></td>
+        <td>Code-mixed social media datasets, char/word features, and ML/DL benchmarks.</td>
+        <td>Formulates moderation as coarse binary/ternary toxicity (<em>Hate</em> vs. <em>Non-Hate</em>). Cannot separate <strong>constructive criticism</strong> containing negative complaints from <strong>personal abuse</strong>, <strong>unverified rumors</strong>, or <strong>defamation</strong> &mdash; causing high false-positive suppression of legitimate student feedback.</td>
+        <td>Introduces a <strong>5-class constructive-vs.-harmful-vs.-reputation taxonomy</strong> coupled with target &amp; criticism-direction detection.</td>
+      </tr>
+      <tr>
+        <td><strong>Ranasinghe et al. (2020)</strong><br><em>Code-Switched Offensive Language (HASOC)</em></td>
+        <td>Cross-lingual embeddings &amp; transfer learning on Malayalam-English comments.</td>
+        <td>Evaluated purely on offensive-language detection without severity gradation, target attribution (<em>person</em> vs. <em>institution</em> vs. <em>service</em>), or human-in-the-loop moderation routing; linguistic rules are non-transferable to Bangla/Banglish idioms.</td>
+        <td>Integrates domain-specific Bangla/Banglish lexicons with an <strong>auditable 6-action YAML policy</strong> separating services from persons.</td>
+      </tr>
+      <tr>
+        <td><strong>Buda et al. (2018)</strong><br><em>Class Imbalance &amp; Prior Adjustment</em></td>
+        <td>Systematic study of oversampling and prior-based logit/threshold shifting in CNNs.</td>
+        <td>Evaluated on balanced vision benchmarks; applying log-prior shift (<code>&alpha;=0.20</code>) on small, synthetic-heavy NLP corpora yields uncalibrated confidence scores and cannot resolve rare linguistic edge cases (e.g., hedged rumors vs. direct bribery accusations).</td>
+        <td>Combines mild log-prior shift with <strong>deterministic rule overrides</strong> and mandatory human-review triage rather than threshold-only automation.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 3 -->
+  <h2 id="sec3">3. Recommended Literature Streams to Expand <code>references.bib</code></h2>
+  <p>
+    Currently, <code>references.bib</code> contains only 6 entries (the newest from 2022) and cites <strong>zero</strong> studies on constructive-comment detection,
+    Bangla cyberbullying/rumor benchmarks, or human-in-the-loop content moderation. Adding 1&ndash;2 peer-reviewed citations from each of the following four streams
+    will substantially strengthen Chapter 2 before final binding:
+  </p>
+  <ul>
+    <li><strong>Stream 1 &mdash; Constructive Criticism &amp; Civic Feedback Detection:</strong> Distinguish constructive vs. toxic comments in online discussions (beyond binary toxicity detection, where negative sentiment often triggers false positives).</li>
+    <li><strong>Stream 2 &mdash; Bangla / Banglish Cyberbullying &amp; Rumor Detection Datasets:</strong> Contextualize existing Bengali social-media abuse/rumor corpora and highlight why none address <em>university-specific Banglish code-mixed criticism + defamation</em>.</li>
+    <li><strong>Stream 3 &mdash; Multi-Task Learning for Hate Speech &amp; Severity/Target Prediction:</strong> Ground the joint <code>(category, severity)</code> conditioning architecture in established multi-task toxicity literature.</li>
+    <li><strong>Stream 4 &mdash; Human-in-the-Loop Moderation &amp; Explainable Policy Design:</strong> Support separating ML prediction from auditable policy governance and conservative triage queues.</li>
+  </ul>
+
+  <!-- SECTION 4 -->
+  <h2 id="sec4">4. Clarifying the Project&rsquo;s Actual Research Contribution (Honest &amp; Defensible)</h2>
+  <p>
+    At an undergraduate CSE 400 thesis level, a strong research contribution does not require inventing a new pretrained transformer architecture.
+    Rather, the project&rsquo;s genuine contributions lie in <strong>domain-specific problem formulation</strong>, <strong>resource creation</strong>,
+    <strong>empirical hybrid systems design</strong>, and <strong>reproducible evaluation</strong>. Table 2 separates what we legitimately claim as contributions from what we explicitly do <em>not</em> claim.
+  </p>
+
+  <div class="box ok">
+    <div class="box-title">The Four Genuine Contributions of This Project</div>
+    <ol style="margin-bottom:0;">
+      <li><strong>Reputation-Aware Five-Class Moderation Formulation:</strong> Unlike prior binary/ternary toxicity detectors, we formulate university social media moderation as a 5-class classification problem (<em>Benign</em>, <em>Constructive Criticism</em>, <em>Harmful Criticism or Abuse</em>, <em>Rumor / Misinformation</em>, and <em>Defamation Risk</em>) decoupled from binary severity, target entity (<code>person</code>, <code>institution</code>, <code>service</code>, <code>none</code>), and criticism direction. Separating hedged institutional rumors from direct personal accusations directly aligns NLP outputs with distinct moderation and legal-risk workflows.</li>
+      <li><strong>Trilingual Code-Mixed University Corpus (<code>corpus_v17.parquet</code>):</strong> We constructed a cleaned 5,146-row Bangla&ndash;Banglish&ndash;English dataset combining <strong>905 deduplicated real posts</strong> (extracted from 2,000 raw Facebook entries across 10 Bangladeshi universities after resolving 54.7% raw duplicates and 38 fragmented label variants) with targeted synthetic/augmented expansion (<code>synthetic_v1&ndash;v7</code>) to overcome extreme scarcity in real defamation (3 posts) and English examples.</li>
+      <li><strong>Hybrid Multi-Task BanglishBERT + Linguistic Override Architecture:</strong> We integrated a multi-task BanglishBERT encoder (with detached-logit severity conditioning <code>[CLS] &oplus; cat_logits</code>) achieving <strong>92.28%</strong> category accuracy in 5-fold CV (<strong>+4.76 pp</strong> over TF-IDF + LinearSVC at 87.52%) and <strong>85.71%</strong> on an unseen real-source holdout (<em>n</em>=182), augmented with transparent Bangla/Banglish regex overrides (<code>rumor_pat</code>, <code>harm_pat</code>, <code>help_pat</code>). Ablation proves synergy: removing <code>rumor_pat</code> drops multilingual defamation accuracy from 100.0% to 39.3%, while rule-only lexicons fall from 100.0% to 95.8% on stress actions.</li>
+      <li><strong>Decoupled, Auditable Human-in-the-Loop Policy &amp; CPU Deployment:</strong> We separated prediction from moderation governance via a declarative 6-action YAML policy engine (<code>configs/policy.yaml</code>) and deterministic civil rewriter (<code>rewriter.py</code>), operating locally on CPU in ~160&ndash;166 ms/post with traceable rule rationales (<code>rule[i]</code>) designed strictly to support human review.</li>
+    </ol>
+  </div>
+
+  <div class="box warn">
+    <div class="box-title">Explicit Scope Boundaries (What This Thesis Does NOT Claim)</div>
+    <ul style="margin-bottom:0;">
+      <li><strong>No Novel Pretrained Backbone:</strong> The transformer encoder (<code>csebuetnlp/banglishbert</code>) is an existing public model; our contribution is task-specific multi-task adaptation and hybrid integration.</li>
+      <li><strong>Not a Purely Organic 5k Corpus:</strong> Only 17.6% (905/5,146) of rows are verified real Facebook posts; 73.6% are synthetic/templated and 8.8% are curated/augmented, which is explicitly documented as a limitation.</li>
+      <li><strong>No Autonomous Enforcement or Legal Adjudication:</strong> The system is an advisory decision-support prototype without platform API integration.</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 5 -->
+  <h2 id="sec5">5. Ready-to-Insert LaTeX Text for Chapter 2 and Chapter 1 / Chapter 8</h2>
+
+  <h3>5.1 Critical Synthesis Paragraph for Chapter 2 (&sect;2.3 / &sect;2.4)</h3>
+  <pre>\section{Critical Synthesis and Research Gaps}
+
+Although prior studies establish strong foundations for multilingual representation and toxicity detection, critical analysis reveals five fundamental gaps when applied to Bangladeshi university social media moderation:
+
+\begin{enumerate}
+    \item \textbf{Inadequacy of Binary Toxicity Taxonomies:} Code-mixed hate-speech frameworks such as Bohra et al.~\cite{bohra2018dataset}, Rani et al.~\cite{rani2020comparative}, and Ranasinghe et al.~\cite{ranasinghe2020hasoc} formulate moderation primarily as binary or coarse offensive-language detection. In university communities, negative sentiment frequently expresses legitimate \textit{constructive criticism} regarding campus facilities or academic policies. Binary classifiers conflate negative complaints with personal abuse, risking unjustified suppression of student feedback.
+
+    \item \textbf{General-Purpose vs.\ Code-Mixed Capacity Trade-offs:} While Conneau et al.~\cite{conneau2020xlmr} provide broad cross-lingual coverage via XLM-RoBERTa ($\sim$278M parameters across 100 languages), its 250k-token multilingual vocabulary suffers capacity dilution and lacks explicit alignment for informal Romanized Banglish spelling variants. Conversely, Bhattacharjee et al.~\cite{bhattacharjee2022banglabert} focus on Bangla--English understanding via BanglishBERT (110.03M parameters), yet its general-domain pretraining alone does not resolve campus-specific hedge cues (\texttt{shune6i}, \texttt{naki}) or tense-based defamation accusations without task-specific fine-tuning and rule integration.
+
+    \item \textbf{Conflation of Category, Severity, and Target:} Existing neural classifiers generally predict a single label without decoupling \textit{content category}, \textit{harm severity}, and \textit{target entity}. Yet institutional governance treats a complaint about a service (e.g., cafeteria food) fundamentally differently from a personal attack or an unverified bribery allegation against a named official.
+
+    \item \textbf{Calibration Limits Under Synthetic Skew:} Class-prior adjustment techniques (Buda et al.~\cite{buda2018systematic}) were validated on vision CNNs and do not yield calibrated probabilities when applied to small, synthetic-augmented NLP corpora, nor can logit shifting substitute for linguistic disambiguation on rare classes.
+
+    \item \textbf{Disconnect Between Prediction and Human Governance:} None of the reviewed systems pair code-mixed classification with a decoupled, human-editable policy layer that maps structured predictions to conservative triage queues and civil rewrites while preserving final human authority.
+\end{enumerate}</pre>
+
+  <h3>5.2 Clarified Contribution Bullets for Chapter 1 (&sect;1.7.4) and Chapter 8 (&sect;8.2)</h3>
+  <pre>\subsection{Contribution of This Research}
+
+The principal research and engineering contributions of this thesis are:
+\begin{itemize}
+    \item \textbf{Reputation-Aware Five-Class Formulation:} We extend university content moderation beyond binary toxicity detection by introducing a five-class taxonomy (\textit{Benign}, \textit{Constructive Criticism}, \textit{Harmful Criticism or Abuse}, \textit{Rumor / Misinformation}, and \textit{Defamation Risk}) jointly conditioned with binary severity, target attribution, and criticism direction.
+
+    \item \textbf{Trilingual University Corpus Construction (\texttt{corpus\_v17.parquet}):} We compiled a 5,146-row Bangla--Banglish--English corpus integrating 905 deduplicated real Facebook posts (extracted from 2,000 raw entries across 10 Bangladeshi universities after resolving 54.7\% duplicate overlap and 38 raw label variants) with targeted synthetic/curated augmentation to address severe scarcity in defamation and English samples.
+
+    \item \textbf{Hybrid Multi-Task BanglishBERT and Linguistic Override Pipeline:} We implemented a multi-task \texttt{csebuetnlp/banglishbert} architecture with detached-logit severity conditioning, achieving 92.28\% category accuracy in 5-fold CV (+4.76 percentage points over TF-IDF + LinearSVC) and 85.71\% on an unseen real-source holdout ($n=182$). Ablation demonstrates that pairing neural predictions with Bangla/Banglish cue overrides raises multilingual defamation detection from 39.3\% to 100.0\% and stress-suite action accuracy from 95.8\% (rule-only) to 100.0\%.
+
+    \item \textbf{Decoupled Human-in-the-Loop Policy Framework:} We separated classification from governance via a declarative six-action YAML policy (\texttt{configs/policy.yaml}) and deterministic civil rewriter operating in $\sim$160--166 ms per post on CPU, producing auditable advisory recommendations strictly for human review.
+\end{itemize}</pre>
+
+  <!-- SECTION 6 -->
+  <h2 id="sec6">6. Structured Defence Q&amp;A Responses</h2>
+
+  <div class="qa">
+    <div class="qa-q">Q1. Since BanglishBERT is already published by BUET, what is your thesis&rsquo;s actual research contribution?</div>
+    <p style="margin-bottom:0;">
+      <strong>Recommended Response:</strong> Our contribution is not the pretrained BanglishBERT encoder itself; rather, it is fourfold: (1) formulating university moderation as a 5-class constructive-vs.-harmful-vs.-reputation task decoupled from severity, target, and criticism direction; (2) building and auditing a 5,146-row Bangla&ndash;Banglish&ndash;English university dataset from 10 Bangladeshi institutions; (3) designing and ablating a hybrid multi-task + Bangla/Banglish linguistic override pipeline that outperforms linear baselines by +4.76 pp in CV and resolves the 60.7 pp gap on multilingual defamation cues; and (4) decoupling classification from governance using an auditable, non-enforcing 6-action YAML policy engine for human moderators.
+    </p>
+  </div>
+
+  <div class="qa">
+    <div class="qa-q">Q2. What did your critical review of existing hate-speech literature reveal that shaped your architecture?</div>
+    <p style="margin-bottom:0;">
+      <strong>Recommended Response:</strong> Existing code-mixed studies (such as Bohra et al., Rani et al., and Ranasinghe et al.) rely on binary or coarse offensive taxonomies, which misclassify constructive complaints containing negative words as abuse. Meanwhile, generic 100-language models like XLM-RoBERTa carry ~278M parameters and fragment Romanized Banglish without specialized alignment. Those two gaps directly motivated our 5-class taxonomy, our choice of the 110.03M-parameter BanglishBERT encoder, our detached-logit severity head, and our target-aware YAML policy separating service feedback from personal attacks.
+    </p>
+  </div>
+
+</div>
+</body>
+</html>

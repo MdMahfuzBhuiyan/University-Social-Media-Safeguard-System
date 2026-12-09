@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human-in-the-Loop Moderation Governance: Clarifying Advisory Recommendations and Human Review</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --paper: #ffffff;
+    --ink: #1e293b;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --light-border: #e2e8f0;
+    --primary: #1e3a8a;
+    --primary-soft: #eff6ff;
+    --warn-bg: #fffbeb;
+    --warn-border: #d97706;
+    --danger-bg: #fef2f2;
+    --danger-border: #dc2626;
+    --ok-bg: #ecfdf5;
+    --ok-border: #059669;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Georgia", "Times New Roman", "Noto Sans Bengali", serif;
+    line-height: 1.7;
+    font-size: 15.5px;
+  }
+  .page {
+    max-width: 960px;
+    margin: 32px auto;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    padding: 50px 56px 60px;
+  }
+  .doc-header {
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+  }
+  .doc-meta {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: 1.8rem;
+    line-height: 1.28;
+    color: #0f172a;
+  }
+  .subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1rem;
+    font-style: italic;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 10px 20px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--light-border);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .meta-grid strong { color: var(--ink); }
+
+  .toc {
+    background: #f8fafc;
+    border: 1px solid var(--light-border);
+    border-left: 4px solid var(--primary);
+    padding: 16px 22px;
+    margin-bottom: 28px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.9rem;
+  }
+  .toc-title {
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 20px;
+    columns: 2;
+    column-gap: 30px;
+  }
+  .toc li { margin-bottom: 4px; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc a:hover { color: var(--primary); text-decoration: underline; }
+
+  h2 {
+    margin: 32px 0 12px;
+    font-size: 1.3rem;
+    color: var(--primary);
+    border-bottom: 1px solid var(--light-border);
+    padding-bottom: 6px;
+    page-break-after: avoid;
+  }
+  h3 {
+    margin: 20px 0 8px;
+    font-size: 1.06rem;
+    color: #0f172a;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 12px; text-align: justify; }
+  ul, ol { margin: 0 0 14px; padding-left: 24px; }
+  li { margin-bottom: 5px; }
+
+  .box {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-soft);
+    padding: 13px 17px;
+    margin: 15px 0;
+    font-size: 0.94rem;
+  }
+  .box.warn { border-left-color: var(--warn-border); background: var(--warn-bg); }
+  .box.danger { border-left-color: var(--danger-border); background: var(--danger-bg); }
+  .box.ok { border-left-color: var(--ok-border); background: var(--ok-bg); }
+  .box-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .t-ok { background: #d1fae5; color: #065f46; }
+  .t-err { background: #fee2e2; color: #991b1b; }
+  .t-warn { background: #fef3c7; color: #92400e; }
+  .t-info { background: #dbeafe; color: #1e40af; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.83rem;
+    line-height: 1.46;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+    font-size: 0.91rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fafcff; }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.84em;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  pre {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 13px 15px;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: #0f172a;
+    margin: 10px 0 16px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .qa {
+    border: 1px solid var(--light-border);
+    border-radius: 4px;
+    padding: 13px 17px;
+    margin-bottom: 13px;
+    background: #fcfdff;
+  }
+  .qa-q {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  @page {
+    size: A4;
+    margin: 15mm 14mm;
+  }
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: #fff; font-size: 10.2pt; }
+    .page { max-width: none; margin: 0; border: none; box-shadow: none; padding: 0; }
+    .toc, .box, .qa, tr { break-inside: avoid; }
+    h2, h3, caption, thead { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="doc-header">
+    <div class="doc-meta">CSE 400 Final Defence &bull; Human-in-the-Loop Governance &amp; Decision-Support Clarification</div>
+    <h1>Clarifying Moderation Outputs as Advisory Recommendations Requiring Human Review</h1>
+    <p class="subtitle">Addressing Examiner Feedback Item #7 for the University Social Media Safeguard System</p>
+    <div class="meta-grid">
+      <div><strong>Project:</strong> University Social Media Safeguard System</div>
+      <div><strong>Policy Engine:</strong> <code>configs/policy.yaml</code> + <code>policy.py</code></div>
+      <div><strong>Interfaces Audited:</strong> <code>interactive.py</code>, <code>src/api/app.py</code></div>
+      <div><strong>Operating Mode:</strong> Advisory Decision Support (Non-Enforcing)</div>
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Report Contents</div>
+    <ol>
+      <li><a href="#sec1">Executive Clarification &amp; Why Human Review Is Essential</a></li>
+      <li><a href="#sec2">Technical Evidence from Codebase &amp; Error Rates</a></li>
+      <li><a href="#sec3">Human-in-the-Loop (HITL) Governance Matrix (All 6 Actions)</a></li>
+      <li><a href="#sec4">Audit of Report &amp; API Wording Requiring Clarification</a></li>
+      <li><a href="#sec5">Ready-to-Insert LaTeX Text for Report Chapters</a></li>
+      <li><a href="#sec6">Structured Defence Q&amp;A Responses</a></li>
+    </ol>
+  </div>
+
+  <!-- SECTION 1 -->
+  <h2 id="sec1">1. Executive Clarification: Decision Support, Not Autonomous Enforcement</h2>
+  <p>
+    In response to Examiner Feedback Item #7 &mdash; <em>&ldquo;Clarify that moderation decisions are recommendations and should involve human review.&rdquo;</em> &mdash;
+    this document establishes unambiguously that the University Social Media Safeguard System is an <strong>advisory decision-support prototype</strong>,
+    not an autonomous content-enforcement or legal-adjudication engine.
+  </p>
+  <p>
+    Every output returned by <code>CriticismPipeline.analyze()</code> (via the CLI in <code>src/criticism/interactive.py</code> or the FastAPI endpoint
+    <code>POST /classify</code> in <code>src/api/app.py</code>) represents a <strong>suggested moderation recommendation</strong> paired with an
+    auditable rationale (<code>action_reason</code>) and confidence indicators. The system contains <strong>zero integration with external social media APIs</strong>
+    and has no capability to delete posts, mute users, alter feed visibility, or impose disciplinary sanctions independently. Final authority over
+    publication, removal, rewriting, or escalation rests strictly with authorized human moderators or university proctorial officers.
+  </p>
+
+  <div class="box warn">
+    <div class="box-title">Four Empirical, Legal, and Ethical Reasons Mandatory Human Review Is Non-Negotiable</div>
+    <ol style="margin-bottom:0;">
+      <li><strong>Empirical Error Rate on Unseen Real Posts (~14%&ndash;30%):</strong> While 5-fold CV reaches 92.28% across the combined real+synthetic corpus, evaluation on the <em>n</em> = 182 unseen real-source holdout (<code>README.md</code>) drops to <strong>85.71%</strong> category accuracy (Macro F1 = 0.67) and <strong>80.77%</strong> severity accuracy, and Fold 0 error analysis shows a <strong>30.11%</strong> error rate (53/176) on unstructured real Facebook posts. Automated enforcement at this error rate would wrongly suppress legitimate student speech or miss disguised harassment.</li>
+      <li><strong>Uncalibrated Confidence Scores:</strong> As documented in <code>README.md</code>, runtime category confidences are computed via log-softmax + class-prior shift (<code>&alpha;=0.20</code>) and therefore act as heuristic ranking signals rather than calibrated Bayesian probabilities; furthermore, rule overrides assign fixed nominal confidence constants (e.g., <code>0.70</code>, <code>0.65</code>, <code>0.55</code> in <code>pipeline.py</code>).</li>
+      <li><strong>Inability to Verify Factual Truth or Legal Defamation:</strong> NLP classifiers and regex rules can flag linguistic cues of rumor (<code>shune6i</code>, <code>naki</code>) or accusation (<code>taka churi koreche</code>), but cannot verify whether an allegation is factually true, fabricated, or legally defamatory. Only human investigators with institutional evidence can make factual or legal determinations.</li>
+      <li><strong>Freedom of Expression &amp; Due Process in Academic Communities:</strong> Passionate constructive criticism (e.g., criticizing campus security, dining quality, or administrative policies) frequently shares negative vocabulary with abusive posts (11 <code>Constructive &rarr; Harmful</code> errors on Fold 0). Human oversight ensures legitimate student feedback is preserved rather than censored by keyword sensitivity.</li>
+    </ol>
+  </div>
+
+  <!-- SECTION 2 -->
+  <h2 id="sec2">2. Technical Evidence from the Codebase</h2>
+  <p>
+    Inspecting the system&rsquo;s policy and interface layers confirms how the software is architected to assist rather than replace human moderators:
+  </p>
+  <ul>
+    <li><strong>Non-Enforcing Stateless API (<code>src/api/app.py</code> &amp; <code>src/criticism/interactive.py</code>):</strong> The pipeline accepts raw text and returns a JSON/terminal struct (<code>category</code>, <code>category_confidence</code>, <code>severity_label</code>, <code>severity_confidence</code>, <code>target</code>, <code>criticism_direction</code>, <code>action</code>, <code>action_reason</code>, <code>rewrite</code>). No database write, platform webhook, or post-deletion call exists anywhere in the repository.</li>
+    <li><strong>Human-Readable Policy Rules (<code>configs/policy.yaml</code> &amp; <code>src/criticism/policy.py</code>):</strong> Every recommended action maps deterministically from an ordered list of human-editable YAML rules. <code>PolicyDecision</code> records both the plain-English <code>reason</code> and the exact matched rule index (<code>rule[i]</code>), giving moderators a transparent audit trail of <em>why</em> an action was recommended.</li>
+    <li><strong>Built-In Human Queue Actions:</strong> Two of the six policy actions &mdash; <code>hold_for_review</code> and <code>escalate</code> &mdash; explicitly route posts to human moderators or senior proctorial reviewers rather than taking automated action. A third action, <code>suggest_rewrite</code>, preserves the original text and offers an optional civil reformulation (<code>rule_rewrite()</code>) for author or moderator consideration.</li>
+    <li><strong>Conservative Policy Design &amp; Omission of Destructive Automation:</strong> Notice that <code>configs/policy.yaml</code> does <strong>not</strong> even include an auto-delete or auto-ban action. All six valid actions (<code>allow</code>, <code>suggest_rewrite</code>, <code>warn_user</code>, <code>reduce_visibility</code>, <code>hold_for_review</code>, <code>escalate</code>) are reversible recommendations.</li>
+  </ul>
+
+  <!-- SECTION 3 -->
+  <h2 id="sec3">3. Human-in-the-Loop (HITL) Governance Matrix for All Six Policy Actions</h2>
+  <p>
+    Table 1 clarifies the exact operational meaning, human-review requirement, and governance responsibility for every recommended action defined in <code>configs/policy.yaml</code>.
+  </p>
+
+  <table>
+    <caption>Table 1: Operational Meaning and Mandatory Human Oversight Across All Six Recommended Actions</caption>
+    <thead>
+      <tr>
+        <th style="width:16%;">Recommended Action</th>
+        <th style="width:24%;">Typical Triggering Cases (<code>configs/policy.yaml</code>)</th>
+        <th style="width:25%;">System Output Role (Advisory Only)</th>
+        <th style="width:35%;">Required Human Review &amp; Workflow</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>allow</code></td>
+        <td><code>Benign</code> posts; constructive feedback on services/institutions; non-insulting sarcasm (<code>severity &le; 2</code>).</td>
+        <td>Recommends normal publication with no intervention; logs prediction and rule reason.</td>
+        <td><span class="tag t-ok">Spot-Check / Appeal</span><br>Published unless flagged by community reports or low-confidence audit sampling (e.g., <code>conf &lt; 0.60</code>).</td>
+      </tr>
+      <tr>
+        <td><code>suggest_rewrite</code></td>
+        <td>Constructive criticism targeting a <code>person</code>; sarcastic posts with mild destructive cues.</td>
+        <td>Prompts author/moderator with an optional civil alternative generated by <code>rule_rewrite()</code>; original draft is retained.</td>
+        <td><span class="tag t-info">Author / Moderator Choice</span><br>Author chooses whether to adopt the rewrite, or a moderator reviews before approving the draft.</td>
+      </tr>
+      <tr>
+        <td><code>warn_user</code></td>
+        <td>Sharp constructive criticism (<code>severity &le; 4</code>); destructive criticism targeting a <code>service</code>.</td>
+        <td>Suggests attaching an advisory tone notice rather than blocking the complaint.</td>
+        <td><span class="tag t-info">Moderator Confirmation</span><br>Moderator verifies the post does not contain concealed personal attacks before displaying any warning.</td>
+      </tr>
+      <tr>
+        <td><code>reduce_visibility</code></td>
+        <td>Mild unverified rumors (<code>Rumor_Misinfo</code>); vague destructive posts with <code>target = none</code>.</td>
+        <td>Recommends temporary feed de-prioritization while preserving post accessibility for verification.</td>
+        <td><span class="tag t-warn">Fact-Check Review</span><br>Human moderator verifies institutional notices/facts and restores normal visibility or escalates if false and harmful.</td>
+      </tr>
+      <tr>
+        <td><code>hold_for_review</code></td>
+        <td>Mass-impact rumors (<code>severity &ge; 2</code>); institutional <code>Defamation_Risk</code> or destructive institutional claims.</td>
+        <td>Recommends placing the submission in a pre-publication holding queue; never auto-deletes.</td>
+        <td><span class="tag t-err">Mandatory Before Publish</span><br>Must be inspected by an authorized community moderator to assess evidence, context, and policy compliance prior to any decision.</td>
+      </tr>
+      <tr>
+        <td><code>escalate</code></td>
+        <td>Targeted <code>Defamation_Risk</code> (<code>person</code> or <code>severity &ge; 2</code>); <code>Harmful_Criticism_or_Abuse</code>; personal attacks.</td>
+        <td>Flags the post as high-priority with matched rule rationale and target metadata.</td>
+        <td><span class="tag t-err">Mandatory Senior Review</span><br>Routed immediately to senior moderators or university proctorial/disciplinary officers; human authority determines any formal action.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="box ok">
+    <div class="box-title">Recommended Engineering Enhancement for Production Deployment</div>
+    <p style="margin-bottom:0;">
+      In a future web dashboard or API release (<code>src/api/app.py</code>), each response should explicitly include two governance fields:
+      <code>"recommendation_only": true</code> (renaming or aliasing <code>action</code> as <code>recommended_action</code>) and
+      <code>"requires_human_review": true/false</code> (automatically set to <code>true</code> whenever the recommended action is
+      <code>hold_for_review</code>, <code>escalate</code>, or <code>reduce_visibility</code>, or whenever <code>category_confidence &lt; 0.60</code>).
+      Moderator override choices (<code>approved</code>, <code>overridden_to</code>, <code>reviewer_id</code>) should also be logged for active-learning retraining.
+    </p>
+  </div>
+
+  <!-- SECTION 4 -->
+  <h2 id="sec4">4. Audit of Report Wording Requiring Clarification</h2>
+  <p>
+    While <code>abstract.tex</code> (L10), <code>introduction.tex</code> (L115, L167), and <code>Standards_CEP.tex</code> (L62, L87&ndash;89) already note that
+    the system assists human judgment, several operational sections in Chapters 3, 4, and 5 use phrasing that implies autonomous enforcement
+    (e.g., <em>&ldquo;moderation decision&rdquo;</em>, <em>&ldquo;selecting an appropriate moderation action&rdquo;</em>, or labeling outputs simply as <em>&ldquo;Moderation Action&rdquo;</em>).
+    Table 2 lists the exact passages to tighten across the manuscript.
+  </p>
+
+  <table>
+    <caption>Table 2: Specific Report Passages Requiring Explicit Advisory &amp; Human-Review Framing</caption>
+    <thead>
+      <tr>
+        <th style="width:24%;">Report Location</th>
+        <th style="width:34%;">Current Phrasing</th>
+        <th style="width:42%;">Recommended Clarification</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Ch. 3 &sect;3.1.1</strong><br>(<code>SystemAnalysisAndDesignU.tex</code> L14, L52)</td>
+        <td>Calls the workflow an <em>&ldquo;automated pre-moderation approach&rdquo;</em> and FR-6 <em>&ldquo;moderation actions.&rdquo;</em></td>
+        <td>Clarify as an <strong>automated pre-screening and triage assistant</strong> that outputs <em>recommended</em> moderation actions for moderator review.</td>
+      </tr>
+      <tr>
+        <td><strong>Ch. 4 &sect;4.1 &amp; &sect;4.7.5</strong><br>(<code>MethodologyAndImplementationU.tex</code> L32, L405&ndash;423)</td>
+        <td>States <em>&ldquo;Selecting an appropriate moderation action&rdquo;</em> and lists 5 actions (missing <code>warn_user</code>).</td>
+        <td>State <em>&ldquo;Generating a recommended moderation action (advisory)&rdquo;</em>, include all 6 actions from <code>configs/policy.yaml</code>, and note that <code>hold_for_review</code> and <code>escalate</code> require human sign-off.</td>
+      </tr>
+      <tr>
+        <td><strong>Ch. 5 Table 5.3</strong><br>(<code>ResultsAndEvaluationU.tex</code> L226)</td>
+        <td>Column header reads <code>Moderation Action</code> (<code>Allow</code>, <code>Escalate</code>, etc.).</td>
+        <td>Rename column header to <strong>Recommended Action (Advisory)</strong> and clarify in the caption that all outputs await human confirmation.</td>
+      </tr>
+      <tr>
+        <td><strong>Ch. 8 &sect;8.1</strong><br>(<code>ConclusionAndFutureWork.tex</code> L9)</td>
+        <td>Says <em>&ldquo;generates a moderation recommendation&rdquo;</em> but omits explicit human-override governance.</td>
+        <td>Explicitly state that human moderators retain final authority to approve, modify, or override every recommendation, especially for sensitive/defamatory posts.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 5 -->
+  <h2 id="sec5">5. Ready-to-Insert LaTeX Text for Report Chapters</h2>
+  <p>
+    Insert the following dedicated subsection into <strong>Chapter 3 (&sect;3.2.3 or end of &sect;3.1)</strong> or <strong>Chapter 4 (&sect;4.7.5 Policy Engine)</strong>
+    to make the human-in-the-loop requirement unmistakably clear throughout the thesis:
+  </p>
+
+  <pre>\subsection{Advisory Scope and Mandatory Human-in-the-Loop Governance}
+
+The University Social Media Safeguard System is explicitly designed as a human-in-the-loop decision-support tool rather than an autonomous enforcement mechanism. Every classification label, severity indicator, and policy action generated by the pipeline (\texttt{allow}, \texttt{suggest\_rewrite}, \texttt{warn\_user}, \texttt{reduce\_visibility}, \texttt{hold\_for\_review}, and \texttt{escalate}) represents an \textbf{advisory recommendation} accompanied by a traceable rule rationale (\texttt{action\_reason}) and confidence scores.
+
+The prototype neither connects directly to external social media platform APIs nor deletes, hides, or penalizes user posts automatically. Human review is essential for three reasons:
+\begin{enumerate}
+    \item \textbf{Generalization Limits on Unseen Data:} Although the model achieves 92.28\% category accuracy in 5-fold cross-validation, performance on unseen real-world posts ($n=182$) is 85.71\% (and error rates on unstructured real posts reach 30.11\% in Fold~0), meaning automated enforcement without review could suppress valid student feedback or misclassify slang and sarcasm.
+    \item \textbf{Factual and Legal Verification:} Automated NLP cannot verify whether an unverified claim (\textit{Rumor / Misinformation}) is factually false or whether a serious allegation (\textit{Defamation Risk}) constitutes legal defamation. Such determinations require contextual investigation by authorized moderators or proctorial officers.
+    \item \textbf{Accountability and Appeal:} All high-impact recommendations (\texttt{reduce\_visibility}, \texttt{hold\_for\_review}, and \texttt{escalate}) function solely as triage queues requiring explicit human confirmation, while human moderators retain full authority to override any recommendation and log corrections for future model improvement.
+\end{enumerate}</pre>
+
+  <!-- SECTION 6 -->
+  <h2 id="sec6">6. Structured Defence Q&amp;A Responses</h2>
+
+  <div class="qa">
+    <div class="qa-q">Q1. If your system outputs actions like <code>escalate</code> or <code>hold_for_review</code>, does it automatically remove or block student posts?</div>
+    <p style="margin-bottom:0;">
+      <strong>Recommended Response:</strong> No, Sir. Every output from our pipeline is strictly an <strong>advisory recommendation</strong>, not an automated enforcement action. The system has no external social-media write permissions and never deletes or bans content. Actions such as <code>hold_for_review</code> and <code>escalate</code> are specifically designed as triage queues that route potentially risky posts—along with the predicted category, target, criticism direction, confidence scores, and matched YAML rule reason—to human moderators or university proctorial officers, who make the final decision.
+    </p>
+  </div>
+
+  <div class="qa">
+    <div class="qa-q">Q2. Why shouldn&rsquo;t high-confidence predictions (e.g., &gt;95%) be enforced automatically without human review?</div>
+    <p style="margin-bottom:0;">
+      <strong>Recommended Response:</strong> First, our runtime category confidence is produced by log-softmax combined with a class-prior shift (<code>&alpha;=0.20</code>), so it is not a calibrated probability, and our Fold 0 error analysis showed high-confidence misclassifications (up to 0.97&ndash;0.99) on sarcastic or emotionally charged constructive critiques. Second, even when a post genuinely contains an accusation or rumor, an AI model cannot verify factual truth or legal liability. Keeping humans in the loop protects students&rsquo; freedom of constructive expression while still reducing moderator workload through fast triage (~160 ms/post).
+    </p>
+  </div>
+
+</div>
+</body>
+</html>

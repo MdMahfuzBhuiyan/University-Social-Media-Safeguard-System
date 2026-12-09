@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technical Audit Report: Cross-Check of Reported Accuracy Figures (Chapter 5 vs. Chapter 8)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --paper: #ffffff;
+    --ink: #1e293b;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --light-border: #e2e8f0;
+    --primary: #1e3a8a;
+    --primary-soft: #eff6ff;
+    --warn-bg: #fffbeb;
+    --warn-border: #d97706;
+    --danger-bg: #fef2f2;
+    --danger-border: #dc2626;
+    --ok-bg: #ecfdf5;
+    --ok-border: #059669;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Georgia", "Times New Roman", "Noto Sans Bengali", serif;
+    line-height: 1.7;
+    font-size: 15.5px;
+  }
+  .page {
+    max-width: 960px;
+    margin: 32px auto;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    padding: 50px 56px 60px;
+  }
+  .doc-header {
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+  }
+  .doc-meta {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: 1.82rem;
+    line-height: 1.28;
+    color: #0f172a;
+  }
+  .subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1rem;
+    font-style: italic;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 10px 20px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--light-border);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .meta-grid strong { color: var(--ink); }
+
+  .toc {
+    background: #f8fafc;
+    border: 1px solid var(--light-border);
+    border-left: 4px solid var(--primary);
+    padding: 16px 22px;
+    margin-bottom: 28px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.9rem;
+  }
+  .toc-title {
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 20px;
+    columns: 2;
+    column-gap: 30px;
+  }
+  .toc li { margin-bottom: 4px; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc a:hover { color: var(--primary); text-decoration: underline; }
+
+  h2 {
+    margin: 32px 0 12px;
+    font-size: 1.3rem;
+    color: var(--primary);
+    border-bottom: 1px solid var(--light-border);
+    padding-bottom: 6px;
+    page-break-after: avoid;
+  }
+  h3 {
+    margin: 20px 0 8px;
+    font-size: 1.06rem;
+    color: #0f172a;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 12px; text-align: justify; }
+  ul, ol { margin: 0 0 14px; padding-left: 24px; }
+  li { margin-bottom: 5px; }
+
+  .box {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-soft);
+    padding: 13px 17px;
+    margin: 15px 0;
+    font-size: 0.94rem;
+  }
+  .box.warn { border-left-color: var(--warn-border); background: var(--warn-bg); }
+  .box.danger { border-left-color: var(--danger-border); background: var(--danger-bg); }
+  .box.ok { border-left-color: var(--ok-border); background: var(--ok-bg); }
+  .box-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .t-ok { background: #d1fae5; color: #065f46; }
+  .t-err { background: #fee2e2; color: #991b1b; }
+  .t-warn { background: #fef3c7; color: #92400e; }
+  .t-info { background: #dbeafe; color: #1e40af; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.84rem;
+    line-height: 1.46;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+    font-size: 0.91rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 7px 9px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fafcff; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85em;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  pre {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 13px 15px;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.81rem;
+    line-height: 1.5;
+    color: #0f172a;
+    margin: 10px 0 16px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .qa {
+    border: 1px solid var(--light-border);
+    border-radius: 4px;
+    padding: 13px 17px;
+    margin-bottom: 13px;
+    background: #fcfdff;
+  }
+  .qa-q {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  @page {
+    size: A4;
+    margin: 15mm 14mm;
+  }
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: #fff; font-size: 10.3pt; }
+    .page { max-width: none; margin: 0; border: none; box-shadow: none; padding: 0; }
+    .toc, .box, .qa, table { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="doc-header">
+    <div class="doc-meta">CSE 400 Final Defence &bull; Technical Verification &amp; Metrics Audit Report</div>
+    <h1>Cross-Check of Reported Accuracy Figures Across Chapters 5, 8, and Repository Artifacts</h1>
+    <p class="subtitle">Addressing Examiner Feedback Item #3 for the University Social Media Safeguard System</p>
+    <div class="meta-grid">
+      <div><strong>Project:</strong> University Social Media Safeguard System</div>
+      <div><strong>Report Audited:</strong> <code>Org_CSE_400_Report_compile_fixed</code></div>
+      <div><strong>Ground-Truth CSVs:</strong> <code>encoder_v16_cv.csv</code>, <code>phase_i_comparison.csv</code></div>
+      <div><strong>Logs &amp; Scripts:</strong> <code>reports/v15_*.md</code>, <code>v16_*.md</code>, <code>show_results.py</code></div>
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Report Contents</div>
+    <ol>
+      <li><a href="#sec1">Executive Summary</a></li>
+      <li><a href="#sec2">Master Accuracy Reconciliation Matrix</a></li>
+      <li><a href="#sec3">Detailed Analysis of 7 Discrepancies</a></li>
+      <li><a href="#sec4">Canonical Accuracy Baseline (Verified Ground Truth)</a></li>
+      <li><a href="#sec5">Revised LaTeX Sections for Chapters 5 &amp; 8</a></li>
+      <li><a href="#sec6">Structured Defence Q&amp;A Responses</a></li>
+    </ol>
+  </div>
+
+  <!-- SECTION 1 -->
+  <h2 id="sec1">1. Executive Summary</h2>
+  <p>
+    In response to Examiner Feedback Item #3 &mdash; <em>&ldquo;Cross-check the reported accuracy figures. Chapter 5 and Chapter 8 contain inconsistent results.&rdquo;</em> &mdash;
+    every numerical performance claim across the submitted LaTeX manuscript (<code>Abstract</code>, <code>Chapter 1</code>, <code>Chapter 3</code>,
+    <code>Chapter 5</code>, <code>Chapter 8</code>, and <code>Appendices</code>) was systematically cross-checked against all recorded experimental outputs in the project repository
+    (<code>results/encoder_v16_cv.csv</code>, <code>results/phase_i_comparison.csv</code>, <code>reports/v15_training.md</code>, <code>reports/v15_cv.md</code>,
+    <code>reports/v16_cv.md</code>, <code>reports/v15_vs_v16_comparison.md</code>, <code>reports/FINAL_REPORT.md</code>, <code>README.md</code>,
+    <code>src/show_results.py</code>, and <code>tests/test_stress.py</code>).
+  </p>
+
+  <div class="box danger">
+    <div class="box-title">Core Finding: Seven Verifiable Metric Contradictions and Reporting Errors</div>
+    <p style="margin-bottom:6px;">
+      The audit confirms that <strong>Chapter 5</strong> (<code>ResultsAndEvaluationU.tex</code>) and <strong>Chapter 8</strong> (<code>ConclusionAndFutureWork.tex</code>)
+      rely on mismatched numbers inherited from conflicting passages inside <code>reports/FINAL_REPORT.md</code>, omit recorded fold results while still including them in averages,
+      and conflate <strong>out-of-fold cross-validation</strong> with <strong>in-corpus re-evaluation on the training set</strong>:
+    </p>
+    <ul style="margin-bottom:0;">
+      <li><strong>99.4% vs. 0.976 (97.6%):</strong> Chapter 5 reports <strong>99.4%</strong> on &ldquo;the cleaned test set,&rdquo; whereas Chapter 8 reports <strong>0.976 (97.6%)</strong> on &ldquo;the original v16 test set.&rdquo; In reality, 99.4% has no source anywhere in the repository, and 97.6% is an <em>in-corpus re-evaluation on all 5,146 rows of <code>corpus_v16.parquet</code></em> (the training data itself).</li>
+      <li><strong>Incomplete Table 5.1 vs. Mean:</strong> Chapter 5 lists Fold 4 Severity Accuracy as <code>Not reported</code>, yet reports a mean of <strong>90.91%</strong>. Folds 0&ndash;3 alone average <strong>90.71%</strong>; the 90.91% mean requires Fold 4&rsquo;s <strong>91.69%</strong>, which is explicitly recorded in <code>results/encoder_v16_cv.csv</code>.</li>
+      <li><strong>Mismatched Delta Claims in Chapter 8:</strong> Chapter 8 claims adding ~3,000 synthetic rows gave <strong>+1.2 pp</strong> and cleaning 21 labels gave <strong>+5.5 pp</strong>. In actual 5-fold CV, the 21-label cleanup shifted category accuracy by only <strong>+0.33 pp</strong> (91.95% &rarr; 92.28%) and severity by <strong>&minus;0.12 pp</strong> (91.03% &rarr; 90.91%); the +5.5 pp figure came from in-corpus re-evaluation (92.1% &rarr; 97.6%).</li>
+      <li><strong>Baseline v11 &amp; Omitted Holdout:</strong> Chapter 5 reports <code>v11</code> as <strong>84.00% / 81.00%</strong>, contradicting <code>results/phase_i_comparison.csv</code> (<strong>86.49% / 82.43%</strong>), and omits the <strong>85.71%</strong> unseen real-source holdout accuracy (<em>n</em> = 182) documented in <code>README.md</code>.</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 2 -->
+  <h2 id="sec2">2. Master Accuracy Reconciliation Matrix</h2>
+  <p>
+    Table 1 maps every reported performance figure in the LaTeX report against its true experimental source in the repository.
+  </p>
+
+  <table>
+    <caption>Table 1: Cross-Check of All Accuracy Figures Across Report Chapters and Repository Ground Truth</caption>
+    <thead>
+      <tr>
+        <th style="width:20%;">Metric / Version</th>
+        <th style="width:17%;">Chapter 5<br>(<code>ResultsAndEval</code>)</th>
+        <th style="width:17%;">Chapter 8 &amp; Other Chapters</th>
+        <th style="width:28%;">Verified Ground Truth in Repo</th>
+        <th style="width:18%;">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>v16 5-Fold CV Mean</strong><br>(Cat Acc / Sev Acc)</td>
+        <td><strong>92.28%</strong> / <strong>90.91%</strong><br>(Table 5.1, L77, L83)</td>
+        <td>Ch. 8 L32: <strong>92.28%</strong> / <strong>90.91%</strong><br>Abstract &amp; Ch. 1: 92.28% / 90.91%</td>
+        <td><code>results/encoder_v16_cv.csv</code> &amp; <code>reports/v16_cv.md</code>:<br>Cat = <strong>0.9228</strong>, Sev = <strong>0.9091</strong>.</td>
+        <td><span class="tag t-ok">Consistent</span><br><small>(Note: mean of 10 fold&times;seed runs)</small></td>
+      </tr>
+      <tr>
+        <td><strong>v16 Fold 4 Severity Acc</strong></td>
+        <td><strong>Not reported</strong><br>(Table 5.1, L75)</td>
+        <td>Not listed separately</td>
+        <td><code>results/encoder_v16_cv.csv</code> L6 &amp; <code>overall summery.png</code>: <strong>0.9169 (91.69%)</strong>. (Folds 0&ndash;3 alone = 90.71%, not 90.91%.)</td>
+        <td><span class="tag t-err">Missing / Math Conflict</span></td>
+      </tr>
+      <tr>
+        <td><strong>v16 Per-Class / &ldquo;Test Set&rdquo; Accuracy</strong></td>
+        <td><strong>99.4%</strong> on &ldquo;the cleaned test set&rdquo; (L87, L289)</td>
+        <td>Ch. 8 L32: <strong>0.976</strong> (97.6%) on &ldquo;original v16 test set&rdquo;</td>
+        <td><code>reports/v15_vs_v16_comparison.md</code> &amp; <code>show_results.py</code>: <strong>97.6%</strong> overall on <code>corpus_v16.parquet</code> (5,146 training rows, <em>in-corpus re-eval</em>). <strong>99.4% does not exist</strong> (inherited from <code>FINAL_REPORT.md</code> Abstract).</td>
+        <td><span class="tag t-err">Direct Contradiction</span></td>
+      </tr>
+      <tr>
+        <td><strong>Unseen Real-Source Holdout (<em>n</em> = 182)</strong></td>
+        <td>Omitted</td>
+        <td>Omitted</td>
+        <td><code>README.md</code> L271&ndash;276: Cat Acc = <strong>85.71%</strong> (Macro F1 = 0.67), Sev Acc = <strong>80.77%</strong> (Weighted F1 = 0.81).</td>
+        <td><span class="tag t-warn">Omitted Key Result</span></td>
+      </tr>
+      <tr>
+        <td><strong>Label Cleanup Impact (v15 &rarr; v16)</strong></td>
+        <td>Table 5.4: 91.95% &rarr; 92.28% (cat), 91.03% &rarr; 90.91% (sev)</td>
+        <td>Ch. 8 L39: &ldquo;correcting 21 borderline labels resulted in an improvement of ~<strong>5.5 pp</strong>&rdquo;</td>
+        <td>On 5-fold CV: <strong>+0.33 pp</strong> cat (91.95%&rarr;92.28%), <strong>&minus;0.12 pp</strong> sev (91.03%&rarr;90.91%).<br>On in-corpus 5,146 re-eval: <strong>+5.5 pp</strong> (92.1%&rarr;97.6%).</td>
+        <td><span class="tag t-err">Mixed Protocols</span></td>
+      </tr>
+      <tr>
+        <td><strong>Synthetic Data Impact</strong></td>
+        <td>Table 5.4: v14c (4,171 rows, 4-class) 90.49% &rarr; v15 (5,146 rows, 5-class) 91.95%</td>
+        <td>Ch. 8 L39: &ldquo;Adding ~3,000 synthetic rows improved accuracy by ~<strong>1.2 pp</strong>&rdquo;</td>
+        <td>v14c &rarr; v15 added <strong>975</strong> v7 rows (+<strong>1.46 pp</strong> cat CV, +<strong>2.11 pp</strong> sev CV). The &ldquo;+1.2 pp / ~3,000 rows&rdquo; claim has no logged CSV or comparison table in the repo.</td>
+        <td><span class="tag t-warn">Unverified Delta</span></td>
+      </tr>
+      <tr>
+        <td><strong>Baseline v11 (3-Class)</strong></td>
+        <td>Table 5.4 L269: <strong>84.00%</strong> cat / <strong>81.00%</strong> sev</td>
+        <td>Not listed in Ch. 8</td>
+        <td><code>results/phase_i_comparison.csv</code> &amp; <code>README.md</code> (<em>n</em>=74): <strong>86.49%</strong> (86.5%) cat / <strong>82.43%</strong> (82.4%) sev. Also <strong>v12</strong> (86.5% / 85.1% at <em>t</em>=0.60) is missing from Ch. 5.</td>
+        <td><span class="tag t-err">Mismatch with CSV</span></td>
+      </tr>
+      <tr>
+        <td><strong>Baseline v8 (Rule-Only)</strong></td>
+        <td>Table 5.4 L267: <strong>65.00%</strong> cat / <strong>62.00%</strong> sev</td>
+        <td>Not listed in Ch. 8</td>
+        <td>Copied from <code>FINAL_REPORT.md</code> L362; no backing script or CSV exists in the repository.</td>
+        <td><span class="tag t-warn">Unbacked in Repo</span></td>
+      </tr>
+      <tr>
+        <td><strong>Single-Head vs. Ensemble (v16)</strong></td>
+        <td>Not mentioned</td>
+        <td>Ch. 3 L262: Ensemble <strong>92.28%</strong> vs. Single-head <strong>91.8%</strong></td>
+        <td><code>FINAL_REPORT.md</code> L159 says single-head 0.918 vs. ensemble <strong>0.928</strong>. Neither 0.918 nor 0.928 appears in <code>encoder_v16_cv.csv</code>.</td>
+        <td><span class="tag t-warn">Unverified / Typo</span></td>
+      </tr>
+      <tr>
+        <td><strong>Confusion Analysis Denominators</strong></td>
+        <td>12/<strong>721</strong> Benign (1.7%); 7/<strong>1,151</strong> Constructive (0.6%) (L96&ndash;98)</td>
+        <td>Ch. 4 Table 4.1: <strong>700</strong> Benign; <strong>1,172</strong> Constructive</td>
+        <td>721 &amp; 1,151 are pre-cleanup <code>corpus_v16</code> counts (v15), not post-cleanup <code>corpus_v17</code> counts. Also, 93.5% Benign accuracy in <code>v15_vs_v16_comparison.md</code> implies ~47 errors, not 12.</td>
+        <td><span class="tag t-err">Version &amp; Count Mismatch</span></td>
+      </tr>
+      <tr>
+        <td><strong>Unit &amp; Stress Tests</strong></td>
+        <td>21/21 (100%), 72/72 (100%) (Table 5.2)</td>
+        <td>Abstract &amp; Ch. 1: 21/21, 72/72 (100% action accuracy)</td>
+        <td><code>test_stress.py</code> passes on <strong>action accuracy only</strong> (72/72 = 100%); <code>v15_training.md</code> L90 notes full-match (cat+dir+tgt+act) is <strong>75%</strong>.</td>
+        <td><span class="tag t-info">Needs Clarification</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 3 -->
+  <h2 id="sec3">3. Detailed Analysis of Each Discrepancy</h2>
+
+  <h3>3.1 Contradiction Between 99.4% (Chapter 5) and 0.976 / 97.6% (Chapter 8)</h3>
+  <p>
+    In <code>ResultsAndEvaluationU.tex</code> (lines 87 and 289), Chapter 5 states:
+    <em>&ldquo;The final model also achieved a reported per-class accuracy of <strong>99.4%</strong> on the cleaned test set.&rdquo;</em>
+    Conversely, in <code>ConclusionAndFutureWork.tex</code> (line 32), Chapter 8 states:
+    <em>&ldquo;The original v16 test set also showed a reported per-class accuracy of <strong>0.976</strong>.&rdquo;</em>
+  </p>
+  <p>
+    Checking the repository shows how this error originated: <code>reports/FINAL_REPORT.md</code> itself contains an internal contradiction between its Abstract
+    (line 14: <em>&ldquo;99.4 % per-class accuracy on the cleaned test set&rdquo;</em>) and its Section 5.2 (line 331: <em>&ldquo;Overall 0.976&rdquo;</em>).
+    The Chapter 5 writer copied <code>99.4%</code> from the Abstract, while the Chapter 8 writer copied <code>0.976</code> from Section 5.2.
+    More importantly, <code>reports/v15_vs_v16_comparison.md</code> (lines 3&ndash;17) proves that the <strong>97.6%</strong> figure
+    (<code>Benign</code>: 93.5%, <code>Constructive_Criticism</code>: 98.4%, <code>Defamation_Risk</code>: 99.9%, <code>Harmful_Criticism_or_Abuse</code>: 97.3%, <code>Rumor_Misinfo</code>: 97.9%)
+    was measured by re-evaluating the trained v16 heads on <code>corpus_v16.parquet</code> (all 5,146 training rows, prior to the 21 label edits).
+    Therefore, <strong>97.6% is an in-corpus training re-evaluation score, not an unseen test-set accuracy, and 99.4% should be removed entirely</strong>.
+  </p>
+
+  <h3>3.2 Chapter 5 Table 5.1 Arithmetic Inconsistency (Fold 4 &ldquo;Not Reported&rdquo;)</h3>
+  <p>
+    In Chapter 5 Table 5.1 (<code>ResultsAndEvaluationU.tex</code>, lines 67&ndash;78), Fold 4 Severity Accuracy is written as <code>Not reported</code>,
+    yet the bottom row reports a Mean Severity Accuracy of <strong>90.91%</strong>. Verifying the arithmetic directly shows:
+  </p>
+  <ul>
+    <li><strong>Mean of Folds 0&ndash;3 only:</strong> (91.41 + 91.16 + 89.07 + 91.21) / 4 = 362.85 / 4 = <strong>90.7125% (90.71%)</strong> &ne; 90.91%.</li>
+    <li><strong>Actual 5-fold record in <code>results/encoder_v16_cv.csv</code>, <code>reports/v16_cv.md</code>, and <code>overall summery.png</code>:</strong>
+        Fold 4 Severity Accuracy is <strong>0.9169 (91.69%)</strong>.</li>
+    <li><strong>Mean of all 5 folds (including Fold 4 = 91.69%):</strong> (91.41 + 91.16 + 89.07 + 91.21 + 91.69) / 5 = 454.54 / 5 = <strong>90.908% &approx; 90.91%</strong>.</li>
+  </ul>
+  <p>
+    Thus, Fold 4&rsquo;s 91.69% severity score was accidentally dropped from Table 5.1 while its contribution to the 5-fold average (90.91%) remained.
+  </p>
+
+  <h3>3.3 Baseline Comparison Mismatch: Chapter 5 Table 5.4 vs. <code>phase_i_comparison.csv</code></h3>
+  <p>
+    Chapter 5 Table 5.4 reports <code>v11 (3-class BanglishBERT)</code> at <strong>84.00%</strong> Category Accuracy and <strong>81.00%</strong> Severity Accuracy.
+    However, the project&rsquo;s actual logged CSV (<code>results/phase_i_comparison.csv</code>) and <code>README.md</code> (lines 298&ndash;303) report:
+  </p>
+  <ul>
+    <li><code>v11 (3-fold &times; 3 seeds, n_test = 74)</code>: <strong>86.49%</strong> (86.5%) Category Accuracy, <strong>82.43%</strong> (82.4%) Severity Accuracy (Severity F1 = 0.721, QWK = 0.455).</li>
+    <li><code>v12 (5-fold &times; 3 seeds, n_test = 74, t = 0.5)</code>: <strong>86.49%</strong> Category Accuracy, <strong>81.08%</strong> Severity Accuracy (Severity F1 = 0.692, QWK = 0.401).</li>
+    <li><code>v12 (5-fold, t = 0.60, n_test = 74)</code>: <strong>86.49%</strong> Category Accuracy, <strong>85.14%</strong> (85.1%) Severity Accuracy (Severity F1 = 0.776, QWK = 0.557).</li>
+  </ul>
+  <p>
+    Additionally, Table 5.4 compares models across <em>different datasets and class counts</em> (3-class on <em>n</em> = 74 vs. 4-class on 4,171 rows vs. 5-class on 5,146 rows)
+    without explicitly marking the dataset size and evaluation split in the comparison table.
+  </p>
+
+  <h3>3.4 Chapter 8 Impact Claims (+1.2 pp and +5.5 pp) vs. Actual CV Deltas</h3>
+  <p>
+    Chapter 8 (<code>ConclusionAndFutureWork.tex</code>, line 39) states:
+    <em>&ldquo;Adding approximately 3,000 synthetic rows improved accuracy by around <strong>1.2 percentage points</strong>, while correcting 21 borderline labels resulted in an improvement of approximately <strong>5.5 percentage points</strong>.&rdquo;</em>
+    Cross-checking the CV logs reveals two major issues with this sentence:
+  </p>
+  <ol>
+    <li><strong>The +5.5 pp improvement is from in-corpus training-set re-evaluation, not 5-fold CV:</strong>
+        Comparing <code>reports/v15_cv.md</code> (5-fold CV on <code>corpus_v16</code>) against <code>reports/v16_cv.md</code> (5-fold CV on <code>corpus_v17</code>),
+        relabeling 21 rows changed 5-fold CV Category Accuracy from <strong>91.95% &rarr; 92.28% (+0.33 pp)</strong> and changed Severity Accuracy from
+        <strong>91.03% &rarr; 90.91% (&minus;0.12 pp)</strong>. The <strong>+5.5 pp</strong> figure comes from <code>reports/v15_vs_v16_comparison.md</code>,
+        which re-scored both models on the 5,146-row <code>corpus_v16.parquet</code> (92.1% &rarr; 97.6% = +5.5 pp). Presenting +5.5 pp without stating it is an
+        in-corpus re-evaluation overstates generalization gain.</li>
+    <li><strong>The +1.2 pp / &ldquo;~3,000 synthetic rows&rdquo; delta is inconsistent with v14c &rarr; v15:</strong>
+        Between v14c (4,171 rows, 4 classes) and v15 (5,146 rows, 5 classes), <strong>975</strong> synthetic v7 rows were added (not 3,000), and CV category accuracy
+        moved from <strong>90.49% &rarr; 91.95% (+1.46 pp)</strong> while severity accuracy moved from <strong>88.92% &rarr; 91.03% (+2.11 pp)</strong>.
+        No logged experiment in the repository isolates a +1.2 pp gain from adding 3,000 synthetic rows.</li>
+  </ol>
+
+  <h3>3.5 Confusion Analysis Denominators and Missing Figures</h3>
+  <p>
+    Chapter 5 &sect;5.3.3 (<code>ResultsAndEvaluationU.tex</code>, lines 96&ndash;98) cites <em>&ldquo;12 out of <strong>721</strong> Benign cases (1.7%)&rdquo;</em>
+    and <em>&ldquo;7 out of <strong>1,151</strong> Constructive Criticism cases (0.6%)&rdquo;</em>. Those denominators (721 and 1,151) belong to the
+    <em>pre-cleanup</em> <code>corpus_v16.parquet</code> distribution, whereas Chapter 4 Table 4.1 reports the <em>post-cleanup</em> <code>corpus_v17.parquet</code>
+    counts (<strong>700</strong> Benign and <strong>1,172</strong> Constructive Criticism). Furthermore, 12 errors out of 721 would imply 98.3% Benign accuracy,
+    whereas <code>reports/v15_vs_v16_comparison.md</code> reports <strong>93.5%</strong> Benign accuracy for v16 (~47 errors out of 721), indicating that 12 and 7
+    were only single pairwise confusion cells (to <code>Harmful_Criticism_or_Abuse</code>) rather than total class errors. Finally, Appendix F.3
+    (<code>Appendices.tex</code>, lines 451&ndash;465) loads <code>images/1.png</code> (a CLI output screenshot) for both the Classification Report and Confusion Matrix figures.
+  </p>
+
+  <h3>3.6 Single-Head vs. Ensemble Accuracy and Omitted Real-Source Holdout</h3>
+  <p>
+    Chapter 3 (<code>SystemAnalysisAndDesignU.tex</code>, line 262) compares <strong>92.28%</strong> (ten-head ensemble) against <strong>91.8%</strong>
+    (single-head model), whereas <code>FINAL_REPORT.md</code> (line 159) wrote <strong>0.928 (92.8%)</strong> vs. 0.918. Crucially, inspection of
+    <code>src/models/train_encoder_v16.py</code> (lines 181&ndash;192) shows that <code>92.28%</code> in <code>results/encoder_v16_cv.csv</code> is the
+    <strong>arithmetic mean of the 10 individual (fold &times; seed) validation accuracies</strong>, not a probability-averaged ensemble evaluation.
+    Meanwhile, <code>README.md</code> (lines 271&ndash;276) documents an <strong>unseen real-source holdout (<em>n</em> = 182 real-world posts)</strong>
+    achieving <strong>85.71%</strong> Category Accuracy (Weighted F1 = 0.86, Macro F1 = 0.67) and <strong>80.77%</strong> Severity Accuracy (Weighted F1 = 0.81,
+    Macro F1 = 0.80) &mdash; an essential real-world generalization metric that was left out of Chapters 5 and 8.
+  </p>
+
+  <h3>3.7 Stress-Test &ldquo;100% Accuracy&rdquo; Scope and Demo Count</h3>
+  <p>
+    In <code>tests/test_stress.py</code> (lines 687&ndash;735), a case passes whenever the predicted moderation <strong>action</strong> matches <code>expect_action</code>;
+    category and direction mismatches are treated as soft warnings. Thus, <code>72/72 = 100%</code> in Table 5.2 measures <strong>policy-action accuracy</strong>
+    (as <code>reports/v15_training.md</code> line 90 notes: <em>&ldquo;100% action accuracy, 75% full-match&rdquo;</em>). Also, Chapter 5 Table 5.3 lists
+    <strong>8</strong> representative demo posts (with a stray <code>```latex</code> fence on line 167 and <code>Shune6i</code>/<code>Shunechi</code> spelling drift),
+    whereas <code>src/show_results.py</code> runs <strong>9</strong> demo cases.
+  </p>
+
+  <!-- SECTION 4 -->
+  <h2 id="sec4">4. Canonical Accuracy Baseline (Single Source of Truth)</h2>
+  <p>
+    To guarantee 100% consistency across Abstract, Chapter 1, Chapter 3, Chapter 5, and Chapter 8, all evaluation results should be separated cleanly by
+    evaluation protocol as shown in Table 2.
+  </p>
+
+  <table>
+    <caption>Table 2: Recommended Single Source of Truth for All Model Evaluation Metrics</caption>
+    <thead>
+      <tr>
+        <th style="width:24%;">Evaluation Protocol</th>
+        <th style="width:22%;">Dataset / Scope</th>
+        <th style="width:26%;">Verified Result</th>
+        <th style="width:28%;">What It Validly Measures</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. 5-Fold &times; 2-Seed Stratified CV</strong><br>(<code>encoder_v16_cv.csv</code>)</td>
+        <td><code>corpus_v17.parquet</code><br>(5,146 rows, 5 classes)</td>
+        <td>Category Acc: <strong>92.28%</strong> (Fold range: 91.25%&ndash;93.34%)<br>Severity Acc: <strong>90.91%</strong> (Fold range: 89.07%&ndash;91.69%, incl. Fold 4 = 91.69%)</td>
+        <td>Out-of-fold generalization across the combined real + synthetic 5-class corpus (mean across 10 fold&times;seed runs).</td>
+      </tr>
+      <tr>
+        <td><strong>2. Unseen Real-Source Holdout</strong><br>(<code>README.md</code> &sect;Results)</td>
+        <td>182 real-world posts<br>(excluded from training/CV)</td>
+        <td>Category Acc: <strong>85.71%</strong> (Weighted F1: 0.86, Macro F1: 0.67)<br>Severity Acc: <strong>80.77%</strong> (Weighted F1: 0.81, Macro F1: 0.80)</td>
+        <td>True out-of-sample generalization on unseen real social media posts without synthetic templates.</td>
+      </tr>
+      <tr>
+        <td><strong>3. In-Corpus Re-Evaluation</strong><br>(<code>v15_vs_v16_comparison.md</code>)</td>
+        <td><code>corpus_v16.parquet</code><br>(5,146 rows, pre-cleanup)</td>
+        <td>Overall: <strong>97.6%</strong> (up from 92.1% in v15, +5.5 pp)<br><small>Benign 93.5%, Constructive 98.4%, Defamation 99.9%, Harmful 97.3%, Rumor 97.9%</small></td>
+        <td>In-corpus consistency on the training corpus; <em>must not</em> be labeled as an unseen test set (replaces erroneous 99.4%).</td>
+      </tr>
+      <tr>
+        <td><strong>4. Deterministic Rule &amp; Policy Verification</strong></td>
+        <td><code>test_criticism.py</code> (21 cases)<br><code>test_stress.py</code> (72 cases)</td>
+        <td>Unit Tests: <strong>21/21 (100%)</strong><br>Stress Tests: <strong>72/72 (100% policy-action accuracy)</strong></td>
+        <td>End-to-end rule override and YAML policy-action consistency on hand-curated edge cases.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 5 -->
+  <h2 id="sec5">5. Revised LaTeX Sections Ready for Chapters 5 and 8</h2>
+  <p>
+    Replacing the affected tables and paragraphs in <code>ResultsAndEvaluationU.tex</code> (Chapter 5) and <code>ConclusionAndFutureWork.tex</code> (Chapter 8)
+    with the revised LaTeX below eliminates every inconsistency flagged by the examiner.
+  </p>
+
+  <h3>5.1 Revised Chapter 5 Table 5.1 and Subsection 5.3.2 (<code>ResultsAndEvaluationU.tex</code>)</h3>
+  <pre>\begin{table}[htbp]
+\centering
+\caption{5-Fold Cross-Validation Results of the Final v16 Model (Mean Across 2 Random Seeds per Fold)}
+\label{tab:cv_results}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Fold} & \textbf{Category Accuracy} & \textbf{Severity Accuracy} \\
+\hline
+0 & 91.94\% & 91.41\% \\
+\hline
+1 & 92.91\% & 91.16\% \\
+\hline
+2 & 91.93\% & 89.07\% \\
+\hline
+3 & 91.25\% & 91.21\% \\
+\hline
+4 & 93.34\% & 91.69\% \\
+\hline
+\textbf{Mean} & \textbf{92.28\%} & \textbf{90.91\%} \\
+\hline
+\end{tabular}
+\normalsize
+\end{table}
+
+\subsection{In-Corpus Re-Evaluation and Unseen Real-Source Holdout}
+
+To examine class-wise behavior after the 21-label cleanup, the v16 ensemble was re-evaluated on the 5,146-row \texttt{corpus\_v16.parquet} dataset, achieving 97.6\% overall category accuracy (Benign: 93.5\%, Constructive Criticism: 98.4\%, Defamation Risk: 99.9\%, Harmful Criticism or Abuse: 97.3\%, and Rumor / Misinformation: 97.9\%). Because this re-evaluation includes training instances, it reflects in-corpus consistency rather than unseen generalization.
+
+To evaluate real-world generalization without synthetic templates, the pipeline was additionally tested on an unseen real-source holdout set ($n = 182$ posts excluded from training and cross-validation), achieving 85.71\% category accuracy (Weighted F1: 0.86, Macro F1: 0.67) and 80.77\% binary severity accuracy (Weighted F1: 0.81, Macro F1: 0.80).</pre>
+
+  <h3>5.2 Revised Chapter 5 Model Comparison Table (<code>ResultsAndEvaluationU.tex</code>, Table 5.4)</h3>
+  <pre>\begin{table}[htbp]
+\centering
+\caption{Performance Comparison Across Model Versions (With Respective Evaluation Splits Noted)}
+\label{tab:model_comparison}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|p{0.14\textwidth}|c|c|p{0.38\textwidth}|}
+\hline
+\textbf{Version} & \textbf{Category Acc.} & \textbf{Severity Acc.} & \textbf{Evaluation Protocol &amp; Notes} \\
+\hline
+v11 & 86.49\% & 82.43\% & 3-class BanglishBERT (3-fold $\times$ 3 seeds; $n_{\text{test}}=74$) \\
+\hline
+v12 ($t=0.60$) & 86.49\% & 85.14\% & 5-fold $\times$ 3 seeds; calibrated severity threshold ($n_{\text{test}}=74$) \\
+\hline
+v14c & 90.49\% & 88.92\% & 4-class model; 5-fold CV on 4,171 rows \\
+\hline
+v15 & 91.95\% & 91.03\% & First 5-class model; 5-fold CV on 5,146 rows \\
+\hline
+\textbf{v16} & \textbf{92.28\%} & \textbf{90.91\%} & \textbf{5-class model; 5-fold CV on 5,146 rows (21 labels cleaned)} \\
+\hline
+\end{tabular}
+\normalsize
+\end{table}</pre>
+
+  <h3>5.3 Revised Chapter 8 Key Findings &amp; Impact Statement (<code>ConclusionAndFutureWork.tex</code>)</h3>
+  <pre>\item \textbf{Experimental Performance:}
+The v16 model achieved 92.28\% category accuracy and 90.91\% severity accuracy across five-fold cross-validation with two random seeds on \texttt{corpus\_v17.parquet}. On an unseen real-source holdout ($n=182$), the system achieved 85.71\% category accuracy and 80.77\% severity accuracy, while in-corpus re-evaluation on the 5,146-row corpus reached 97.6\% overall per-class accuracy.
+
+During experimentation, expanding from the 4-class v14c corpus (4,171 rows) to the 5-class v15 corpus (5,146 rows, adding 975 \texttt{synthetic\_v7} samples) improved 5-fold CV category accuracy from 90.49\% to 91.95\% (+1.46 percentage points) and severity accuracy from 88.92\% to 91.03\% (+2.11 percentage points). Subsequently, correcting 21 borderline labels between v15 and v16 improved 5-fold CV category accuracy from 91.95\% to 92.28\% (+0.33 percentage points, with severity accuracy at 90.91\%) while increasing in-corpus re-evaluation accuracy on \texttt{corpus\_v16.parquet} from 92.1\% to 97.6\% (+5.5 percentage points).</pre>
+
+  <!-- SECTION 6 -->
+  <h2 id="sec6">6. Structured Defence Q&amp;A Responses</h2>
+
+  <div class="qa">
+    <div class="qa-q">Q1. Why does Chapter 5 report 99.4% accuracy while Chapter 8 reports 0.976 (97.6%)?</div>
+    <p style="margin-bottom:0;">
+      <strong>Recommended Response:</strong> Thank you for pointing out that discrepancy, Sir. The 99.4% figure in Chapter 5 was carried over from an earlier draft summary and is not backed by our experimental logs. The verified number is <strong>97.6%</strong> (0.976), recorded in <code>reports/v15_vs_v16_comparison.md</code> and <code>src/show_results.py</code>. However, we also want to be transparent that 97.6% is an <em>in-corpus re-evaluation</em> across all 5,146 rows of <code>corpus_v16.parquet</code>; our primary out-of-fold generalization metrics are <strong>92.28%</strong> category accuracy and <strong>90.91%</strong> severity accuracy from 5-fold cross-validation, alongside <strong>85.71%</strong> category accuracy on an unseen real-source holdout of 182 posts.
+    </p>
+  </div>
+
+  <div class="qa">
+    <div class="qa-q">Q2. In Chapter 5 Table 5.1, Fold 4 severity accuracy says &ldquo;Not reported.&rdquo; How was the 90.91% mean computed?</div>
+    <p style="margin-bottom:0;">
+      <strong>Recommended Response:</strong> Fold 4 severity accuracy was accidentally omitted when transcribing Table 5.1 into LaTeX. In <code>results/encoder_v16_cv.csv</code> and <code>reports/v16_cv.md</code>, Fold 4 severity accuracy is recorded as <strong>91.69%</strong> (0.9169). Averaging all five folds (91.41%, 91.16%, 89.07%, 91.21%, and 91.69%) yields <strong>90.908% (&approx; 90.91%)</strong>, whereas Folds 0&ndash;3 alone would be 90.71%. We have restored 91.69% in Table 5.1.
+    </p>
+  </div>
+
+  <div class="qa">
+    <div class="qa-q">Q3. Chapter 8 states that cleaning 21 labels improved accuracy by 5.5 percentage points, yet Table 5.4 shows only 91.95% to 92.28% (+0.33 pp). Which is correct?</div>
+    <p style="margin-bottom:0;">
+      <strong>Recommended Response:</strong> Both numbers come from two different evaluation scopes that were not clearly distinguished in the original Chapter 8 sentence. In 5-fold cross-validation, cleaning 21 labels raised category accuracy by <strong>+0.33 percentage points</strong> (91.95% &rarr; 92.28%) and shifted severity accuracy by &minus;0.12 percentage points (91.03% &rarr; 90.91%). The <strong>+5.5 percentage-point</strong> gain (92.1% &rarr; 97.6%) occurred in the in-corpus re-evaluation logged in <code>reports/v15_vs_v16_comparison.md</code>. Our revised Chapter 8 text reports both figures separately with their exact evaluation scope.
+    </p>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,181 @@
+token,log_odds,c1_count,c0_count,class
+gobor,8.459914055493389,9,0,Slang
+khey,8.459914055493389,9,0,Slang
+goła,8.20891668491964,7,0,Slang
+setting,8.20891668491964,7,0,Slang
+dicche,8.055003732420257,6,0,Slang
+dhorie,8.055003732420257,6,0,Slang
+hoshfiyar,8.055003732420257,6,0,Slang
+dhukle,8.055003732420257,6,0,Slang
+dalal,8.055003732420257,6,0,Slang
+xorat,7.873014898969915,5,0,Slang
+filup,7.873014898969915,5,0,Slang
+jwie,7.873014898969915,5,0,Slang
+kola,7.65037022519162,4,0,Slang
+baal,7.65037022519162,4,0,Slang
+kothakar,7.65037022519162,4,0,Slang
+deklei,7.65037022519162,4,0,Slang
+pukurer,7.363519062633926,3,0,Slang
+rniti,7.363519062633926,3,0,Slang
+vici,6.959713705944126,2,0,Slang
+bhandami,6.959713705944126,2,0,Slang
+likhte,6.959713705944126,2,0,Slang
+ইউজফ,6.959713705944126,2,0,Slang
+bariye,6.959713705944126,2,0,Slang
+কচ,6.959713705944126,2,0,Slang
+bonded,6.959713705944126,2,0,Slang
+cheleder,6.959713705944126,2,0,Slang
+এহন,6.959713705944126,2,0,Slang
+nitibaz,6.959713705944126,2,0,Slang
+edit,6.959713705944126,2,0,Slang
+paca,6.959713705944126,2,0,Slang
+পড়ছ,7.905585248429851,8,0,Criticism
+obosta,7.6183192358967,6,0,Criticism
+hoilo,7.213685728668062,4,0,Criticism
+chap,7.213685728668062,4,0,Criticism
+ইতরগ,7.213685728668062,4,0,Criticism
+daffodil,6.926834566110368,3,0,Criticism
+haler,6.523029209420568,2,0,Criticism
+but,6.523029209420568,2,0,Criticism
+মরল,6.523029209420568,2,0,Criticism
+chobi,6.523029209420568,2,0,Criticism
+parsi,6.523029209420568,2,0,Criticism
+lagto,6.523029209420568,2,0,Criticism
+jiool,6.523029209420568,2,0,Criticism
+oidar,6.523029209420568,2,0,Criticism
+family,6.523029209420568,2,0,Criticism
+man,6.523029209420568,2,0,Criticism
+লস,6.523029209420568,2,0,Criticism
+mastir,6.523029209420568,2,0,Criticism
+mins,6.523029209420568,2,0,Criticism
+macher,6.523029209420568,2,0,Criticism
+pathiye,6.523029209420568,2,0,Criticism
+ছলচ,6.523029209420568,2,0,Criticism
+20,6.523029209420568,2,0,Criticism
+ashon,6.523029209420568,2,0,Criticism
+বইত,6.523029209420568,2,0,Criticism
+7,6.523029209420568,2,0,Criticism
+valo,6.523029209420568,2,0,Criticism
+dibe,6.523029209420568,2,0,Criticism
+ইবল,6.523029209420568,2,0,Criticism
+thakar,6.523029209420568,2,0,Criticism
+অস,8.45513314869795,13,0,Sarcasm
+ইউ,8.087749927793782,9,0,Sarcasm
+তন,8.087749927793782,9,0,Sarcasm
+দরখ,7.970105617253804,8,0,Sarcasm
+নরক,7.970105617253804,8,0,Sarcasm
+কсу,7.50085077127031,5,0,Sarcasm
+ডম,7.278206097492014,4,0,Sarcasm
+মশ,7.278206097492014,4,0,Sarcasm
+wah,6.9913549349343205,3,0,Sarcasm
+এম,6.587549578244521,2,0,Sarcasm
+অপশ,6.587549578244521,2,0,Sarcasm
+আ,6.587549578244521,2,0,Sarcasm
+এইচড,6.587549578244521,2,0,Sarcasm
+উধ,6.587549578244521,2,0,Sarcasm
+টগ,6.587549578244521,2,0,Sarcasm
+thola,6.587549578244521,2,0,Sarcasm
+nibo,6.587549578244521,2,0,Sarcasm
+ণগ,6.587549578244521,2,0,Sarcasm
+আপন,6.587549578244521,2,0,Sarcasm
+id,6.587549578244521,2,0,Sarcasm
+shokto,6.587549578244521,2,0,Sarcasm
+haraile,6.587549578244521,2,0,Sarcasm
+ma,6.587549578244521,2,0,Sarcasm
+shaler,6.587549578244521,2,0,Sarcasm
+য়খ,6.587549578244521,2,0,Sarcasm
+aparadh,6.587549578244521,2,0,Sarcasm
+বপক,6.587549578244521,2,0,Sarcasm
+ষড়যন,6.587549578244521,2,0,Sarcasm
+great,6.587549578244521,2,0,Sarcasm
+মণব,6.587549578244521,2,0,Sarcasm
+মচ,9.13878120059944,14,0,Toxic criticism
+রণদ,9.06472813277494,13,0,Toxic criticism
+রদল,8.446347541297024,7,0,Toxic criticism
+জছ,8.446347541297024,7,0,Toxic criticism
+chhatra,7.887801081569004,4,0,Toxic criticism
+রখ,7.19714456232151,2,0,Toxic criticism
+gaza,7.19714456232151,2,0,Toxic criticism
+apnara,7.19714456232151,2,0,Toxic criticism
+mathar,7.19714456232151,2,0,Toxic criticism
+শতগ,7.19714456232151,2,0,Toxic criticism
+training,7.19714456232151,2,0,Toxic criticism
+courser,7.19714456232151,2,0,Toxic criticism
+doun,7.19714456232151,2,0,Toxic criticism
+rajniti,7.19714456232151,2,0,Toxic criticism
+examer,7.19714456232151,2,0,Toxic criticism
+sirsilen,7.19714456232151,2,0,Toxic criticism
+শব,7.19714456232151,2,0,Toxic criticism
+য়ও,7.19714456232151,2,0,Toxic criticism
+main,7.19714456232151,2,0,Toxic criticism
+শপ,7.19714456232151,2,0,Toxic criticism
+customer,7.19714456232151,2,0,Toxic criticism
+এজ,7.19714456232151,2,0,Toxic criticism
+basay,7.19714456232151,2,0,Toxic criticism
+টছ,7.19714456232151,2,0,Toxic criticism
+sattro,7.19714456232151,2,0,Toxic criticism
+backbone,7.19714456232151,2,0,Toxic criticism
+duiti,7.19714456232151,2,0,Toxic criticism
+rup,7.19714456232151,2,0,Toxic criticism
+gawar,7.19714456232151,2,0,Toxic criticism
+opor,7.19714456232151,2,0,Toxic criticism
+environment,7.16838531895812,1,0,Constructive criticism
+daam,7.16838531895812,1,0,Constructive criticism
+ইউট,7.16838531895812,1,0,Constructive criticism
+হসপ,7.16838531895812,1,0,Constructive criticism
+কয়দ,7.16838531895812,1,0,Constructive criticism
+সমম,7.16838531895812,1,0,Constructive criticism
+hygenic,7.16838531895812,1,0,Constructive criticism
+gulao,7.16838531895812,1,0,Constructive criticism
+very,7.16838531895812,1,0,Constructive criticism
+medicine,7.16838531895812,1,0,Constructive criticism
+উব,7.16838531895812,1,0,Constructive criticism
+biday,7.16838531895812,1,0,Constructive criticism
+non,7.16838531895812,1,0,Constructive criticism
+baraise,7.16838531895812,1,0,Constructive criticism
+hoitese,7.16838531895812,1,0,Constructive criticism
+quality,7.16838531895812,1,0,Constructive criticism
+dekha,3.241449193334677,2,1,Constructive criticism
+নয়ন,3.241449193334677,2,1,Constructive criticism
+tao,2.553264802116861,1,1,Constructive criticism
+annex,2.553264802116861,1,1,Constructive criticism
+agule,2.553264802116861,1,1,Constructive criticism
+loge,2.553264802116861,1,1,Constructive criticism
+40,2.553264802116861,1,1,Constructive criticism
+katsilam,2.553264802116861,1,1,Constructive criticism
+mosque,2.553264802116861,1,1,Constructive criticism
+ghurir,2.553264802116861,2,2,Constructive criticism
+naima,2.553264802116861,1,1,Constructive criticism
+কড়,2.553264802116861,1,1,Constructive criticism
+sara,2.553264802116861,1,1,Constructive criticism
+khaiye,2.553264802116861,1,1,Constructive criticism
+sabdhan,9.407880174493902,6,0,Toxic
+rebar,9.003246667265264,4,0,Toxic
+rakhie,9.003246667265264,4,0,Toxic
+rastar,8.71639550470757,3,0,Toxic
+ইঞ,8.31259014801777,2,0,Toxic
+নট,8.31259014801777,2,0,Toxic
+dipto,8.31259014801777,2,0,Toxic
+কলঙ,8.31259014801777,2,0,Toxic
+asha,8.31259014801777,2,0,Toxic
+টট,8.31259014801777,2,0,Toxic
+bogura,8.31259014801777,2,0,Toxic
+bolod,8.31259014801777,2,0,Toxic
+chota,8.31259014801777,2,0,Toxic
+lok,8.31259014801777,2,0,Toxic
+ridiculous,7.624405756799954,1,0,Toxic
+disappoints,7.624405756799954,1,0,Toxic
+profit,7.624405756799954,1,0,Toxic
+repeatedly,7.624405756799954,1,0,Toxic
+andhokar,4.709954468622299,11,2,Toxic
+light,4.709954468622299,11,2,Toxic
+off,4.709954468622299,11,2,Toxic
+teo,4.391841278967978,8,2,Toxic
+choitali,4.104575266434827,6,2,Toxic
+adda,4.104575266434827,6,2,Toxic
+hakim,4.104575266434827,6,2,Toxic
+alphi,4.104575266434827,6,2,Toxic
+shonlam,4.104575266434827,6,2,Toxic
+feyal,4.104575266434827,6,2,Toxic
+bachatso,4.104575266434827,6,2,Toxic
+sufia,4.019297949374805,11,4,Toxic

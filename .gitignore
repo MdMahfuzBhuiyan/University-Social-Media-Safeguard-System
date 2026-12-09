@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Data: keep the raw dataset and small reproducible processed/result artifacts tracked,
+# while ignoring scratch intermediates and large weight binaries.
+data/interim/
+data/processed/*
+!data/processed/corpus_v17.parquet
+!data/processed/synthetic_v7.parquet
+!data/processed/processed.csv
+data/splits/
+results/*
+!results/*.csv
+
+# Models & caches
+checkpoints/
+runs/
+*.pt
+*.bin
+*.safetensors
+.cache/
+hf_cache/
+wandb/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

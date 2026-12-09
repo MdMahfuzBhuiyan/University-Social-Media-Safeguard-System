@@ -1,0 +1,39 @@
+category,n,entropy_bits,sev_distribution
+Hate Speech,6,2.252,"{1: 2, 2: 1, 3: 1, 4: 1, 5: 1}"
+Destructive Criticism,19,2.129,"{0: 3, 1: 3, 2: 2, 3: 8, 4: 3}"
+Harassment,55,1.883,"{0: 1, 1: 1, 2: 12, 3: 14, 4: 25, 5: 2}"
+Rumor Spreading,8,1.811,"{2: 1, 3: 3, 4: 3, 5: 1}"
+Defamation Risks,8,1.75,"{1: 1, 2: 1, 4: 2, 5: 4}"
+Cyberbullying,27,1.621,"{1: 1, 2: 2, 3: 8, 4: 15, 5: 1}"
+Reputation-damaging Misinformation,8,1.5,"{0: 2, 3: 2, 4: 4}"
+Rumor/Misinformation,13,1.457,"{2: 7, 3: 3, 4: 3}"
+Misinformation,14,1.292,"{2: 1, 3: 10, 4: 1, 5: 2}"
+Rumors,37,1.288,"{2: 13, 3: 21, 4: 3}"
+Slang/Abusive,10,1.157,"{2: 1, 3: 2, 4: 7}"
+Criticism,362,1.13,"{0: 2, 1: 3, 2: 206, 3: 149, 4: 2}"
+Sarcasm,326,1.129,"{0: 1, 1: 5, 2: 189, 3: 130, 4: 1}"
+Toxic,121,1.002,"{0: 4, 1: 5, 2: 1, 3: 98, 4: 13}"
+Toxic Slang,4,1.0,"{2: 2, 5: 2}"
+Toxic criticism,227,0.989,"{0: 1, 1: 3, 2: 2, 3: 48, 4: 172, 5: 1}"
+Rumor,4,0.811,"{0: 1, 3: 3}"
+Slang,430,0.761,"{0: 6, 1: 10, 2: 11, 3: 17, 4: 381, 5: 5}"
+Toxic Criticism,32,0.738,"{1: 1, 3: 4, 4: 27}"
+Defamation Risk,28,0.371,"{3: 26, 5: 2}"
+Constructive criticism,123,0.245,"{1: 5, 2: 118}"
+Slang & abusive language,1,-0.0,{5: 1}
+Slang and abusive language,30,-0.0,{5: 30}
+Abusive Language,4,-0.0,{5: 4}
+Reputation Risk,1,-0.0,{5: 1}
+Positive discussion,27,-0.0,{1: 27}
+Positive Discussion,1,-0.0,{1: 1}
+Neutral discussion ,4,-0.0,{0: 4}
+Constructive,12,-0.0,{1: 12}
+Neutral,4,-0.0,{0: 4}
+Negative Feedback,6,-0.0,{3: 6}
+Misinformation ,1,-0.0,{3: 1}
+Hate speech,22,-0.0,{4: 22}
+Defamation Risk ,9,-0.0,{3: 9}
+Cyberbullying ,3,-0.0,{5: 3}
+Cyber bullying,1,-0.0,{4: 1}
+Constructive Criticism,2,-0.0,{2: 2}
+Neutral discussion,10,-0.0,{0: 10}

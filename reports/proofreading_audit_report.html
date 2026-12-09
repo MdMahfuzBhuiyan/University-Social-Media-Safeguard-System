@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete Proofreading Audit: Grammar, Terminology, Formatting, and Citations</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --paper: #ffffff;
+    --ink: #1e293b;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --light-border: #e2e8f0;
+    --primary: #1e3a8a;
+    --primary-soft: #eff6ff;
+    --warn-bg: #fffbeb;
+    --warn-border: #d97706;
+    --danger-bg: #fef2f2;
+    --danger-border: #dc2626;
+    --ok-bg: #ecfdf5;
+    --ok-border: #059669;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Georgia", "Times New Roman", "Noto Sans Bengali", serif;
+    line-height: 1.7;
+    font-size: 15.5px;
+  }
+  .page {
+    max-width: 960px;
+    margin: 32px auto;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    padding: 50px 56px 60px;
+  }
+  .doc-header {
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+  }
+  .doc-meta {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: 1.8rem;
+    line-height: 1.28;
+    color: #0f172a;
+  }
+  .subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1rem;
+    font-style: italic;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 10px 20px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--light-border);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .meta-grid strong { color: var(--ink); }
+
+  .toc {
+    background: #f8fafc;
+    border: 1px solid var(--light-border);
+    border-left: 4px solid var(--primary);
+    padding: 16px 22px;
+    margin-bottom: 28px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.9rem;
+  }
+  .toc-title {
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 20px;
+    columns: 2;
+    column-gap: 30px;
+  }
+  .toc li { margin-bottom: 4px; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc a:hover { color: var(--primary); text-decoration: underline; }
+
+  h2 {
+    margin: 32px 0 12px;
+    font-size: 1.3rem;
+    color: var(--primary);
+    border-bottom: 1px solid var(--light-border);
+    padding-bottom: 6px;
+    page-break-after: avoid;
+  }
+  h3 {
+    margin: 20px 0 8px;
+    font-size: 1.06rem;
+    color: #0f172a;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 12px; text-align: justify; }
+  ul, ol { margin: 0 0 14px; padding-left: 24px; }
+  li { margin-bottom: 5px; }
+
+  .box {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-soft);
+    padding: 13px 17px;
+    margin: 15px 0;
+    font-size: 0.94rem;
+  }
+  .box.warn { border-left-color: var(--warn-border); background: var(--warn-bg); }
+  .box.danger { border-left-color: var(--danger-border); background: var(--danger-bg); }
+  .box.ok { border-left-color: var(--ok-border); background: var(--ok-bg); }
+  .box-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .t-crit { background: #fee2e2; color: #991b1b; }
+  .t-med { background: #fef3c7; color: #92400e; }
+  .t-pol { background: #dbeafe; color: #1e40af; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+    font-size: 0.91rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fafcff; }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.84em;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  @page {
+    size: A4;
+    margin: 15mm 14mm;
+  }
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: #fff; font-size: 10.2pt; }
+    .page { max-width: none; margin: 0; border: none; box-shadow: none; padding: 0; }
+    .toc, .box, tr { break-inside: avoid; }
+    h2, h3, caption, thead { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="doc-header">
+    <div class="doc-meta">CSE 400 Final Defence &bull; Complete Proofreading &amp; Editorial Audit</div>
+    <h1>Line-by-Line Proofreading Audit: Grammar, Terminology, Formatting, and Citations</h1>
+    <p class="subtitle">Addressing Examiner Feedback Item #10 for <code>Org_CSE_400_Report_compile_fixed</code></p>
+    <div class="meta-grid">
+      <div><strong>Project:</strong> University Social Media Safeguard System</div>
+      <div><strong>Files Audited:</strong> <code>main.tex</code>, <code>references.bib</code>, 15 <code>chapters/*.tex</code></div>
+      <div><strong>Images Checked:</strong> 20 files in <code>images/</code></div>
+      <div><strong>Categories:</strong> Grammar, Terminology, LaTeX, Citations</div>
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Report Contents</div>
+    <ol>
+      <li><a href="#sec1">Executive Audit Summary</a></li>
+      <li><a href="#sec2">Grammar, Typos, and Punctuation Issues</a></li>
+      <li><a href="#sec3">Inconsistent Terminology &amp; Spelling Drift</a></li>
+      <li><a href="#sec4">LaTeX Formatting, Figures, &amp; Front-Matter Bugs</a></li>
+      <li><a href="#sec5">Citation &amp; Cross-Reference Audit</a></li>
+      <li><a href="#sec6">Prioritized Pre-Submission Fix Checklist</a></li>
+    </ol>
+  </div>
+
+  <!-- SECTION 1 -->
+  <h2 id="sec1">1. Executive Audit Summary</h2>
+  <p>
+    In response to Examiner Feedback Item #10 &mdash; <em>&ldquo;Proofread the entire report for grammatical errors, inconsistent terminology, formatting, and citation issues.&rdquo;</em> &mdash;
+    every file inside <code>Org_CSE_400_Report_compile_fixed/</code> (<code>main.tex</code>, <code>references.bib</code>, all 15 files under <code>chapters/</code>,
+    and all 20 figure assets under <code>images/</code>) was systematically audited. While the overall prose is readable and well-structured, the manuscript contains
+    multiple <strong>rendering defects</strong> (including a stray markdown code fence printed verbatim in Chapter 5 and a reused CLI screenshot in Appendix F.3),
+    <strong>template leftovers from an unrelated thesis</strong>, <strong>US/UK spelling and category-naming drift</strong>,
+    <strong>role/author-order contradictions in the front matter</strong>, and <strong>severe citation sparsity</strong>.
+  </p>
+
+  <div class="box danger">
+    <div class="box-title">Highest-Priority Defects Requiring Immediate Correction Before Re-Submission</div>
+    <ul style="margin-bottom:0;">
+      <li><strong>Stray Markdown Fence in Chapter 5:</strong> <code>ResultsAndEvaluationU.tex</code> line 167 contains a literal <code>```latex</code> line that renders directly into the compiled PDF.</li>
+      <li><strong>Duplicate Placeholder Images in Appendix F.3:</strong> <code>Appendices.tex</code> lines 454 &amp; 462 assign <code>images/1.png</code> (a terminal CLI screenshot) to <em>both</em> Figure F.13 (Classification Report) and Figure F.14 (Confusion Matrix), and reuse it again as Figure F.15(a).</li>
+      <li><strong>Unrelated Thesis Left in <code>chapters/certificate.tex</code>:</strong> Although commented out in <code>main.tex</code>, <code>certificate.tex</code> still lists <em>&ldquo;End to End Bangladeshi License Plate Detection &amp; Recognition&rdquo;</em> by Rashik Rahman et al.</li>
+      <li><strong>Front-Matter Role &amp; Name Conflicts:</strong> <code>titlepage.tex</code> lists <strong>Md. Abu Sayem</strong> as <em>Co-supervisor</em>, whereas <code>examiner.tex</code> lists him as <em>Member of the Committee (External)</em> and prints <code>Md.Mahfuz</code> without a space.</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 2 -->
+  <h2 id="sec2">2. Grammatical, Typographical, and Punctuation Errors</h2>
+  <p>
+    Table 1 lists every grammatical, spelling, punctuation, and voice error observed across the TeX sources and embedded figure labels.
+  </p>
+
+  <table>
+    <caption>Table 1: Verified Grammar, Typographical, and Punctuation Defects</caption>
+    <thead>
+      <tr>
+        <th style="width:12%;">Severity</th>
+        <th style="width:24%;">File &amp; Line</th>
+        <th style="width:32%;">Observed Text</th>
+        <th style="width:32%;">Required Correction</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="tag t-crit">Critical</span></td>
+        <td><code>chapters/examiner.tex</code> (L17)</td>
+        <td><code>\textbf{Md.Mahfuz Bhuiyan, Mazida Hakim Anisha, and Sathi Rani Das}</code></td>
+        <td>Insert space after period: <code>\textbf{Md. Mahfuz Bhuiyan, ...}</code>.</td>
+      </tr>
+      <tr>
+        <td><span class="tag t-med">Medium</span></td>
+        <td><code>chapters/Background_LiteratureReview.tex</code> (L112)</td>
+        <td><code>...and the proposed system.The comparison considers...</code></td>
+        <td>Insert space after period: <code>...proposed system. The comparison...</code>.</td>
+      </tr>
+      <tr>
+        <td><span class="tag t-med">Medium</span></td>
+        <td><code>chapters/Appendices.tex</code> (L615)</td>
+        <td><code>designed to collect victim' experiences and opinions</code></td>
+        <td>Fix possessive plural: <code>collect victims' experiences</code> (or <code>the victims' experiences</code>).</td>
+      </tr>
+      <tr>
+        <td><span class="tag t-med">Medium</span></td>
+        <td><code>chapters/time_cost.tex</code> (L136)</td>
+        <td><code>All labels were produced by the author, with additional...</code></td>
+        <td>Project has <strong>three co-authors</strong> (<code>titlepage.tex</code>, <code>Appendices.tex</code> Table D.1). Change to <code>produced by the authors</code> / <code>project team</code>.</td>
+      </tr>
+      <tr>
+        <td><span class="tag t-med">Medium</span></td>
+        <td><code>chapters/Appendices.tex</code> (L600) &amp; <code>images/</code></td>
+        <td><code>{images/overall summery.png}</code> (and <code>images/Cuu_MC.png</code>)</td>
+        <td>Fix spelling typo and remove space in filename: rename to <code>overall_summary.png</code> (spaces in image filenames break some TeX builds).</td>
+      </tr>
+      <tr>
+        <td><span class="tag t-pol">Polish</span></td>
+        <td><code>images/Dataset_overview.png</code>, <code>Dhaka_Uni.png</code>, <code>UAP.png</code>, <code>BUET.png</code></td>
+        <td>X-axis / column header spells <code>Catagory</code> [sic] (and <code>suggesstion</code>, <code>Isssue</code> in sheet preview)</td>
+        <td>Regenerate the university distribution plots with corrected axis label <code>Category</code> if time permits before binding.</td>
+      </tr>
+      <tr>
+        <td><span class="tag t-pol">Polish</span></td>
+        <td><code>chapters/certificate.tex</code> (L18)</td>
+        <td><code>University of Asia Pacific,Dhaka,Bangladesh.</code> (also unrelated thesis title/authors)</td>
+        <td>Replace entire file with UAP CSE 400 template for this project or remove unused file from submission ZIP.</td>
+      </tr>
+      <tr>
+        <td><span class="tag t-pol">Polish</span></td>
+        <td><code>chapters/titlepage.tex</code> (L4)</td>
+        <td><code>% ...if you have any quarries or problems...</code></td>
+        <td>Template author comment typo (<code>quarries</code> &rarr; <code>queries</code>); strip unused template boilerplate comments.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 3 -->
+  <h2 id="sec3">3. Inconsistent Terminology and Spelling Drift</h2>
+  <p>
+    Table 2 documents inconsistencies in US vs. UK spelling conventions, category naming, Banglish transliteration, model version identifiers, and quantitative claims across chapters.
+  </p>
+
+  <table>
+    <caption>Table 2: Terminology, Spelling, and Technical Naming Inconsistencies</caption>
+    <thead>
+      <tr>
+        <th style="width:22%;">Category of Drift</th>
+        <th style="width:38%;">Conflicting Variants Observed</th>
+        <th style="width:40%;">Standardized Recommendation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>US vs. UK English Spelling</strong></td>
+        <td>Report uses US English predominantly (<code>analyze</code>, <code>summarize</code>, <code>tokenize</code>, <code>labeling</code>, <code>rumor</code> 18&times;, <code>behavior</code> 2&times;), but mixes UK forms: <code>rumours</code> (3&times;: <code>Appendices.tex:282</code>, <code>ConclusionAndFutureWork.tex:5</code>, <code>Standards_CEP.tex:142</code>), <code>behaviour</code> (<code>ConclusionAndFutureWork.tex:84</code>), and <code>modelling</code> (<code>ConclusionAndFutureWork.tex:101</code>).</td>
+        <td>Standardize consistently to <strong>US English</strong> throughout: replace <code>rumours &rarr; rumors</code>, <code>behaviour &rarr; behavior</code>, and <code>modelling &rarr; modeling</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Category Label Formatting</strong></td>
+        <td><code>Rumor / Misinformation</code> (6&times;), <code>Rumor or Misinformation</code> (<code>abstract.tex:10</code>, <code>ConclusionAndFutureWork.tex:20</code>), <code>Rumor\_Misinfo</code>, and lowercase <code>defamation risks</code> vs. <code>Defamation Risk</code>.</td>
+        <td>Use one consistent prose convention across all chapters: <em>Benign</em>, <em>Constructive Criticism</em>, <em>Harmful Criticism or Abuse</em>, <em>Rumor / Misinformation</em>, and <em>Defamation Risk</em> (and monospace <code>Rumor_Misinfo</code> only when referencing code identifiers).</td>
+      </tr>
+      <tr>
+        <td><strong>Banglish Example Spelling</strong></td>
+        <td><code>ResultsAndEvaluationU.tex</code> Table 5.3 uses <code>Shune6i university agami soptahe...</code> in the top sub-table (L196) and <code>Shunechi university agami soptahe...</code> in the bottom sub-table (L232).</td>
+        <td>Use identical input strings across both halves of Table 5.3 (e.g., <code>Shune6i</code> in both, or clarify phonetic notation once).</td>
+      </tr>
+      <tr>
+        <td><strong>Model Version ID (<code>v12</code> vs. <code>v16</code>)</strong></td>
+        <td>Prose refers to <strong>v16</strong>, while deployment paths use <code>models/banglishbert_v12/</code> and CLI screenshots (<code>images/1.png</code>) print <code>category (v12)</code>.</td>
+        <td>Add an explicit note in Ch. 4 &amp; Appendix C explaining that <code>models/banglishbert_v12/</code> is the deployment directory retained for backward compatibility when hosting the v16 ensemble checkpoints.</td>
+      </tr>
+      <tr>
+        <td><strong>Policy Action Count (5 vs. 6)</strong></td>
+        <td>Ch. 1 (L65), Ch. 3 (L52, L117), and Ch. 4 (L413&ndash;421) state <strong>5</strong> moderation actions, whereas <code>configs/policy.yaml</code> and Figure <code>current_application_pipeline.png</code> define <strong>6 actions</strong> (omitting <code>warn_user</code>).</td>
+        <td>Update all prose and FR-6 to list all <strong>6 actions</strong>: <code>allow</code>, <code>suggest_rewrite</code>, <code>warn_user</code>, <code>reduce_visibility</code>, <code>hold_for_review</code>, and <code>escalate</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Polite Rewriter Status</strong></td>
+        <td>Ch. 4 (&sect;4.7.6) presents the <em>Polite Rewrite Module</em> as implemented, whereas Ch. 8 (&sect;8.4, L87) lists supporting <code>suggest_rewrite</code> as <em>Future Work</em>.</td>
+        <td>Clarify that a <strong>deterministic rule/template rewriter</strong> (<code>src/criticism/rewriter.py</code>) is currently implemented, while an <strong>LLM-based generative rewriter</strong> (e.g., Qwen3-4B hook) is future work.</td>
+      </tr>
+      <tr>
+        <td><strong>Technical Parameter &amp; Dataset Facts</strong></td>
+        <td><code>197M parameters</code> (Ch. 4 L264) vs. actual <strong>110.03M</strong>; <code>2.5 times</code> (Ch. 4 L140) vs. <strong>1.83&times;</strong>; <code>frozen</code> vs. <code>[fine-tuned]</code> encoder; <code>2,068/3,078</code> vs. <code>3,068/2,078</code>; <code>99.4%</code> vs. <code>0.976</code>.</td>
+        <td>Align with verified metrics documented in the Dataset Clarification, Accuracy Cross-Check, and Model Review reports.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 4 -->
+  <h2 id="sec4">4. Formatting, LaTeX Structure, and Front-Matter Bugs</h2>
+  <p>
+    Table 3 catalogs structural LaTeX issues, broken/duplicate figure placements, front-matter conflicts, and unused files inside the ZIP archive.
+  </p>
+
+  <table>
+    <caption>Table 3: LaTeX Formatting, Visual Asset, and Front-Matter Issues</caption>
+    <thead>
+      <tr>
+        <th style="width:24%;">Location</th>
+        <th style="width:44%;">Issue Observed</th>
+        <th style="width:32%;">Fix Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>ResultsAndEvaluationU.tex</code> (L167)</td>
+        <td>Stray literal <code>```latex</code> markdown fence immediately above <code>\subsection{Representative System Outputs}</code>.</td>
+        <td>Delete line 167.</td>
+      </tr>
+      <tr>
+        <td><code>ResultsAndEvaluationU.tex</code> (L172&ndash;246)</td>
+        <td>Table 5.3 splits 8 inputs across two stacked <code>tabular</code> blocks inside one float with mismatched text (<code>Shune6i</code> vs. <code>Shunechi</code>).</td>
+        <td>Merge into a single compact 6-column table (Post, Category, Sev, Target, Direction, Recommended Action).</td>
+      </tr>
+      <tr>
+        <td><code>Appendices.tex</code> (L451&ndash;465)</td>
+        <td>Figure F.13 (<code>fig:classification_report</code>) and Figure F.14 (<code>fig:confusion_matrix</code>) both embed <code>images/1.png</code> (CLI output screenshot with broken terminal Bangla conjunct rendering).</td>
+        <td>Replace with real classification-report and 5&times;5 confusion-matrix plots (e.g., from Fold 0 evaluation).</td>
+      </tr>
+      <tr>
+        <td><code>Appendices.tex</code> (L58&ndash;99) &amp; <code>introduction.tex</code> (L213)</td>
+        <td>Ch. 1 promises <em>&ldquo;project source code and GitHub link&rdquo;</em> in Appendices, but neither appears. Appendix B mis-indents <code>interactive.py</code> outside <code>criticism/</code>, omits <code>src/api/app.py</code>, <code>src/show_results.py</code>, and <code>tests/test_defamation_multilingual.py</code>, and cites missing scripts (<code>clean.py</code>, <code>_clean_labels.py</code>, <code>_deploy_v16.py</code>).</td>
+        <td>Fix tree indentation, list actual files in the repository, add the GitHub URL (or remove the Ch. 1 promise), and reconcile missing scripts.</td>
+      </tr>
+      <tr>
+        <td><code>titlepage.tex</code> vs. <code>examiner.tex</code> vs. <code>declaration.tex</code></td>
+        <td><code>titlepage.tex</code> lists Md. Abu Sayem as <em>Co-supervisor</em>; <code>examiner.tex</code> lists him as <em>Member of the Committee (External)</em>. Author order also swaps (Mazida first in <code>titlepage.tex</code>/<code>declaration.tex</code>/<code>Appendices.tex</code> vs. Md. Mahfuz first in <code>examiner.tex</code>).</td>
+        <td>Confirm official committee role (internal Co-supervisor vs. External Examiner) and use consistent author order everywhere.</td>
+      </tr>
+      <tr>
+        <td><code>abbreviations.tex</code> (Nomenclature)</td>
+        <td>Unsorted alphabetically (<code>AI, API, ACC</code>; <code>FN, FP, F1</code>; <code>NLP, NFC</code>); lists unused terms (<code>GUI</code>, <code>OOD</code>, <code>P</code>, <code>R</code>, <code>TN</code>, <code>TP</code>); omits <code>BOM</code>, <code>CUDA</code>, <code>ELECTRA</code>, <code>REST</code>, <code>RoBERTa</code>, <code>VAE</code>, <code>XLM-R</code>.</td>
+        <td>Sort alphabetically, remove unused symbols, and add acronyms actually appearing in the text.</td>
+      </tr>
+      <tr>
+        <td><code>main.tex</code> (L14&ndash;65) &amp; root/chapters</td>
+        <td>Duplicate package imports in <code>main.tex</code>: <code>booktabs</code> (L14, L19), <code>longtable</code> (L23, L65), <code>xcolor</code> (L24, L60). Unused template leftovers left in archive: <code>test.tex</code>, <code>certificate.tex</code>, <code>ChapterGuidelines.tex</code>.</td>
+        <td>Remove duplicate <code>\usepackage</code> lines and delete unused template files from the final ZIP.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 5 -->
+  <h2 id="sec5">5. Citation and Cross-Reference Audit</h2>
+  <p>
+    Auditing all <code>\cite{}</code>, <code>\label{}</code>, and <code>\ref{}</code> commands reveals significant under-citation and disconnected cross-references:
+  </p>
+  <ul>
+    <li><strong>Severe Citation Sparsity (Only 7 Citations in the Entire Thesis):</strong> Across all 8 chapters, only <strong>7 <code>\cite{}</code> calls</strong> appear &mdash; all inside Chapter 2 (<code>Background_LiteratureReview.tex</code>), referencing just <strong>6 BibTeX entries</strong> in <code>references.bib</code> (none newer than 2022). Chapters 1, 3, 4, 5, 6, 7, and 8 contain <strong>zero citations</strong>, even when discussing PyTorch, Hugging Face Transformers, scikit-learn, AdamW, ISO/IEC 25010, IEEE Code of Ethics, and Stratified K-Fold CV.</li>
+    <li><strong>Broken Citation in Unused File:</strong> <code>chapters/ChapterGuidelines.tex</code> (line 87) cites <code>\cite{ronneberger2015unet}</code>, which is undefined in <code>references.bib</code> (should be deleted along with the guideline file).</li>
+    <li><strong>17 Unreferenced Labels in Chapters 6, 7, and Appendices:</strong> Seventeen labeled tables and figures are never cited in prose via <code>\ref{}</code>: <code>tab:weekly_schedule</code> (Ch. 6), all 4 tables in Ch. 7 (<code>tab:cep_mapping</code>, <code>tab:knowledge_profile</code>, <code>tab:activities_mapping</code>, <code>tab:overall_coverage</code>), and all 12 figures/tables in <code>Appendices.tex</code> (<code>fig:dataset_overview</code>, <code>fig:university_distributions</code>, <code>fig:system_architecture</code>, <code>fig:classification_report</code>, <code>fig:confusion_matrix</code>, <code>fig:system_outputs</code>, <code>fig:overall_summary</code>, <code>fig:student_survey</code>, <code>fig:proctorial_survey</code>, <code>fig:lawyer_survey</code>, <code>tab:cep_evidence</code>, <code>tab:cea_evidence</code>).</li>
+    <li><strong>Incomplete Appendix Reference in Chapter 7:</strong> Table 7.5 (<code>Standards_CEP.tex</code>, line 369) lists <em>&ldquo;Appendices A, B, C, D, and E&rdquo;</em> for Additional Evidence, omitting <strong>Appendices F (CEP Evidence), G (CEA Evidence), and H (Survey Questionnaires)</strong>.</li>
+  </ul>
+
+  <!-- SECTION 6 -->
+  <h2 id="sec6">6. Prioritized Pre-Submission Fix Checklist</h2>
+  <div class="box ok">
+    <div class="box-title">Step-by-Step Cleanup Order Before Final PDF Compilation</div>
+    <ol style="margin-bottom:0;">
+      <li><strong>Fix Blocking Compilation &amp; Visual Bugs:</strong> Delete stray <code>```latex</code> in <code>ResultsAndEvaluationU.tex:167</code>; replace duplicate <code>images/1.png</code> in <code>Appendices.tex:454,462</code> with real classification-report and confusion-matrix figures; rename <code>overall summery.png</code> (no spaces/typo).</li>
+      <li><strong>Fix Front Matter &amp; Remove Template Junk:</strong> Fix <code>Md. Mahfuz Bhuiyan</code> in <code>examiner.tex:17</code>; align author order and Md. Abu Sayem&rsquo;s role across <code>titlepage.tex</code> and <code>examiner.tex</code>; delete unused <code>certificate.tex</code>, <code>ChapterGuidelines.tex</code>, and <code>test.tex</code>; remove duplicate <code>\usepackage</code> calls in <code>main.tex</code>.</li>
+      <li><strong>Standardize Spelling, Terminology &amp; Facts:</strong> Unify US English (<code>rumors</code>, <code>behavior</code>, <code>modeling</code>); standardize the 5 category names and <code>Shune6i</code>; update action count (5 &rarr; 6), parameter count (197M &rarr; 110.03M), ratio (2.5&times; &rarr; 1.83&times;), and plural <code>authors</code> in <code>time_cost.tex:136</code>; fix <code>victim'</code> &rarr; <code>victims'</code> and missing spaces (<code>system. The</code>).</li>
+      <li><strong>Repair Citations &amp; Cross-References:</strong> Expand <code>references.bib</code> (add PyTorch, Transformers, scikit-learn, and recent constructive/Bangla NLP papers) and add <code>\cite{}</code> calls in Chapters 1, 4, and 7; update <code>Standards_CEP.tex:369</code> to include Appendices F&ndash;H; reference unlabeled figures/tables cleanly in prose; sort and clean <code>abbreviations.tex</code>.</li>
+    </ol>
+  </div>
+
+</div>
+</body>
+</html>

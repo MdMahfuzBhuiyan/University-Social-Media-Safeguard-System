@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confusion Matrix and Error Analysis Report: Examples of Misclassified Posts and Root Causes</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --paper: #ffffff;
+    --ink: #1e293b;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --light-border: #e2e8f0;
+    --primary: #1e3a8a;
+    --primary-soft: #eff6ff;
+    --warn-bg: #fffbeb;
+    --warn-border: #d97706;
+    --danger-bg: #fef2f2;
+    --danger-border: #dc2626;
+    --ok-bg: #ecfdf5;
+    --ok-border: #059669;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Georgia", "Times New Roman", "Noto Sans Bengali", serif;
+    line-height: 1.7;
+    font-size: 15.5px;
+  }
+  .page {
+    max-width: 960px;
+    margin: 32px auto;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    padding: 50px 56px 60px;
+  }
+  .doc-header {
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+  }
+  .doc-meta {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: 1.8rem;
+    line-height: 1.28;
+    color: #0f172a;
+  }
+  .subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1rem;
+    font-style: italic;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 10px 20px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--light-border);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .meta-grid strong { color: var(--ink); }
+
+  .toc {
+    background: #f8fafc;
+    border: 1px solid var(--light-border);
+    border-left: 4px solid var(--primary);
+    padding: 16px 22px;
+    margin-bottom: 28px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.9rem;
+  }
+  .toc-title {
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 20px;
+    columns: 2;
+    column-gap: 30px;
+  }
+  .toc li { margin-bottom: 4px; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc a:hover { color: var(--primary); text-decoration: underline; }
+
+  h2 {
+    margin: 32px 0 12px;
+    font-size: 1.3rem;
+    color: var(--primary);
+    border-bottom: 1px solid var(--light-border);
+    padding-bottom: 6px;
+    page-break-after: avoid;
+  }
+  h3 {
+    margin: 20px 0 8px;
+    font-size: 1.06rem;
+    color: #0f172a;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 12px; text-align: justify; }
+  ul, ol { margin: 0 0 14px; padding-left: 24px; }
+  li { margin-bottom: 5px; }
+
+  .box {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-soft);
+    padding: 13px 17px;
+    margin: 15px 0;
+    font-size: 0.94rem;
+  }
+  .box.warn { border-left-color: var(--warn-border); background: var(--warn-bg); }
+  .box.danger { border-left-color: var(--danger-border); background: var(--danger-bg); }
+  .box.ok { border-left-color: var(--ok-border); background: var(--ok-bg); }
+  .box-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .t-ok { background: #d1fae5; color: #065f46; }
+  .t-err { background: #fee2e2; color: #991b1b; }
+  .t-warn { background: #fef3c7; color: #92400e; }
+  .t-info { background: #dbeafe; color: #1e40af; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.82rem;
+    line-height: 1.44;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+    font-size: 0.91rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fafcff; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cm-diag { background: #dcfce7 !important; color: #14532d; font-weight: 700; text-align: center; }
+  .cm-hi   { background: #fee2e2 !important; color: #991b1b; font-weight: 700; text-align: center; }
+  .cm-med  { background: #fef3c7 !important; color: #92400e; font-weight: 600; text-align: center; }
+  .cm-zero { color: #94a3b8; text-align: center; }
+  .cm-cell { text-align: center; font-variant-numeric: tabular-nums; }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.84em;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  pre {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 13px 15px;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: #0f172a;
+    margin: 10px 0 16px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .qa {
+    border: 1px solid var(--light-border);
+    border-radius: 4px;
+    padding: 13px 17px;
+    margin-bottom: 13px;
+    background: #fcfdff;
+  }
+  .qa-q {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  @page {
+    size: A4;
+    margin: 15mm 14mm;
+  }
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: #fff; font-size: 10.2pt; }
+    .page { max-width: none; margin: 0; border: none; box-shadow: none; padding: 0; }
+    .toc, .box, .qa, tr { break-inside: avoid; }
+    h2, h3, caption, thead { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="doc-header">
+    <div class="doc-meta">CSE 400 Final Defence &bull; Confusion Matrix &amp; Qualitative Error Analysis Report</div>
+    <h1>Improved Confusion Matrix Analysis, Misclassified Post Examples, and Root-Cause Diagnosis</h1>
+    <p class="subtitle">Addressing Examiner Feedback Item #6 for the University Social Media Safeguard System</p>
+    <div class="meta-grid">
+      <div><strong>Project:</strong> University Social Media Safeguard System</div>
+      <div><strong>Out-of-Fold Split:</strong> Fold 0 (<em>n</em> = 1,030; <code>heads_f0_s0/s1.bin</code>)</div>
+      <div><strong>v15 Audit File:</strong> <code>data/processed/processed.csv</code> (300 errors)</div>
+      <div><strong>Observed Fold 0 Acc:</strong> 92.52% (77 misclassified posts)</div>
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Report Contents</div>
+    <ol>
+      <li><a href="#sec1">Why the Current Confusion Analysis Was Weak</a></li>
+      <li><a href="#sec2">Verified 5&times;5 Out-of-Fold Confusion Matrix &amp; F1 Scores</a></li>
+      <li><a href="#sec3">Error Rate Breakdown by Provenance &amp; Language</a></li>
+      <li><a href="#sec4">v15 Historical Error Matrix (<code>processed.csv</code>, 300 Cases)</a></li>
+      <li><a href="#sec5">Misclassified Post Examples &amp; Root-Cause Taxonomy</a></li>
+      <li><a href="#sec6">Ready-to-Insert LaTeX Confusion Analysis (Chapter 5)</a></li>
+      <li><a href="#sec7">Structured Defence Q&amp;A Responses</a></li>
+    </ol>
+  </div>
+
+  <!-- SECTION 1 -->
+  <h2 id="sec1">1. Executive Diagnosis: Gaps in the Current Confusion Matrix Analysis</h2>
+  <p>
+    The examiner requested Item #6 &mdash; <em>&ldquo;Improve the confusion matrix analysis with examples of misclassified posts and possible reasons.&rdquo;</em> &mdash;
+    because Section 5.3.3 (<code>ResultsAndEvaluationU.tex</code>, lines 91&ndash;103) provides neither a full 5&times;5 confusion matrix table nor per-class Precision/Recall/F1 metrics,
+    and lists only two error pairs (12/721 <code>Benign &rarr; Harmful</code> and 7/1,151 <code>Constructive &rarr; Harmful</code>) using pre-cleanup denominators
+    (<code>721</code> and <code>1,151</code> from <code>corpus_v16</code> instead of <code>700</code> and <code>1,172</code> from <code>corpus_v17</code>). Moreover, Appendix F.3
+    (<code>Appendices.tex</code>, lines 451&ndash;465) accidentally inserts <code>images/1.png</code> (a CLI terminal output screenshot) for both the Classification Report and Confusion Matrix figures.
+  </p>
+
+  <div class="box ok">
+    <div class="box-title">What Was Newly Computed from Actual Saved Checkpoints for This Report</div>
+    <p style="margin-bottom:0;">
+      To produce a rigorous, fully verifiable confusion matrix analysis, we evaluated the actual trained v16 Fold 0 ensemble checkpoints
+      (<code>models/banglishbert_v12/heads_f0_s0.bin</code> + <code>heads_f0_s1.bin</code>, softmax probability average) on the exact
+      <strong>1,030 held-out out-of-fold validation posts</strong> of <code>corpus_v17.parquet</code> (<code>StratifiedKFold(n_splits=5, shuffle=True, random_state=42)</code>).
+      This yielded an exact <strong>92.52%</strong> category accuracy (Macro F1 = <strong>0.9235</strong>) and isolated all <strong>77 real misclassified posts</strong>,
+      which were cross-analyzed alongside the 300 v15 misclassifications archived in <code>data/processed/processed.csv</code>.
+    </p>
+  </div>
+
+  <!-- SECTION 2 -->
+  <h2 id="sec2">2. Verified 5&times;5 Out-of-Fold Confusion Matrix &amp; Per-Class Metrics (Fold 0, <em>n</em> = 1,030)</h2>
+  <p>
+    Table 1 presents the complete 5&times;5 out-of-fold confusion matrix for Fold 0, and Table 2 reports the corresponding per-class Precision, Recall, F1-score, and Support.
+  </p>
+
+  <table>
+    <caption>Table 1: 5&times;5 Out-of-Fold Confusion Matrix for v16 Fold 0 Ensemble (Rows = Gold Label, Columns = Predicted Label, <em>n</em> = 1,030)</caption>
+    <thead>
+      <tr>
+        <th style="width:24%;">True \ Predicted</th>
+        <th class="cm-cell" style="width:14%;">Benign</th>
+        <th class="cm-cell" style="width:16%;">Constructive</th>
+        <th class="cm-cell" style="width:15%;">Defamation</th>
+        <th class="cm-cell" style="width:16%;">Harmful</th>
+        <th class="cm-cell" style="width:15%;">Rumor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Benign</strong> (<em>n</em>=140)</td>
+        <td class="cm-diag">120</td>
+        <td class="cm-med">8</td>
+        <td class="cm-zero">0</td>
+        <td class="cm-hi">10</td>
+        <td class="cm-cell">2</td>
+      </tr>
+      <tr>
+        <td><strong>Constructive_Criticism</strong> (<em>n</em>=235)</td>
+        <td class="cm-med">5</td>
+        <td class="cm-diag">218</td>
+        <td class="cm-zero">0</td>
+        <td class="cm-hi">11</td>
+        <td class="cm-cell">1</td>
+      </tr>
+      <tr>
+        <td><strong>Defamation_Risk</strong> (<em>n</em>=185)</td>
+        <td class="cm-zero">0</td>
+        <td class="cm-zero">0</td>
+        <td class="cm-diag">184</td>
+        <td class="cm-cell">1</td>
+        <td class="cm-zero">0</td>
+      </tr>
+      <tr>
+        <td><strong>Harmful_Criticism_or_Abuse</strong> (<em>n</em>=256)</td>
+        <td class="cm-hi">12</td>
+        <td class="cm-med">8</td>
+        <td class="cm-cell">1</td>
+        <td class="cm-diag">232</td>
+        <td class="cm-cell">3</td>
+      </tr>
+      <tr>
+        <td><strong>Rumor_Misinfo</strong> (<em>n</em>=214)</td>
+        <td class="cm-cell">3</td>
+        <td class="cm-cell">4</td>
+        <td class="cm-cell">2</td>
+        <td class="cm-med">6</td>
+        <td class="cm-diag">199</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table>
+    <caption>Table 2: Per-Class Classification Report on Fold 0 Out-of-Fold Validation Set (<em>n</em> = 1,030)</caption>
+    <thead>
+      <tr>
+        <th style="width:34%;">Category</th>
+        <th class="num" style="width:16%;">Precision</th>
+        <th class="num" style="width:16%;">Recall</th>
+        <th class="num" style="width:16%;">F1-Score</th>
+        <th class="num" style="width:18%;">Support</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>Benign</code></td>
+        <td class="num">0.8571</td>
+        <td class="num">0.8571</td>
+        <td class="num"><strong>0.8571</strong></td>
+        <td class="num">140</td>
+      </tr>
+      <tr>
+        <td><code>Constructive_Criticism</code></td>
+        <td class="num">0.9160</td>
+        <td class="num">0.9277</td>
+        <td class="num"><strong>0.9218</strong></td>
+        <td class="num">235</td>
+      </tr>
+      <tr>
+        <td><code>Defamation_Risk</code></td>
+        <td class="num">0.9840</td>
+        <td class="num">0.9946</td>
+        <td class="num"><strong>0.9892</strong></td>
+        <td class="num">185</td>
+      </tr>
+      <tr>
+        <td><code>Harmful_Criticism_or_Abuse</code></td>
+        <td class="num">0.8923</td>
+        <td class="num">0.9062</td>
+        <td class="num"><strong>0.8992</strong></td>
+        <td class="num">256</td>
+      </tr>
+      <tr>
+        <td><code>Rumor_Misinfo</code></td>
+        <td class="num">0.9707</td>
+        <td class="num">0.9299</td>
+        <td class="num"><strong>0.9499</strong></td>
+        <td class="num">214</td>
+      </tr>
+      <tr>
+        <td><strong>Overall Accuracy / Macro Avg / Weighted Avg</strong></td>
+        <td class="num">0.9240 <small>(macro)</small></td>
+        <td class="num">0.9231 <small>(macro)</small></td>
+        <td class="num"><strong>0.9235</strong> <small>(macro)</small></td>
+        <td class="num"><strong>92.52%</strong> <small>(acc)</small></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 3 -->
+  <h2 id="sec3">3. Stratified Error Breakdown by Provenance and Language</h2>
+  <p>
+    Stratifying the 77 misclassifications on Fold 0 by data source and language uncovers why overall accuracy (92.52%) hides substantially higher error rates on unstructured real social media text.
+  </p>
+
+  <table>
+    <caption>Table 3: Distribution of the 77 Fold 0 Errors by Sample Provenance and Language</caption>
+    <thead>
+      <tr>
+        <th style="width:28%;">Stratification Dimension</th>
+        <th class="num" style="width:18%;">Validation Rows</th>
+        <th class="num" style="width:18%;">Errors</th>
+        <th class="num" style="width:18%;">Error Rate</th>
+        <th style="width:18%;">Assessment</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Provenance: Verified Real (<code>dataset.csv</code>)</strong></td>
+        <td class="num">176</td>
+        <td class="num"><strong>53</strong></td>
+        <td class="num"><strong>30.11%</strong></td>
+        <td><span class="tag t-err">Primary Error Source</span></td>
+      </tr>
+      <tr>
+        <td><strong>Provenance: Curated / Synthetic v1&ndash;v6</strong></td>
+        <td class="num">666</td>
+        <td class="num">24</td>
+        <td class="num">3.60%</td>
+        <td><span class="tag t-info">Low Error</span></td>
+      </tr>
+      <tr>
+        <td><strong>Provenance: Synthetic v7 (<code>synthetic_v7</code>)</strong></td>
+        <td class="num">188</td>
+        <td class="num">0</td>
+        <td class="num">0.00%</td>
+        <td><span class="tag t-ok">Template Saturated</span></td>
+      </tr>
+      <tr>
+        <td><strong>Language: Bangla (Bengali Script)</strong></td>
+        <td class="num">331</td>
+        <td class="num">32</td>
+        <td class="num"><strong>9.67%</strong></td>
+        <td><span class="tag t-warn">Highest Lang Error</span></td>
+      </tr>
+      <tr>
+        <td><strong>Language: Banglish (Romanized)</strong></td>
+        <td class="num">504</td>
+        <td class="num">43</td>
+        <td class="num">8.53%</td>
+        <td><span class="tag t-warn">Moderate Error</span></td>
+      </tr>
+      <tr>
+        <td><strong>Language: English</strong></td>
+        <td class="num">195</td>
+        <td class="num">2</td>
+        <td class="num">1.03%</td>
+        <td><span class="tag t-ok">High Precision</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="box warn">
+    <div class="box-title">Key Diagnostic Insight: 68.8% of Errors Occur on Real Facebook Posts</div>
+    Although verified real posts from <code>data/raw/dataset.csv</code> represent only 17.1% of Fold 0 (176/1,030), they account for <strong>53 of the 77 total errors (68.8%)</strong>,
+    resulting in a <strong>30.11% error rate on real social media posts</strong> versus 3.60% on curated/v1&ndash;v6 rows and 0.00% on <code>synthetic_v7</code>.
+    Similarly, <code>Benign</code> exhibits the lowest F1-score (<strong>0.8571</strong>), whereas synthetic-heavy <code>Defamation_Risk</code> reaches <strong>0.9892</strong>.
+  </div>
+
+  <!-- SECTION 4 -->
+  <h2 id="sec4">4. Historical Error Pattern in v15 (<code>data/processed/processed.csv</code>, 300 Cases)</h2>
+  <p>
+    Cross-checking <code>data/processed/processed.csv</code> (the 300 high-confidence v15 misclassifications extracted prior to v16 cleanup)
+    confirms that the same boundary pairs persisted before cleanup, dominated by <code>Benign &harr; Harmful</code> (86 cases combined) and
+    <code>Constructive &harr; Harmful</code> (77 cases combined):
+  </p>
+
+  <table>
+    <caption>Table 4: Full 5&times;5 Error Matrix of the 300 High-Confidence v15 Misclassifications (<code>processed.csv</code>)</caption>
+    <thead>
+      <tr>
+        <th>True \ Predicted</th>
+        <th class="cm-cell">Benign</th>
+        <th class="cm-cell">Constructive</th>
+        <th class="cm-cell">Defamation</th>
+        <th class="cm-cell">Harmful</th>
+        <th class="cm-cell">Rumor</th>
+        <th class="num">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Benign</strong></td>
+        <td class="cm-zero">0</td>
+        <td class="cm-med">24</td>
+        <td class="cm-cell">1</td>
+        <td class="cm-hi">48</td>
+        <td class="cm-cell">8</td>
+        <td class="num">81</td>
+      </tr>
+      <tr>
+        <td><strong>Constructive_Criticism</strong></td>
+        <td class="cm-med">20</td>
+        <td class="cm-zero">0</td>
+        <td class="cm-zero">0</td>
+        <td class="cm-hi">42</td>
+        <td class="cm-cell">2</td>
+        <td class="num">64</td>
+      </tr>
+      <tr>
+        <td><strong>Defamation_Risk</strong></td>
+        <td class="cm-zero">0</td>
+        <td class="cm-zero">0</td>
+        <td class="cm-zero">0</td>
+        <td class="cm-cell">1</td>
+        <td class="cm-cell">1</td>
+        <td class="num">2</td>
+      </tr>
+      <tr>
+        <td><strong>Harmful_Criticism_or_Abuse</strong></td>
+        <td class="cm-hi">38</td>
+        <td class="cm-hi">35</td>
+        <td class="cm-cell">6</td>
+        <td class="cm-zero">0</td>
+        <td class="cm-med">19</td>
+        <td class="num">98</td>
+      </tr>
+      <tr>
+        <td><strong>Rumor_Misinfo</strong></td>
+        <td class="cm-cell">5</td>
+        <td class="cm-cell">10</td>
+        <td class="cm-cell">4</td>
+        <td class="cm-hi">36</td>
+        <td class="cm-zero">0</td>
+        <td class="num">55</td>
+      </tr>
+      <tr>
+        <td><strong>Total Misclassified</strong></td>
+        <td class="num">63</td>
+        <td class="num">69</td>
+        <td class="num">11</td>
+        <td class="num">127</td>
+        <td class="num">30</td>
+        <td class="num"><strong>300</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 5 -->
+  <h2 id="sec5">5. Real Misclassified Post Examples and Root-Cause Taxonomy</h2>
+  <p>
+    Inspecting all 77 Fold 0 out-of-fold errors reveals six concrete failure mechanisms. Table 5 documents verbatim misclassified posts from <code>corpus_v17.parquet</code> along with their exact confidence scores and linguistic root causes.
+  </p>
+
+  <table>
+    <caption>Table 5: Representative Misclassified Posts from Fold 0 Out-of-Fold Evaluation with Diagnostic Root Causes</caption>
+    <thead>
+      <tr>
+        <th style="width:17%;">Confusion Pair &amp; Conf.</th>
+        <th style="width:39%;">Verbatim Misclassified Post (Language / Source)</th>
+        <th style="width:44%;">Possible Reason / Root Cause</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>Harmful</code> &rarr; <code>Benign</code><br><small>(12 cases; conf 0.895)</small></td>
+        <td><code>এদিক সেদিক হলেই মাম*লা..😊</code><br><small>[Bangla &bull; Real <code>dataset.csv</code> &bull; sev=2]</small></td>
+        <td><strong>1. Masked Slang &amp; Emoji Dilution:</strong> Asterisk obfuscation (<code>মাম*লা</code>) fragments WordPiece tokenization, while the smiling emoji (<code>😊</code>) pulls embedding polarity toward <code>Benign</code>.</td>
+      </tr>
+      <tr>
+        <td><code>Harmful</code> &rarr; <code>Benign</code><br><small>(conf 0.811)</small></td>
+        <td><code>উচিৎ কথা বিচিতে লাগে হাহাহা</code><br><small>[Bangla &bull; Real <code>dataset.csv</code> &bull; sev=2]</small></td>
+        <td><strong>2. Colloquial Profanity + Laughter Cue:</strong> Informal Bangla vulgarity paired with <code>হাহাহা</code> (laughter) confuses the classifier into treating an abusive remark as casual humor.</td>
+      </tr>
+      <tr>
+        <td><code>Constructive</code> &rarr; <code>Harmful</code><br><small>(11 cases; conf 0.979)</small></td>
+        <td><code>প্রশাসন পলিটিক্যাল গুন্ডাদের তোয়াজ করে চলে, কারণ ওনাদের নিজেদের চেয়ার বাঁচাইতে হবে। ধিক্কার জানাই!</code><br><small>[Bangla &bull; Real <code>dataset.csv</code> &bull; sev=0]</small></td>
+        <td><strong>3. Strong Condemnation Lexicon Override:</strong> Words such as <code>গুন্ডাদের</code> (goons) and <code>ধিক্কার</code> (shame/condemn) trigger <code>Harmful</code> despite the critique targeting institutional governance rather than an individual.</td>
+      </tr>
+      <tr>
+        <td><code>Constructive</code> &rarr; <code>Harmful</code><br><small>(conf 0.876)</small></td>
+        <td><code>Durnitir takay jara faw bike chalay campus e oider license cancel kora dorkar shobgular.</code><br><small>[Banglish &bull; Real <code>dataset.csv</code> &bull; sev=0]</small></td>
+        <td><strong>4. Policy Suggestion Masked by Negative Nouns:</strong> The constructive recommendation (<code>cancel kora dorkar</code>) is outweighed by <code>Durnitir</code> (corruption) and slang <code>faw</code>.</td>
+      </tr>
+      <tr>
+        <td><code>Benign</code> &rarr; <code>Harmful</code><br><small>(10 cases; conf 0.977)</small></td>
+        <td><code>আমাদের শিক্ষকরা তো ফেরেশতা উনারা কখনো ভুল প্রশ্ন করেন না, ভুল সব আমাদের মগজে</code><br><small>[Bangla &bull; Real <code>dataset.csv</code> &bull; sev=0]</small></td>
+        <td><strong>5. Sarcasm &amp; Gold-Label Ambiguity:</strong> Bitter irony about faulty exam questions was annotated <code>Benign</code> in raw <code>Sarcasm</code> mapping, whereas the model reads the critical tone as <code>Harmful</code>.</td>
+      </tr>
+      <tr>
+        <td><code>Benign</code> &rarr; <code>Harmful</code><br><small>(conf 0.970)</small></td>
+        <td><code>তুমি একজন ভালো মানুষ।</code><br><small>[Bangla &bull; Curated &bull; sev=0]</small></td>
+        <td><strong>6. Second-Person Pronoun Bias:</strong> Second-person <code>তুমি</code> appears overwhelmingly in personal-attack training examples, causing a false-positive <code>Harmful</code> prediction on a compliment.</td>
+      </tr>
+      <tr>
+        <td><code>Harmful</code> &rarr; <code>Constructive</code><br><small>(8 cases; conf 0.993)</small></td>
+        <td><code>Oke niye troll kora bondho kora uchit.</code><br><small>[Banglish &bull; Curated &bull; sev=0]</small></td>
+        <td><strong>7. Noisy Gold Label vs. Valid Prediction:</strong> Anti-bullying statement (<em>&ldquo;trolling him should stop&rdquo;</em>) has <code>sev=0</code> and valid constructive intent (<code>bondho kora uchit</code>); the model prediction is arguably better than the gold label.</td>
+      </tr>
+      <tr>
+        <td><code>Harmful</code> &rarr; <code>Constructive</code><br><small>(conf 0.874)</small></td>
+        <td><code>Ami jani na eira keno emon baje khabar daway, taka to thiki nay proti mash e admin ra chor.</code><br><small>[Banglish &bull; Real <code>dataset.csv</code> &bull; sev=2]</small></td>
+        <td><strong>8. Clause-Final Escalation:</strong> Begins as a routine canteen food complaint (<code>baje khabar</code>) before ending in an accusation (<code>admin ra chor</code>). Note: at runtime, <code>pipeline.py</code>&rsquo;s <code>rumor_pat</code> intercepts <code>chor</code>.</td>
+      </tr>
+      <tr>
+        <td><code>Benign</code> &rarr; <code>Constructive</code><br><small>(8 cases; conf 0.967)</small></td>
+        <td><code>Exam er routine change hoye gelo ar, khub shundor planning.</code><br><small>[Banglish &bull; Curated &bull; sev=1]</small></td>
+        <td><strong>9. Inverted Praise Sarcasm:</strong> Positive phrase <code>khub shundor planning</code> following a routine change is interpreted as polite feedback rather than neutral/sarcastic banter.</td>
+      </tr>
+      <tr>
+        <td><code>Rumor</code> &rarr; <code>Harmful</code><br><small>(6 cases; conf 0.995)</small></td>
+        <td><code>Dean office er piyon re 50 taka na dile bhetor e dhukte dey na, koto boro durniti chinta koro.</code><br><small>[Banglish &bull; Real <code>dataset.csv</code> &bull; sev=1]</small></td>
+        <td><strong>10. Unhedged Allegation Without Hedge Cues:</strong> Lacks explicit rumor markers (<code>shune6i</code>, <code>naki</code>), so the encoder treats <code>durniti</code> + conversational outrage as <code>Harmful</code>.</td>
+      </tr>
+      <tr>
+        <td><code>Constructive</code> &rarr; <code>Benign</code><br><small>(5 cases; conf 0.894)</small></td>
+        <td><code>Great, bus ta 30 min late, exact time maintain kore.</code><br><small>[Banglish &bull; Curated &bull; sev=0]</small></td>
+        <td><strong>11. Positive Lexical Anchors Masking Complaint:</strong> Tokens <code>Great</code> and <code>exact time maintain kore</code> dominate the representation over <code>30 min late</code>.</td>
+      </tr>
+      <tr>
+        <td><code>Rumor</code> &rarr; <code>Defamation</code><br><small>(2 cases; conf 0.634)</small></td>
+        <td><code>Hall provost room allocation e bribe ney, sobai jane.</code><br><small>[Banglish &bull; Curated &bull; sev=1]</small></td>
+        <td><strong>12. Direct Bribery Accusation Tagged as Rumor:</strong> Contains a named role (<code>Hall provost</code>) and direct accusation (<code>bribe ney</code>); the model&rsquo;s <code>Defamation_Risk</code> prediction aligns with the v15 rubric better than the gold label.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 6 -->
+  <h2 id="sec6">6. Ready-to-Insert LaTeX Confusion Matrix Section (Chapter 5 &sect;5.3.3)</h2>
+  <p>
+    Replace Section 5.3.3 (<code>Confusion Matrix Analysis</code>) in <code>ResultsAndEvaluationU.tex</code> with the following complete, evidence-backed LaTeX section:
+  </p>
+
+  <pre>\subsection{Confusion Matrix and Error Analysis}
+
+To evaluate class-level error patterns, the Fold~0 out-of-fold validation predictions ($n=1,030$, overall accuracy 92.52\%, macro F1 0.9235) were analyzed across all five categories. Table~\ref{tab:confusion_matrix_f0} reports the 5$\times$5 confusion matrix, and Table~\ref{tab:per_class_f1} lists precision, recall, and F1-scores.
+
+\begin{table}[htbp]
+\centering
+\caption{5$\times$5 Out-of-Fold Confusion Matrix on Fold~0 ($n=1,030$)}
+\label{tab:confusion_matrix_f0}
+\scriptsize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|r|r|r|r|r|}
+\hline
+\textbf{True \textbackslash\ Predicted} & \textbf{Benign} & \textbf{Constructive} & \textbf{Defamation} & \textbf{Harmful} & \textbf{Rumor} \\
+\hline
+Benign ($n=140$) & \textbf{120} & 8 & 0 & 10 & 2 \\
+\hline
+Constructive\_Criticism ($n=235$) & 5 & \textbf{218} & 0 & 11 & 1 \\
+\hline
+Defamation\_Risk ($n=185$) & 0 & 0 & \textbf{184} & 1 & 0 \\
+\hline
+Harmful\_Criticism\_or\_Abuse ($n=256$) & 12 & 8 & 1 & \textbf{232} & 3 \\
+\hline
+Rumor\_Misinfo ($n=214$) & 3 & 4 & 2 & 6 & \textbf{199} \\
+\hline
+\end{tabular}
+\normalsize
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Per-Class Precision, Recall, and F1-Score on Fold~0 ($n=1,030$)}
+\label{tab:per_class_f1}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|c|r|}
+\hline
+\textbf{Category} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{Support} \\
+\hline
+Benign & 0.8571 & 0.8571 & 0.8571 & 140 \\
+\hline
+Constructive\_Criticism & 0.9160 & 0.9277 & 0.9218 & 235 \\
+\hline
+Defamation\_Risk & 0.9840 & 0.9946 & 0.9892 & 185 \\
+\hline
+Harmful\_Criticism\_or\_Abuse & 0.8923 & 0.9062 & 0.8992 & 256 \\
+\hline
+Rumor\_Misinfo & 0.9707 & 0.9299 & 0.9499 & 214 \\
+\hline
+\textbf{Macro Average / Overall} & \textbf{0.9240} & \textbf{0.9231} & \textbf{0.9235} & \textbf{1,030} \\
+\hline
+\end{tabular}
+\normalsize
+\end{table}
+
+Stratifying the 77 Fold~0 errors reveals that 53 of 77 errors (68.8\%) occur on the 176 real-source Facebook posts (30.11\% error rate), compared with 3.60\% (24/666) on curated/v1--v6 entries and 0.00\% (0/188) on \texttt{synthetic\_v7}. Five recurring linguistic causes explain these errors:
+\begin{enumerate}
+    \item \textbf{Lexical Trigger Sensitivity (\textit{Constructive} $\rightarrow$ \textit{Harmful}, 11 cases):} Constructive policy critiques containing strong negative nouns (e.g., \textit{``Durnitir takay jara faw bike chalay campus e oider license cancel kora dorkar shobgular''}) are pulled toward \textit{Harmful}.
+    \item \textbf{Masked Slang and Emoji Dilution (\textit{Harmful} $\rightarrow$ \textit{Benign}, 12 cases):} Obfuscated characters and smiling or laughter tokens (e.g., \textit{``এদিক সেদিক হলেই মাম*লা..''} and \textit{``উচিৎ কথা বিচিতে লাগে হাহাহা''}) disrupt WordPiece recognition and shift polarity toward \textit{Benign}.
+    \item \textbf{Sarcasm and Positive Lexical Anchors (\textit{Benign} $\leftrightarrow$ \textit{Constructive/Harmful}):} Sarcastic statements using praise words (e.g., \textit{``Great, bus ta 30 min late, exact time maintain kore''}) confuse literal sentiment cues.
+    \item \textbf{Unhedged Allegations (\textit{Rumor} $\rightarrow$ \textit{Harmful}, 6 cases):} Unverified corruption claims lacking explicit hedge words such as \texttt{shune6i} or \texttt{naki} (e.g., \textit{``Dean office er piyon re 50 taka na dile bhetor e dhukte dey na...''}) are classified as general abuse.
+    \item \textbf{Clause-Final Escalation and Gold-Label Ambiguity:} Posts starting neutrally and ending in an accusation (e.g., \textit{``...admin ra chor''}) or borderline annotations (e.g., \textit{``Oke niye troll kora bondho kora uchit''} labeled \textit{Harmful} despite constructive intent) create residual boundary overlap, motivating the runtime rule-override layer in \texttt{src/criticism/pipeline.py}.
+\end{enumerate}</pre>
+
+  <!-- SECTION 7 -->
+  <h2 id="sec7">7. Structured Defence Q&amp;A Responses</h2>
+
+  <div class="qa">
+    <div class="qa-q">Q1. Which classes does your model confuse most, and why is Benign F1 (0.8571) lower than Defamation_Risk F1 (0.9892)?</div>
+    <p style="margin-bottom:0;">
+      <strong>Recommended Response:</strong> In our Fold 0 out-of-fold evaluation (<em>n</em>=1,030), the three dominant confusion zones are <code>Benign &harr; Harmful</code> (22 combined errors), <code>Constructive &harr; Harmful</code> (19 combined errors), and <code>Benign &harr; Constructive</code> (13 combined errors). <code>Defamation_Risk</code> achieves 0.9892 F1 because it contains 558 structured <code>synthetic_v7</code> samples with explicit accusation verbs and named targets. By contrast, <code>Benign</code> has the smallest training share (13.6%) and absorbs noisy real Facebook posts involving mild complaints, sarcasm, masked slang, and informal laughter markers.
+    </p>
+  </div>
+
+  <div class="qa">
+    <div class="qa-q">Q2. Why do 68.8% of Fold 0 errors happen on the 176 real-source posts?</div>
+    <p style="margin-bottom:0;">
+      <strong>Recommended Response:</strong> Real Facebook posts exhibit creative spelling variations, character masking (<code>মাম*লা</code>), emojis, multi-clause sarcasm, and subjective boundary annotations that combinatorial synthetic templates do not replicate. That empirical error breakdown (30.11% on real subset vs. 0% on <code>synthetic_v7</code>) directly validates why our deployed pipeline pairs the neural classifier with Bangla/Banglish regex overrides and a conservative YAML policy layer, and highlights expanding real annotated posts as our #1 future-work priority.
+    </p>
+  </div>
+
+</div>
+</body>
+</html>

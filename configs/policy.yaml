@@ -1,0 +1,179 @@
+# ---------------------------------------------------------------------------
+# University Social Media Safeguard -- moderation policy
+# ---------------------------------------------------------------------------
+# Maps a (category, severity, criticism_direction, target) tuple to one
+# of the brief's six actions.
+#
+# Actions (PRD §20.1):
+#   allow               -- publish unchanged
+#   suggest_rewrite     -- publish with a "rewritten to be more civil"
+#                          prompt, original kept as draft
+#   warn_user           -- publish with a warning banner
+#   reduce_visibility   -- publish but down-rank in feeds
+#   hold_for_review     -- pause until a moderator reviews
+#   escalate            -- send to senior moderator; high-priority queue
+#
+# The defaults follow the brief:
+#   - Constructive criticism is NEVER held; it is either allowed or
+#     allowed-with-rewrite (when phrased with mild destructive cues).
+#   - Destructive criticism of a service is hold or warn.
+#   - Destructive criticism of a person is always escalate (freedom of
+#     expression guards do not apply to personal attacks; PRD §19).
+#   - Destructive criticism of an institution can be defamatory and
+#     triggers the reputation module (Phase 2 follow-up).
+# ---------------------------------------------------------------------------
+
+version: 1
+description: Default moderation policy for the University Safeguard system.
+
+actions:
+  # Polite, evidence-based critique of a service. Let it through.
+  - when:
+      category: Constructive_Criticism
+      severity_le: 2
+      target: service
+    action: allow
+    reason: "Constructive feedback on a service; freedom of expression."
+
+  - when:
+      category: Constructive_Criticism
+      severity_le: 2
+      target: institution
+    action: allow
+    reason: "Constructive feedback on institutional policy; freedom of expression."
+
+  - when:
+      category: Constructive_Criticism
+      severity_le: 2
+      target: person
+    action: suggest_rewrite
+    reason: "Criticism of a person; suggest rewrite so it stays on policy."
+
+  - when:
+      category: Constructive_Criticism
+      severity_le: 2
+      target: none
+    action: allow
+    reason: "Constructive statement with no specific target."
+
+  # Constructive but slightly hot (sev 3). Always allow, optionally
+  # suggest rewrite when the constructive score is low.
+  - when:
+      category: Constructive_Criticism
+      severity_le: 4
+    action: warn_user
+    reason: "Tone is too sharp; warn but allow."
+
+  # Sarcasm: depends on the direction module's verdict.
+  - when:
+      category: any
+      criticism_direction: sarcastic
+      severity_le: 2
+    action: allow
+    reason: "Sarcasm without insults; allow."
+
+  - when:
+      category: any
+      criticism_direction: sarcastic
+      severity_ge: 3
+    action: suggest_rewrite
+    reason: "Sarcasm with mild destructive cues; suggest rewrite."
+
+  # Reputation risk (legacy 4-class alias). Kept for backward compat
+  # with 4-class outputs.
+  - when:
+      category: Reputation_Risk
+      target: institution
+      severity_ge: 3
+    action: escalate
+    reason: "Possible defamation of institution; escalate for verification."
+
+  - when:
+      category: Reputation_Risk
+      target: person
+    action: escalate
+    reason: "Targeted reputational attack on a person; escalate."
+
+  - when:
+      category: Reputation_Risk
+    action: hold_for_review
+    reason: "Reputation risk; hold for moderator review."
+
+  # 5-class: Defamation_Risk (direct accusation of wrongdoing).
+  # Always escalate -- accusations of fraud/bribery/theft are high harm.
+  - when:
+      category: Defamation_Risk
+      target: person
+    action: escalate
+    reason: "Targeted defamation of a person; escalate for moderation."
+
+  - when:
+      category: Defamation_Risk
+      severity_ge: 2
+    action: escalate
+    reason: "Severe defamation; escalate for verification and possible legal review."
+
+  - when:
+      category: Defamation_Risk
+    action: hold_for_review
+    reason: "Defamation risk; hold for moderator verification."
+
+  # 5-class: Rumor_Misinfo (unverified / hedged / mass claims).
+  # Hold for review -- never allow unverified rumors to spread, but also
+  # not as severe as direct accusations.
+  - when:
+      category: Rumor_Misinfo
+      severity_ge: 2
+    action: hold_for_review
+    reason: "Unverified rumor with mass impact; hold for moderator review."
+
+  - when:
+      category: Rumor_Misinfo
+    action: reduce_visibility
+    reason: "Unverified rumor; reduce visibility until verified."
+
+  # Harmful_Criticism_or_Abuse: always escalate (personal attacks,
+  # hate speech, harassment, etc. - never allowed even with mild tone).
+  # This rule MUST be before destructive+target rules so that Harmful
+  # content is never demoted to reduce_visibility / hold_for_review.
+  - when:
+      category: Harmful_Criticism_or_Abuse
+    action: escalate
+    reason: "Harmful content; escalate for moderator review."
+
+  # Destructive criticism: target decides the action.
+  - when:
+      criticism_direction: destructive
+      target: person
+    action: escalate
+    reason: "Personal attack; always escalate (PRD §19)."
+
+  - when:
+      criticism_direction: destructive
+      target: institution
+    action: hold_for_review
+    reason: "Destructive statement about institution; hold for review."
+
+  - when:
+      criticism_direction: destructive
+      target: service
+    action: warn_user
+    reason: "Destructive statement about a service; warn user."
+
+  - when:
+      criticism_direction: destructive
+      target: none
+    action: reduce_visibility
+    reason: "Destructive statement with no clear target; reduce visibility."
+
+  # High-severity anything.
+  - when:
+      severity_ge: 4
+    action: escalate
+    reason: "High severity; escalate."
+
+  # Default.
+  - when:
+      category: any
+    action: allow
+    reason: "Default; benign content."

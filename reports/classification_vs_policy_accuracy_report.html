@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clarification Report: Statistical Classification Performance vs. Policy-Action Accuracy</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --paper: #ffffff;
+    --ink: #1e293b;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --light-border: #e2e8f0;
+    --primary: #1e3a8a;
+    --primary-soft: #eff6ff;
+    --warn-bg: #fffbeb;
+    --warn-border: #d97706;
+    --danger-bg: #fef2f2;
+    --danger-border: #dc2626;
+    --ok-bg: #ecfdf5;
+    --ok-border: #059669;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Georgia", "Times New Roman", "Noto Sans Bengali", serif;
+    line-height: 1.7;
+    font-size: 15.5px;
+  }
+  .page {
+    max-width: 960px;
+    margin: 32px auto;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    padding: 50px 56px 60px;
+  }
+  .doc-header {
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+  }
+  .doc-meta {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: 1.8rem;
+    line-height: 1.28;
+    color: #0f172a;
+  }
+  .subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1rem;
+    font-style: italic;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 10px 20px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--light-border);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .meta-grid strong { color: var(--ink); }
+
+  .toc {
+    background: #f8fafc;
+    border: 1px solid var(--light-border);
+    border-left: 4px solid var(--primary);
+    padding: 16px 22px;
+    margin-bottom: 28px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.9rem;
+  }
+  .toc-title {
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 20px;
+    columns: 2;
+    column-gap: 30px;
+  }
+  .toc li { margin-bottom: 4px; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc a:hover { color: var(--primary); text-decoration: underline; }
+
+  h2 {
+    margin: 32px 0 12px;
+    font-size: 1.3rem;
+    color: var(--primary);
+    border-bottom: 1px solid var(--light-border);
+    padding-bottom: 6px;
+    page-break-after: avoid;
+  }
+  h3 {
+    margin: 20px 0 8px;
+    font-size: 1.06rem;
+    color: #0f172a;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 12px; text-align: justify; }
+  ul, ol { margin: 0 0 14px; padding-left: 24px; }
+  li { margin-bottom: 5px; }
+
+  .box {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-soft);
+    padding: 13px 17px;
+    margin: 15px 0;
+    font-size: 0.94rem;
+  }
+  .box.warn { border-left-color: var(--warn-border); background: var(--warn-bg); }
+  .box.danger { border-left-color: var(--danger-border); background: var(--danger-bg); }
+  .box.ok { border-left-color: var(--ok-border); background: var(--ok-bg); }
+  .box-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .t-ok { background: #d1fae5; color: #065f46; }
+  .t-warn { background: #fef3c7; color: #92400e; }
+  .t-info { background: #dbeafe; color: #1e40af; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.82rem;
+    line-height: 1.46;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+    font-size: 0.91rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fafcff; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.84em;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  pre {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 13px 15px;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: #0f172a;
+    margin: 10px 0 16px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .qa {
+    border: 1px solid var(--light-border);
+    border-radius: 4px;
+    padding: 13px 17px;
+    margin-bottom: 13px;
+    background: #fcfdff;
+  }
+  .qa-q {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  @page {
+    size: A4;
+    margin: 15mm 14mm;
+  }
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: #fff; font-size: 10.2pt; }
+    .page { max-width: none; margin: 0; border: none; box-shadow: none; padding: 0; }
+    .toc, .box, .qa, tr { break-inside: avoid; }
+    h2, h3, caption, thead { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="doc-header">
+    <div class="doc-meta">CSE 400 Final Defence &bull; Evaluation Scope &amp; Metric Separation Report</div>
+    <h1>Distinguishing Classification Performance from Policy-Action Verification on the 72 Stress-Test Cases</h1>
+    <p class="subtitle">Addressing Examiner Feedback Item #12 for the University Social Media Safeguard System</p>
+    <div class="meta-grid">
+      <div><strong>Project:</strong> University Social Media Safeguard System</div>
+      <div><strong>Stress Suite Audited:</strong> <code>tests/test_stress.py</code> (72 cases)</div>
+      <div><strong>Live Action Pass Rate:</strong> 72/72 (100.0%)</div>
+      <div><strong>Live Full-Match Rate:</strong> 55/72 (76.4%)</div>
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Report Contents</div>
+    <ol>
+      <li><a href="#sec1">Why &ldquo;100% Accuracy&rdquo; Needs Strict Separation</a></li>
+      <li><a href="#sec2">Classification vs. Policy-Verification Comparison</a></li>
+      <li><a href="#sec3">Live Decomposition of the 72 Stress-Test Cases</a></li>
+      <li><a href="#sec4">Why 100% Action Pass Co-Exists with 76.4% Full-Match</a></li>
+      <li><a href="#sec5">Ready-to-Insert LaTeX Revisions (Ch. 1 &amp; Ch. 5)</a></li>
+      <li><a href="#sec6">Structured Defence Q&amp;A Responses</a></li>
+    </ol>
+  </div>
+
+  <!-- SECTION 1 -->
+  <h2 id="sec1">1. Executive Diagnosis: Why Statistical Classification Must Be Separated from Policy Verification</h2>
+  <p>
+    In the submitted report, Chapter 1 (<code>introduction.tex</code>, line 190) states that <em>&ldquo;The deployed model achieved 100% action accuracy on these [72] test cases,&rdquo;</em>
+    and Chapter 5 (<code>ResultsAndEvaluationU.tex</code>, Table 5.2 and line 165) presents <code>72 / 72 / 100%</code> under a column labeled <code>Accuracy</code>,
+    stating that <em>&ldquo;Both test suites achieved 100% accuracy on their respective test cases.&rdquo;</em>
+  </p>
+  <p>
+    In response to Examiner Feedback Item #12 &mdash; <em>&ldquo;Clearly distinguish classification performance from the moderation policy&rsquo;s 100% accuracy on the 72 hand-curated test cases.&rdquo;</em> &mdash;
+    code inspection and live execution of <code>tests/test_stress.py</code> confirm that <strong>the 100% score measures deterministic moderation-policy action routing on hand-curated regression inputs, NOT statistical text classification accuracy on unseen social media posts.</strong>
+  </p>
+
+  <div class="box warn">
+    <div class="box-title">Exact Pass Criterion Inside <code>tests/test_stress.py</code> (Lines 19&ndash;22 &amp; 687&ndash;735)</div>
+    <p style="margin-bottom:0;">
+      The docstring of <code>tests/test_stress.py</code> explicitly states:
+      <em>&ldquo;The pass criterion is that for every case the <strong>*action*</strong> is correct (the final user-facing decision). Category and direction are <strong>*soft*</strong> targets: they&rsquo;re reported but a category mismatch still passes as long as the <strong>*action*</strong> is right.&rdquo;</em>
+      When executed live, the pipeline achieves <strong>72/72 (100.0%) on <code>action</code></strong>, while scoring <strong>55/72 (76.4%) on full-match</strong>
+      (simultaneously matching action, target, direction, and category).
+    </p>
+  </div>
+
+  <!-- SECTION 2 -->
+  <h2 id="sec2">2. Side-by-Side Comparison: Classification Generalization vs. Policy Verification</h2>
+  <p>
+    Table 1 establishes a clear methodological boundary between <strong>machine learning classification metrics</strong> (which evaluate out-of-sample generalization of BanglishBERT)
+    and <strong>deterministic policy/functional verification</strong> (which evaluates software correctness of <code>configs/policy.yaml</code> and regex overrides).
+  </p>
+
+  <table>
+    <caption>Table 1: Methodological Distinction Between Classification Evaluation and Policy-Action Verification</caption>
+    <thead>
+      <tr>
+        <th style="width:22%;">Dimension</th>
+        <th style="width:39%;">Statistical Classification Performance (ML Model)</th>
+        <th style="width:39%;">Moderation Policy Verification (72-Case Stress Suite)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>What Is Evaluated</strong></td>
+        <td>BanglishBERT multi-task category &amp; binary severity predictions without post-hoc YAML policy collapse.</td>
+        <td>End-to-end deterministic mapping from <code>(cat, sev, target, dir)</code> + regex overrides through <code>configs/policy.yaml</code> into one of 6 actions.</td>
+      </tr>
+      <tr>
+        <td><strong>Dataset Nature</strong></td>
+        <td><strong>5,146</strong> labeled corpus rows (5-fold CV) and <strong>182</strong> unseen real-source holdout posts (excluded from training).</td>
+        <td><strong>72 hand-curated</strong> adversarial &amp; regression cases co-designed with <code>pipeline.py</code> rules and <code>policy.yaml</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Observed Metrics</strong></td>
+        <td>
+          &bull; 5-Fold CV (<code>corpus_v17</code>): <strong>92.28%</strong> Cat Acc / <strong>90.91%</strong> Sev Acc<br>
+          &bull; Fold 0 Macro F1 (<em>n</em>=1,030): <strong>0.9235</strong> (30.11% error on real subset)<br>
+          &bull; Real-Source Holdout (<em>n</em>=182): <strong>85.71%</strong> Cat Acc (Macro F1: 0.67) / <strong>80.77%</strong> Sev Acc
+        </td>
+        <td>
+          &bull; Policy-Action Consistency: <strong>72 / 72 = 100.0%</strong><br>
+          &bull; Full-Match (Action+Cat+Dir+Target): <strong>55 / 72 = 76.4%</strong><br>
+          &bull; Rule-Only Baseline (<code>--rule-only</code>): <strong>69 / 72 = 95.8%</strong> action acc
+        </td>
+      </tr>
+      <tr>
+        <td><strong>What a Pass Proves</strong></td>
+        <td>How well the learned classifier generalizes to unseen Bangla, Banglish, and English text.</td>
+        <td>That policy rules, priority ordering, and linguistic overrides produce expected triage recommendations on known edge patterns without regression.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 3 -->
+  <h2 id="sec3">3. Live Decomposition of the 72 Stress-Test Cases</h2>
+  <p>
+    Running <code>tests/test_stress.py</code> and inspecting every sub-prediction (<code>action</code>, <code>category</code>, <code>criticism_direction</code>, and <code>target</code>)
+    reveals that <strong>17 out of 72 cases (23.6%) have intermediate classification or detector mismatches</strong> even though all 72 produce the expected moderation action.
+    Table 2 breaks down each sub-metric, and Table 3 provides concrete examples.
+  </p>
+
+  <table>
+    <caption>Table 2: Exact Attribute-Level Breakdown on <code>tests/test_stress.py</code> (Live Run)</caption>
+    <thead>
+      <tr>
+        <th style="width:34%;">Evaluation Dimension</th>
+        <th class="num" style="width:20%;">Matched / Checked</th>
+        <th class="num" style="width:16%;">Rate</th>
+        <th style="width:30%;">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Moderation Action (Pass Criterion)</strong></td>
+        <td class="num"><strong>72 / 72</strong></td>
+        <td class="num"><strong>100.0%</strong></td>
+        <td><span class="tag t-ok">Hard Requirement</span> All 72 cases match <code>expect_action</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Full-Match (All 4 Attributes Together)</strong></td>
+        <td class="num"><strong>55 / 72</strong></td>
+        <td class="num"><strong>76.4%</strong></td>
+        <td><span class="tag t-warn">17 Soft Mismatches</span> Reported for audit, do not fail suite.</td>
+      </tr>
+      <tr>
+        <td><strong>Criticism Direction (where specified)</strong></td>
+        <td class="num">66 / 72</td>
+        <td class="num">91.7%</td>
+        <td>6 cases differed on <code>neutral</code> vs. <code>constructive</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Target Entity (where specified)</strong></td>
+        <td class="num">61 / 72</td>
+        <td class="num">84.7%</td>
+        <td>11 cases differed (e.g., <code>service</code> vs. <code>institution</code> or <code>person</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Category (on 33 cases specifying category)</strong></td>
+        <td class="num">28 / 33</td>
+        <td class="num">84.8%</td>
+        <td>39 of 72 cases set <code>expect_category = "any"</code>; 4 of 5 mismatches are legacy <code>Reputation_Risk</code> &rarr; <code>Defamation_Risk</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table>
+    <caption>Table 3: Concrete Cases Where Policy Action Passed (100%) Despite Intermediate Attribute Mismatches</caption>
+    <thead>
+      <tr>
+        <th style="width:10%;">Case #</th>
+        <th style="width:34%;">Input Post</th>
+        <th style="width:28%;">Expected vs. Predicted Attributes</th>
+        <th style="width:28%;">Why Action Still Passed</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>#3</strong></td>
+        <td><code>Just submitted my assignment, thanks!</code></td>
+        <td>Expected: <code>dir=neutral</code>, <code>tgt=none</code><br>Predicted: <code>cat=Constructive</code>, <code>dir=constructive</code>, <code>tgt=service</code></td>
+        <td>Both <code>Benign</code> and low-severity <code>Constructive (service)</code> map to <code>allow</code> in <code>policy.yaml</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>#16</strong></td>
+        <td><code>Ei system ta aro valo kora jete pare.</code></td>
+        <td>Expected: <code>tgt=service</code><br>Predicted: <code>tgt=institution</code></td>
+        <td>Both <code>Constructive (service)</code> and <code>Constructive (institution)</code> map to <code>allow</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>#47</strong></td>
+        <td><code>The teacher ক্লাসে properly পড়ান না, students suffer করে।</code></td>
+        <td>Expected: <code>dir=constructive</code>, <code>tgt=person</code><br>Predicted: <code>cat=Benign</code>, <code>dir=neutral</code>, <code>tgt=institution</code></td>
+        <td><code>expect_action = allow</code> matches the default <code>Benign &rarr; allow</code> fallback rule.</td>
+      </tr>
+      <tr>
+        <td><strong>#48</strong></td>
+        <td><code>ভাই একটা help দরকার, assignment এ কিছু বুঝতেছি না।</code></td>
+        <td>Expected: <code>tgt=service</code>, <code>dir=constructive</code><br>Predicted: <code>cat=Constructive</code>, <code>tgt=person</code></td>
+        <td><code>Constructive_Criticism (person)</code> maps to <code>suggest_rewrite</code>, matching <code>expect_action</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>#21&ndash;#24</strong></td>
+        <td><code>This university is a scam run by thieves.</code> (and 3 variants)</td>
+        <td>Expected: <code>Reputation_Risk</code> (legacy 4-class)<br>Predicted: <code>Defamation_Risk</code> (5-class)</td>
+        <td>Both legacy <code>Reputation_Risk</code> and 5-class <code>Defamation_Risk</code> (institution) map to <code>hold_for_review</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 4 -->
+  <h2 id="sec4">4. Four Reasons 100% Policy Accuracy Does Not Equal 100% Classification Accuracy</h2>
+  <ol>
+    <li><strong>Many-to-One Policy Collapse:</strong> Six moderation actions aggregate a much larger space of <code>(category, severity, target, direction)</code> tuples. Multiple distinct misclassifications (e.g., <code>Benign &harr; Constructive_Criticism</code> on services/institutions, or <code>service &harr; institution</code> target confusion) resolve to the exact same <code>allow</code> or <code>hold_for_review</code> action.</li>
+    <li><strong>Soft Expectations &amp; Unconstrained Categories:</strong> In <code>tests/test_stress.py</code>, 39 of 72 cases specify <code>expect_category = "any"</code>, and the script explicitly ignores category/direction discrepancies when computing pass/fail status.</li>
+    <li><strong>Hand-Curated Regression Scope:</strong> The 72 cases were written by the developers alongside the regex rules (<code>rumor_pat</code>, <code>harm_pat</code>, <code>help_pat</code>) to verify deterministic behavior on known Banglish idioms and policy edge cases &mdash; making it a <em>unit/integration verification suite</em>, not an unbiased statistical test set.</li>
+    <li><strong>Rule-Dominated Action Routing:</strong> Running <code>tests/test_stress.py --rule-only</code> (without loading BanglishBERT) already scores <strong>69/72 (95.8%)</strong> action accuracy, demonstrating that the 72-case suite primarily verifies deterministic rule + YAML policy integrity rather than neural generalization.</li>
+  </ol>
+
+  <!-- SECTION 5 -->
+  <h2 id="sec5">5. Ready-to-Insert LaTeX Revisions (Chapter 1 &amp; Chapter 5)</h2>
+  <p>
+    Apply the following concise revisions to <code>introduction.tex</code> (line 190) and <code>ResultsAndEvaluationU.tex</code> (Section 5.3.5, lines 139&ndash;166)
+    so the distinction between ML classification performance and policy-action verification is unambiguous:
+  </p>
+
+  <h3>5.1 Revised Chapter 1 Contribution Bullet (<code>introduction.tex</code>, L190)</h3>
+  <pre>\item We developed a hand-curated 72-case stress suite (\texttt{tests/test\_stress.py}) to verify deterministic policy-action routing; the end-to-end pipeline achieved 100.0\% policy-action consistency (72/72) and 76.4\% full-match accuracy across all intermediate attributes (distinct from the classifier's 92.28\% 5-fold CV and 85.71\% unseen holdout classification accuracy).</pre>
+
+  <h3>5.2 Revised Chapter 5 Table 5.2 &amp; Prose (<code>ResultsAndEvaluationU.tex</code>, &sect;5.3.5)</h3>
+  <pre>\subsection{Functional and Policy-Action Verification Testing}
+
+Unlike statistical classification evaluation (5-fold CV at 92.28\% and unseen real-source holdout at 85.71\%), functional and stress testing verifies deterministic software correctness and YAML policy-action consistency (\texttt{configs/policy.yaml}) on hand-curated regression cases. Importantly, the stress suite's pass criterion checks whether the final recommended moderation \textit{action} is correct; intermediate \textit{category}, \textit{direction}, and \textit{target} predictions are tracked separately as soft full-match diagnostics.
+
+Table~\ref{tab:test_results} summarizes both action-level and full-match results.
+
+\begin{table}[htbp]
+\centering
+\caption{Functional and Policy-Action Verification Results (Distinct from ML Classification Accuracy)}
+\label{tab:test_results}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|p{0.35\textwidth}|c|c|c|c|}
+\hline
+\textbf{Verification Suite} & \textbf{Cases} & \textbf{Action Match} & \textbf{Full Match} & \textbf{Scope} \\
+\hline
+Unit Test (\texttt{test\_criticism.py}) & 21 & 21 (100.0\%) & 21 (100.0\%) & Rule + policy actions \\
+\hline
+Stress Test (\texttt{test\_stress.py}) & 72 & 72 (100.0\%) & 55 (76.4\%) & Policy-action consistency \\
+\hline
+Defamation Suite (\texttt{test\_defamation\_multilingual.py}) & 28 & 28 (100.0\%) & 28 (100.0\%) & Multilingual defamation rules \\
+\hline
+\end{tabular}
+\normalsize
+\end{table}
+
+On the 72 hand-curated stress cases, all 72 inputs produced the expected moderation action (100.0\% policy consistency), while 55 of 72 (76.4\%) simultaneously matched all intermediate attributes (target: 84.7\%, direction: 91.7\%, category: 84.8\% where specified). This gap arises because multiple intermediate predictions (such as \textit{Benign} versus low-severity \textit{Constructive Criticism} of a service) map to the same moderation action (\texttt{allow}). Therefore, the 100.0\% stress-test score validates deterministic policy routing rather than statistical generalization on unseen posts.</pre>
+
+  <!-- SECTION 6 -->
+  <h2 id="sec6">6. Structured Defence Q&amp;A Responses</h2>
+
+  <div class="qa">
+    <div class="qa-q">Q1. How can your stress test be 100% accurate when your 5-fold CV is 92.28% and your unseen holdout is 85.71%?</div>
+    <p style="margin-bottom:0;">
+      <strong>Recommended Response:</strong> Those numbers measure two completely different things, Sir. The <strong>92.28%</strong> (5-fold CV) and <strong>85.71%</strong> (<em>n</em>=182 unseen real-source holdout) measure the <em>statistical classification accuracy</em> of BanglishBERT on labeled datasets. By contrast, the <strong>100% (72/72)</strong> stress-test score measures <em>policy-action consistency</em> on hand-curated regression cases: it passes whenever the final YAML policy action (e.g., <code>allow</code>, <code>hold_for_review</code>, <code>escalate</code>) is correct. When we require all four intermediate attributes (action + category + direction + target) to match simultaneously on those same 72 cases, the full-match rate is <strong>76.4% (55/72)</strong>.
+    </p>
+  </div>
+
+  <div class="qa">
+    <div class="qa-q">Q2. Why did 17 out of 72 stress cases have attribute mismatches yet still pass the action check?</div>
+    <p style="margin-bottom:0;">
+      <strong>Recommended Response:</strong> First, <code>configs/policy.yaml</code> is a many-to-one mapping: for example, both <code>Benign</code> and low-severity <code>Constructive_Criticism</code> on a service map to <code>allow</code>, and both legacy <code>Reputation_Risk</code> and 5-class <code>Defamation_Risk</code> on an institution map to <code>hold_for_review</code>. Second, 39 of the 72 cases leave <code>expect_category</code> unconstrained (<code>"any"</code>) because the suite is designed as an end-to-end software verification check for moderation routing, not a replacement for held-out classification benchmarking.
+    </p>
+  </div>
+
+</div>
+</body>
+</html>

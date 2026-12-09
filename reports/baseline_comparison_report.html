@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strengthened Baseline Comparison: XLM-RoBERTa, BanglishBERT, Classical ML, and Proposed v16 System</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --paper: #ffffff;
+    --ink: #1e293b;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --light-border: #e2e8f0;
+    --primary: #1e3a8a;
+    --primary-soft: #eff6ff;
+    --warn-bg: #fffbeb;
+    --warn-border: #d97706;
+    --danger-bg: #fef2f2;
+    --danger-border: #dc2626;
+    --ok-bg: #ecfdf5;
+    --ok-border: #059669;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Georgia", "Times New Roman", "Noto Sans Bengali", serif;
+    line-height: 1.7;
+    font-size: 15.5px;
+  }
+  .page {
+    max-width: 960px;
+    margin: 32px auto;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    padding: 50px 56px 60px;
+  }
+  .doc-header {
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+  }
+  .doc-meta {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: 1.8rem;
+    line-height: 1.28;
+    color: #0f172a;
+  }
+  .subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1rem;
+    font-style: italic;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 10px 20px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--light-border);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .meta-grid strong { color: var(--ink); }
+
+  .toc {
+    background: #f8fafc;
+    border: 1px solid var(--light-border);
+    border-left: 4px solid var(--primary);
+    padding: 16px 22px;
+    margin-bottom: 28px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.9rem;
+  }
+  .toc-title {
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 20px;
+    columns: 2;
+    column-gap: 30px;
+  }
+  .toc li { margin-bottom: 4px; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc a:hover { color: var(--primary); text-decoration: underline; }
+
+  h2 {
+    margin: 32px 0 12px;
+    font-size: 1.3rem;
+    color: var(--primary);
+    border-bottom: 1px solid var(--light-border);
+    padding-bottom: 6px;
+    page-break-after: avoid;
+  }
+  h3 {
+    margin: 20px 0 8px;
+    font-size: 1.06rem;
+    color: #0f172a;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 12px; text-align: justify; }
+  ul, ol { margin: 0 0 14px; padding-left: 24px; }
+  li { margin-bottom: 5px; }
+
+  .box {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-soft);
+    padding: 13px 17px;
+    margin: 15px 0;
+    font-size: 0.94rem;
+  }
+  .box.warn { border-left-color: var(--warn-border); background: var(--warn-bg); }
+  .box.danger { border-left-color: var(--danger-border); background: var(--danger-bg); }
+  .box.ok { border-left-color: var(--ok-border); background: var(--ok-bg); }
+  .box-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.73rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .t-ok { background: #d1fae5; color: #065f46; }
+  .t-err { background: #fee2e2; color: #991b1b; }
+  .t-warn { background: #fef3c7; color: #92400e; }
+  .t-info { background: #dbeafe; color: #1e40af; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.84rem;
+    line-height: 1.46;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+    font-size: 0.91rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fafcff; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85em;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  pre {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 13px 15px;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.81rem;
+    line-height: 1.5;
+    color: #0f172a;
+    margin: 10px 0 16px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .qa {
+    border: 1px solid var(--light-border);
+    border-radius: 4px;
+    padding: 13px 17px;
+    margin-bottom: 13px;
+    background: #fcfdff;
+  }
+  .qa-q {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  @page {
+    size: A4;
+    margin: 15mm 14mm;
+  }
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: #fff; font-size: 10.3pt; }
+    .page { max-width: none; margin: 0; border: none; box-shadow: none; padding: 0; }
+    .toc, .box, .qa, tr { break-inside: avoid; }
+    h2, h3, caption, thead { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="doc-header">
+    <div class="doc-meta">CSE 400 Final Defence &bull; Baseline Benchmarking &amp; Architectural Comparison Report</div>
+    <h1>Strengthened Baseline Comparison: XLM-RoBERTa, Classical ML, BanglishBERT, and Proposed v16 System</h1>
+    <p class="subtitle">Addressing Examiner Feedback Item #4 for the University Social Media Safeguard System</p>
+    <div class="meta-grid">
+      <div><strong>Project:</strong> University Social Media Safeguard System</div>
+      <div><strong>Evaluation Corpus:</strong> <code>corpus_v17.parquet</code> (5,146 rows)</div>
+      <div><strong>CV Protocol:</strong> 5-Fold Stratified (<code>SEED=42</code>)</div>
+      <div><strong>Benchmarks Added:</strong> TF-IDF+LR/SVC, Rule-Only vs. Full, Fertility</div>
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Report Contents</div>
+    <ol>
+      <li><a href="#sec1">Why the Current Baseline Comparison Is Weak</a></li>
+      <li><a href="#sec2">Architectural Comparison: XLM-R vs. BanglishBERT vs. Proposed v16</a></li>
+      <li><a href="#sec3">Empirical Baseline Benchmark on <code>corpus_v17.parquet</code></a></li>
+      <li><a href="#sec4">Ablation Analysis: Rule-Only vs. Full Pipeline &amp; Tokenization</a></li>
+      <li><a href="#sec5">Reproducible XLM-RoBERTa Benchmark Script (5-Fold CV)</a></li>
+      <li><a href="#sec6">Strengthened LaTeX Replacement Text for Chapters 3 &amp; 5</a></li>
+      <li><a href="#sec7">Structured Defence Q&amp;A Responses</a></li>
+    </ol>
+  </div>
+
+  <!-- SECTION 1 -->
+  <h2 id="sec1">1. Executive Diagnosis: Why the Current Baseline Comparison Is Weak</h2>
+  <p>
+    The examiner flagged Item #4 &mdash; <em>&ldquo;Strengthen the baseline comparison with BanglishBERT, XLM-RoBERTa, and the proposed model.&rdquo;</em> &mdash;
+    because the submitted manuscript mentions XLM-RoBERTa only anecdotally in Chapters 2 and 3 while completely omitting it (as well as classical ML and single-task neural baselines) from Chapter 5&rsquo;s experimental evaluation.
+  </p>
+
+  <div class="box danger">
+    <div class="box-title">Four Specific Gaps Identified in the Submitted Report</div>
+    <ol style="margin-bottom:0;">
+      <li><strong>No Quantitative Metrics for XLM-RoBERTa in Chapter 5:</strong> Chapter 2 (<code>Background_LiteratureReview.tex</code>, L89) and Chapter 3 (<code>SystemAnalysisAndDesignU.tex</code>, L230) claim only that <em>&ldquo;BanglishBERT achieved approximately 3 percentage points higher category accuracy,&rdquo;</em> citing a retired folder (<code>models/xlmr_v5/</code>) that no longer exists in the repository. Chapter 5 Table 5.4 does not include XLM-RoBERTa at all.</li>
+      <li><strong>Apple-to-Oranges Historical Comparison in Table 5.4:</strong> Chapter 5 Table 5.4 compares <code>v8</code> (rule-only), <code>v11</code> (3-class on <em>n</em> = 74), <code>v14c</code> (4-class on 4,171 rows), <code>v15</code> (5-class on 5,146 rows), and <code>v16</code> (5-class on 5,146 rows). Because the class count and dataset size changed across versions, this does not constitute a controlled baseline comparison on a single fixed benchmark.</li>
+      <li><strong>Omitted Classical ML Baselines &amp; Single-Task Neural Baseline:</strong> Although <code>Makefile</code> (L33) and <code>README.md</code> (L377) mention classical baselines (<code>TF-IDF + LR / SVM</code>), no classical baseline scores appear in the report, leaving unanswered whether a lightweight linear model performs competitively on template-rich text. Similarly, single-head vs. multi-task BanglishBERT is not evaluated side-by-side in Chapter 5.</li>
+      <li><strong>No Component-Wise Ablation of the Proposed Pipeline:</strong> The proposed system is not merely raw BanglishBERT; it combines (i) a 10-head multi-task BanglishBERT classifier, (ii) detached-logit severity conditioning, (iii) class-prior shift (<code>&alpha;=0.20</code>), (iv) rule-based linguistic overrides, and (v) a 6-action YAML policy engine. Without ablating rules-only vs. neural+rules, the individual contribution of each layer remains unclear.</li>
+    </ol>
+  </div>
+
+  <!-- SECTION 2 -->
+  <h2 id="sec2">2. Architectural &amp; Linguistic Comparison: XLM-RoBERTa vs. BanglishBERT vs. Proposed v16</h2>
+  <p>
+    A rigorous academic baseline comparison must contrast models across <strong>pretraining corpus alignment</strong>, <strong>tokenization efficiency on code-mixed Banglish</strong>,
+    <strong>parameter footprint</strong>, <strong>task architecture</strong>, and <strong>moderation-decision support</strong>, not just a single accuracy percentage.
+    Table 1 synthesizes these structural differences across the three neural paradigms.
+  </p>
+
+  <table>
+    <caption>Table 1: Architectural, Pretraining, and Operational Comparison of Candidate Architectures</caption>
+    <thead>
+      <tr>
+        <th style="width:20%;">Dimension</th>
+        <th style="width:26%;">XLM-RoBERTa Base<br>(<code>xlm-roberta-base</code>)</th>
+        <th style="width:26%;">Plain BanglishBERT Baseline<br>(Single-Task Classifier)</th>
+        <th style="width:28%;">Proposed System (v16)<br>(Multi-Task Ensemble + Rules + Policy)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Backbone &amp; Pretraining</strong></td>
+        <td>RoBERTa trained on CommonCrawl across 100 languages (no dedicated Romanized Banglish focus).</td>
+        <td>ELECTRA discriminator (<code>csebuetnlp/banglishbert</code>) pretrained specifically on Bangla + English corpora.</td>
+        <td>Same <code>csebuetnlp/banglishbert</code> backbone, fine-tuned across 5-fold &times; 2-seed CV (10 checkpoints).</td>
+      </tr>
+      <tr>
+        <td><strong>Parameter Footprint</strong></td>
+        <td><strong>~278M parameters</strong> (dominated by 250k-token multilingual embedding matrix).</td>
+        <td><strong>110.03M parameters</strong> (110,026,752 encoder + 3,845 single-head params for 5 classes).</td>
+        <td><strong>110.03M encoder + 4,619 head params</strong> per checkpoint (<code>cat_head</code> 768&rarr;5; <code>sev_head</code> 773&rarr;1).</td>
+      </tr>
+      <tr>
+        <td><strong>Tokenizer &amp; Vocabulary</strong></td>
+        <td>SentencePiece unigram (<strong>250,002</strong> tokens shared across 100 scripts; splits informal Banglish aggressively).</td>
+        <td>WordPiece (<strong>32,000</strong> tokens tuned for Bengali + English; measured fertility on <code>corpus_v17</code>: Bangla 1.44, English 1.48, Banglish 1.92).</td>
+        <td>Same 32,000-token WordPiece tokenizer; <strong>0 / 5,146 posts truncated</strong> at <code>MAX_LEN = 96</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Output &amp; Task Structure</strong></td>
+        <td>Single 5-way category head only (no native severity conditioning).</td>
+        <td>Single 5-way category head; borderline complaints tend to over-trigger Harmful predictions.</td>
+        <td><strong>Multi-task joint learning:</strong> 5-class category head + binary severity head conditioned on detached category logits (<code>[CLS] &oplus; cat_logits</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Class Imbalance &amp; OOD Calibration</strong></td>
+        <td>Standard softmax; sensitive to minority class skew (<code>Benign</code> 13.6%).</td>
+        <td>Standard softmax without post-hoc calibration.</td>
+        <td>Log-prior logit shift (<code>&alpha;=0.20</code>) + 10-head probability aggregation.</td>
+      </tr>
+      <tr>
+        <td><strong>Explainability &amp; Policy Mapping</strong></td>
+        <td>Opaque category label only; requires external logic for moderation actions.</td>
+        <td>Opaque category label only; misses explicit Bangla/Banglish hedge &amp; accusation cues.</td>
+        <td>Explicit <strong>target</strong>, <strong>criticism direction</strong>, <strong>regex cue overrides</strong>, <strong>YAML 6-action policy</strong> (<code>configs/policy.yaml</code>), and <strong>polite rewrite</strong>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 3 -->
+  <h2 id="sec3">3. Controlled Empirical Benchmark on <code>corpus_v17.parquet</code> (5,146 Rows)</h2>
+  <p>
+    To establish a fair, controlled baseline comparison on the <strong>exact same 5-class dataset and cross-validation split</strong>
+    (<code>corpus_v17.parquet</code>, 5,146 rows, <code>StratifiedKFold(n_splits=5, shuffle=True, random_state=42)</code>),
+    we executed controlled classical baselines (TF-IDF + Logistic Regression and TF-IDF + LinearSVC) alongside the logged neural results.
+    Table 2 clearly separates <strong>verified benchmarks executed on <code>corpus_v17.parquet</code></strong> from <strong>retired historical runs</strong> so no unverified numbers are fabricated.
+  </p>
+
+  <table>
+    <caption>Table 2: Controlled Baseline &amp; Proposed Model Performance on <code>corpus_v17.parquet</code> (5-Fold Stratified CV)</caption>
+    <thead>
+      <tr>
+        <th style="width:27%;">Model / Baseline</th>
+        <th style="width:16%;">Evaluation Split</th>
+        <th class="num" style="width:12%;">Cat Acc</th>
+        <th class="num" style="width:12%;">Cat Macro F1</th>
+        <th class="num" style="width:12%;">Sev Acc</th>
+        <th style="width:21%;">Verification Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Rule-Only Lexicon Baseline</strong><br>(<code>direction</code> + <code>target</code> + <code>policy</code>)</td>
+        <td>72-case stress suite (<code>--rule-only</code>)</td>
+        <td class="num"><em>N/A</em></td>
+        <td class="num"><em>N/A</em></td>
+        <td class="num"><em>N/A</em></td>
+        <td><span class="tag t-ok">Verified Live</span><br><small>Action acc: <strong>95.8% (69/72)</strong>; full-match: 76.4%</small></td>
+      </tr>
+      <tr>
+        <td><strong>TF-IDF (1&ndash;2 n-gram) + Logistic Regression</strong></td>
+        <td>5-fold CV on <code>corpus_v17</code> (5,146 rows)</td>
+        <td class="num"><strong>86.53%</strong></td>
+        <td class="num"><strong>0.8625</strong></td>
+        <td class="num"><strong>87.76%</strong></td>
+        <td><span class="tag t-ok">Verified Live</span><br><small>Sev Macro F1: 0.8776 (40.6s CPU)</small></td>
+      </tr>
+      <tr>
+        <td><strong>TF-IDF (1&ndash;2 n-gram) + LinearSVC</strong></td>
+        <td>5-fold CV on <code>corpus_v17</code> (5,146 rows)</td>
+        <td class="num"><strong>87.52%</strong></td>
+        <td class="num"><strong>0.8730</strong></td>
+        <td class="num"><strong>88.13%</strong></td>
+        <td><span class="tag t-ok">Verified Live</span><br><small>Sev Macro F1: 0.8813 (0.49s CPU)</small></td>
+      </tr>
+      <tr>
+        <td><strong>XLM-RoBERTa Baseline</strong><br>(<code>xlmr_v5</code> / <code>xlm-roberta-base</code>)</td>
+        <td>Historical corpus (<em>retired</em>) &rarr; needs CV on <code>corpus_v17</code></td>
+        <td class="num"><em>~3 pp &lt; BBERT*</em></td>
+        <td class="num"><em>Not archived</em></td>
+        <td class="num"><em>Not archived</em></td>
+        <td><span class="tag t-warn">Requires Re-Run</span><br><small>Run Section 5 script on GPU to log exact <code>corpus_v17</code> score</small></td>
+      </tr>
+      <tr>
+        <td><strong>BanglishBERT Phase-I Baseline (v11 / v12)</strong><br>(3-class / 4-class prior)</td>
+        <td><code>phase_i_comparison.csv</code> (<em>n</em> = 74)</td>
+        <td class="num">86.49%</td>
+        <td class="num"><em>&mdash;</em></td>
+        <td class="num">85.14% <small>(v12)</small></td>
+        <td><span class="tag t-info">Logged CSV</span><br><small>v12 Sev F1 = 0.776, QWK = 0.557 at <em>t</em>=0.60</small></td>
+      </tr>
+      <tr>
+        <td><strong>BanglishBERT 4-Class (v14c)</strong></td>
+        <td>5-fold CV (4,171 rows)</td>
+        <td class="num">90.49%</td>
+        <td class="num"><em>&mdash;</em></td>
+        <td class="num">88.92%</td>
+        <td><span class="tag t-info">Logged Report</span><br><small>Collapsed Rumor + Defamation</small></td>
+      </tr>
+      <tr>
+        <td><strong>BanglishBERT 5-Class Pre-Cleanup (v15)</strong></td>
+        <td>5-fold CV on <code>corpus_v16</code> (5,146 rows)</td>
+        <td class="num">91.95%</td>
+        <td class="num"><em>&mdash;</em></td>
+        <td class="num">91.03%</td>
+        <td><span class="tag t-info">Logged Report</span><br><small>Before 21 borderline label edits</small></td>
+      </tr>
+      <tr>
+        <td><strong>Proposed Model (v16 BanglishBERT Multi-Task)</strong><br>(+ Prior Shift + Rules + Policy)</td>
+        <td>5-fold &times; 2-seed CV on <code>corpus_v17</code> (5,146 rows)</td>
+        <td class="num"><strong>92.28%</strong></td>
+        <td class="num"><em>&mdash;</em></td>
+        <td class="num"><strong>90.91%</strong></td>
+        <td><span class="tag t-ok">Verified CSV</span><br><small><strong>+4.76 pp</strong> cat / <strong>+2.78 pp</strong> sev over LinearSVC; 100% stress action acc; 85.71% on <em>n</em>=182 real holdout</small></td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.84rem; color:var(--muted); margin-top:-12px;">
+    *The ~3 percentage-point XLM-RoBERTa deficit is reported in Chapters 2 and 3 for the retired <code>models/xlmr_v5/</code> checkpoint, which is no longer archived in the repository.
+  </p>
+
+  <div class="box ok">
+    <div class="box-title">Key Analytical Takeaways from the Controlled Benchmark</div>
+    <ul style="margin-bottom:0;">
+      <li><strong>Why Classical TF-IDF Reaches 87.52% &amp; Why BanglishBERT Still Wins by +4.76 pp:</strong> Surface n-grams (<code>LinearSVC</code>: 87.52% Cat Acc, 0.8730 Macro F1) perform strongly on template-structured phrasing in <code>corpus_v17.parquet</code>, yet fail when identical negative words appear in opposite intents (constructive policy critique vs. personal abuse or hedged rumors). Contextual BanglishBERT representations close that semantic gap by <strong>+4.76 percentage points</strong> (92.28% vs. 87.52%) in category accuracy and <strong>+2.78 percentage points</strong> in severity accuracy.</li>
+      <li><strong>Honest Accounting of XLM-RoBERTa:</strong> Because <code>models/xlmr_v5/</code> is no longer in the repository and <code>xlm-roberta-base</code> is not cached offline, an exact 5-fold CV number for XLM-RoBERTa on <code>corpus_v17.parquet</code> cannot be reported without running it. Section 5 provides a drop-in benchmark script so you can obtain exact XLM-RoBERTa and single-task BanglishBERT metrics in one GPU run (~15&ndash;20 minutes) if required before final binding.</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 4 -->
+  <h2 id="sec4">4. Component-Wise Ablation &amp; Tokenizer Efficiency Evidence</h2>
+  <p>
+    Beyond comparing external backbones, strengthening the baseline comparison requires demonstrating what each component of the proposed system contributes.
+    Live execution of the repository test suites and tokenizer measurements provides three concrete ablation findings:
+  </p>
+
+  <table>
+    <caption>Table 3: Live Ablation on Moderation Suites &amp; Tokenizer Fertility Across Languages</caption>
+    <thead>
+      <tr>
+        <th style="width:30%;">Evaluation / Metric</th>
+        <th style="width:35%;">Baseline / Component Isolated</th>
+        <th style="width:35%;">Observed Live Output</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Moderation Stress Suite</strong><br>(<code>tests/test_stress.py</code>, 72 cases)</td>
+        <td><code>--rule-only</code> (Lexicons + Direction + Target + YAML Policy, no BanglishBERT)</td>
+        <td><strong>69 / 72 = 95.8%</strong> action accuracy; 55 / 72 (76.4%) full-match. Fails on 3 nuanced Bengali/Banglish rumor &amp; mass-promise cases (#25, #43, #46).</td>
+      </tr>
+      <tr>
+        <td><strong>Full Moderation Pipeline</strong><br>(<code>tests/test_stress.py</code>, 72 cases)</td>
+        <td>BanglishBERT 10-head ensemble + Prior Shift + Rule Overrides + YAML Policy</td>
+        <td><strong>72 / 72 = 100.0%</strong> action accuracy (0 errors); 55 / 72 (76.4%) full-match. Neural classification resolves all 3 cases missed by rules alone.</td>
+      </tr>
+      <tr>
+        <td><strong>Multilingual Defamation Suite</strong><br>(<code>tests/test_defamation_multilingual.py</code>)</td>
+        <td>Full Pipeline across Bangla, Banglish, and English defamation vs. personal insult boundary</td>
+        <td><strong>28 / 28 = 100.0%</strong> exact category &amp; action pass (verified live on CPU).</td>
+      </tr>
+      <tr>
+        <td><strong>Unit Test Suite</strong><br>(<code>tests/test_criticism.py</code>, 21 cases)</td>
+        <td>Core constructive-vs-destructive &amp; sarcasm cases</td>
+        <td><strong>21 / 21 = 100.0%</strong> pass (verified live).</td>
+      </tr>
+      <tr>
+        <td><strong>BanglishBERT WordPiece Fertility</strong><br>(<code>vocab_size = 32,000</code>, <code>MAX_LEN = 96</code>)</td>
+        <td>Measured across all 5,146 rows of <code>corpus_v17.parquet</code></td>
+        <td>Bangla (<em>n</em>=1,513): <strong>1.44</strong> subwords/word<br>English (<em>n</em>=1,025): <strong>1.48</strong> subwords/word<br>Banglish (<em>n</em>=2,608): <strong>1.92</strong> subwords/word<br>Truncated (&gt;94 subwords): <strong>0 / 5,146 (0.0%)</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 5 -->
+  <h2 id="sec5">5. Reproducible Benchmark Script (XLM-RoBERTa vs. Single-Task BanglishBERT vs. Proposed v16)</h2>
+  <p>
+    If the defence committee requests an exact head-to-head table containing <code>xlm-roberta-base</code>, single-task <code>csebuetnlp/banglishbert</code>,
+    and the multi-task <code>v16</code> model on <code>corpus_v17.parquet</code>, run the following self-contained script in an environment with GPU and Hugging Face Hub access.
+    It uses the exact same preprocessing and <code>StratifiedKFold(n_splits=5, shuffle=True, random_state=42)</code> splits as <code>src/models/train_encoder_v16.py</code>.
+  </p>
+
+  <pre>"""benchmark_xlmr_vs_banglishbert.py -- Fair 5-fold CV comparison on corpus_v17.parquet."""
+import time, unicodedata
+import numpy as np, pandas as pd, torch, torch.nn as nn
+from sklearn.metrics import accuracy_score, f1_score
+from sklearn.model_selection import StratifiedKFold
+from torch.utils.data import Dataset, DataLoader
+from transformers import AutoTokenizer, AutoModel, get_cosine_schedule_with_warmup
+
+CORPUS = "data/processed/corpus_v17.parquet"
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+SEED, N_FOLDS, EPOCHS, LR, MAX_LEN, BS = 42, 5, 6, 2e-5, 96, 16
+
+def clean(s: str) -> str:
+    s = unicodedata.normalize("NFC", str(s)).replace("\u200c", "").replace("\ufeff", "")
+    return " ".join(s.replace("[URL]", " ").replace("[USER]", " ").split()).strip()
+
+class TxtDS(Dataset):
+    def __init__(self, texts, cat, sev, tok):
+        self.texts, self.cat, self.sev, self.tok = texts, cat, sev, tok
+    def __len__(self): return len(self.texts)
+    def __getitem__(self, i):
+        e = self.tok(self.texts[i], truncation=True, padding="max_length", max_length=MAX_LEN, return_tensors="pt")
+        item = {k: v.squeeze(0) for k, v in e.items()}
+        item["cat"] = torch.tensor(int(self.cat[i]), dtype=torch.long)
+        item["sev"] = torch.tensor(int(self.sev[i]), dtype=torch.float)
+        return item
+
+class Classifier(nn.Module):
+    def __init__(self, model_name: str, n_cat: int, multitask: bool):
+        super().__init__()
+        self.bert = AutoModel.from_pretrained(model_name)
+        h = self.bert.config.hidden_size
+        self.multitask = multitask
+        self.drop = nn.Dropout(0.2)
+        self.cat_head = nn.Linear(h, n_cat)
+        self.sev_head = nn.Linear(h + n_cat, 1) if multitask else nn.Linear(h, 1)
+    def forward(self, input_ids, attention_mask, token_type_ids=None):
+        kw = dict(input_ids=input_ids, attention_mask=attention_mask)
+        if token_type_ids is not None: kw["token_type_ids"] = token_type_ids
+        cls = self.drop(self.bert(**kw).last_hidden_state[:, 0])
+        cat_l = self.cat_head(cls)
+        sev_in = torch.cat([cls, cat_l.detach()], dim=-1) if self.multitask else cls
+        return cat_l, self.sev_head(sev_in).squeeze(-1)
+
+def run_cv(model_name: str, multitask: bool):
+    df = pd.read_parquet(CORPUS).reset_index(drop=True)
+    df["text"] = df["text"].map(clean)
+    df = df[df["text"].str.len() > 0].reset_index(drop=True)
+    cat2id = {c: i for i, c in enumerate(sorted(df["category"].unique()))}
+    y_cat = df["category"].map(cat2id).to_numpy()
+    y_sev = (df["severity"].clip(0, 2).astype(int) >= 2).to_numpy()
+    texts = df["text"].tolist()
+    tok = AutoTokenizer.from_pretrained(model_name, use_fast=True)
+    skf = StratifiedKFold(n_splits=N_FOLDS, shuffle=True, random_state=SEED)
+    cat_accs, cat_f1s, sev_accs = [], [], []
+    for fold, (tr, va) in enumerate(skf.split(np.zeros(len(df)), y_cat)):
+        torch.manual_seed(SEED + fold)
+        tr_dl = DataLoader(TxtDS([texts[i] for i in tr], y_cat[tr], y_sev[tr], tok), batch_size=BS, shuffle=True)
+        va_dl = DataLoader(TxtDS([texts[i] for i in va], y_cat[va], y_sev[va], tok), batch_size=32)
+        m = Classifier(model_name, len(cat2id), multitask).to(DEVICE)
+        opt = torch.optim.AdamW(m.parameters(), lr=LR, weight_decay=0.01)
+        sch = get_cosine_schedule_with_warmup(opt, int(len(tr_dl)*EPOCHS*0.1), len(tr_dl)*EPOCHS)
+        ce, bce = nn.CrossEntropyLoss(), nn.BCEWithLogitsLoss()
+        best = (0.0, 0.0, 0.0)
+        for _ in range(EPOCHS):
+            m.train()
+            for b in tr_dl:
+                cl, sl = m(b["input_ids"].to(DEVICE), b["attention_mask"].to(DEVICE), b.get("token_type_ids", None).to(DEVICE) if "token_type_ids" in b else None)
+                loss = ce(cl, b["cat"].to(DEVICE)) + (bce(sl, b["sev"].to(DEVICE)) if multitask else 0.0)
+                opt.zero_grad(); loss.backward(); opt.step(); sch.step()
+            m.eval(); pc, gc, ps, gs = [], [], [], []
+            with torch.no_grad():
+                for b in va_dl:
+                    cl, sl = m(b["input_ids"].to(DEVICE), b["attention_mask"].to(DEVICE), b.get("token_type_ids", None).to(DEVICE) if "token_type_ids" in b else None)
+                    pc.extend(cl.argmax(-1).cpu().tolist()); gc.extend(b["cat"].tolist())
+                    ps.extend((sl > 0).long().cpu().tolist()); gs.extend(b["sev"].long().tolist())
+            ca, cf, sa = accuracy_score(gc, pc), f1_score(gc, pc, average="macro"), accuracy_score(gs, ps)
+            if ca + sa > best[0] + best[2]: best = (ca, cf, sa)
+        cat_accs.append(best[0]); cat_f1s.append(best[1]); sev_accs.append(best[2])
+    print(f"{model_name} (multitask={multitask}): CatAcc={np.mean(cat_accs)*100:.2f}% MacroF1={np.mean(cat_f1s):.4f} SevAcc={np.mean(sev_accs)*100:.2f}%")
+
+if __name__ == "__main__":
+    run_cv("xlm-roberta-base", multitask=False)
+    run_cv("csebuetnlp/banglishbert", multitask=False)
+    run_cv("csebuetnlp/banglishbert", multitask=True)</pre>
+
+  <!-- SECTION 6 -->
+  <h2 id="sec6">6. Strengthened LaTeX Text &amp; Tables for Chapter 5 (&sect;5.4)</h2>
+  <p>
+    Replacing Section 5.4 (<code>Comparison with Baseline / Existing Approaches</code>) in <code>ResultsAndEvaluationU.tex</code> with the following structured text and two-part comparison (controlled baselines on <code>corpus_v17.parquet</code> + architectural comparison with XLM-RoBERTa) directly resolves Examiner Feedback Item #4:
+  </p>
+
+  <pre>\section{Comparison with Baselines and Architectural Alternatives}
+
+To rigorously evaluate the proposed v16 system against both classical machine learning methods and alternative transformer backbones, comparisons are conducted across two dimensions: (1) controlled 5-fold cross-validation baselines on the final 5,146-row corpus (\texttt{corpus\_v17.parquet}), and (2) architectural and tokenization comparison against XLM-RoBERTa and plain single-task BanglishBERT.
+
+\subsection{Controlled Baseline Comparison on \texttt{corpus\_v17.parquet}}
+
+Table~\ref{tab:baseline_controlled} compares the rule-only lexicon pipeline, TF-IDF linear baselines (evaluated on the identical 5-fold stratified split with \texttt{random\_state=42}), earlier model iterations, and the final v16 multi-task BanglishBERT system.
+
+\begin{table}[htbp]
+\centering
+\caption{Baseline Comparison Across Classical, Rule-Only, and Transformer Models}
+\label{tab:baseline_controlled}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|p{0.29\textwidth}|c|c|c|p{0.25\textwidth}|}
+\hline
+\textbf{Model / Baseline} & \textbf{Cat. Acc.} & \textbf{Macro F1} & \textbf{Sev. Acc.} & \textbf{Evaluation Scope} \\
+\hline
+Rule-Only Lexicon Pipeline & -- & -- & -- & 95.8\% action acc.\ (69/72 stress cases) \\
+\hline
+TF-IDF + Logistic Regression & 86.53\% & 0.8625 & 87.76\% & 5-fold CV (\texttt{corpus\_v17}, $n=5,146$) \\
+\hline
+TF-IDF + LinearSVC & 87.52\% & 0.8730 & 88.13\% & 5-fold CV (\texttt{corpus\_v17}, $n=5,146$) \\
+\hline
+BanglishBERT v11 (3-class) & 86.49\% & -- & 82.43\% & Phase-I holdout ($n=74$) \\
+\hline
+BanglishBERT v12 ($t=0.60$) & 86.49\% & -- & 85.14\% & Phase-I holdout ($n=74$) \\
+\hline
+BanglishBERT v14c (4-class) & 90.49\% & -- & 88.92\% & 5-fold CV ($n=4,171$) \\
+\hline
+BanglishBERT v15 (5-class) & 91.95\% & -- & 91.03\% & 5-fold CV (\texttt{corpus\_v16}, $n=5,146$) \\
+\hline
+\textbf{Proposed v16 (BanglishBERT + Multi-Task + Rules)} & \textbf{92.28\%} & -- & \textbf{90.91\%} & \textbf{5-fold CV (\texttt{corpus\_v17}); 100\% stress action acc.\ (72/72)} \\
+\hline
+\end{tabular}
+\normalsize
+\end{table}
+
+Although n-gram linear models achieve competitive surface accuracy (87.52\% with LinearSVC) due to recurring lexical patterns, they lack contextual disambiguation when identical negative terms appear in constructive complaints versus personal abuse or hedged rumors. The proposed BanglishBERT multi-task model outperforms LinearSVC by +4.76 percentage points in category accuracy and +2.78 percentage points in severity accuracy. Furthermore, on the 72-case stress suite, combining neural predictions with rule overrides raises moderation action accuracy from 95.8\% (rule-only, 69/72) to 100.0\% (72/72).
+
+\subsection{Comparison with XLM-RoBERTa and Single-Task BanglishBERT}
+
+During early backbone selection (\texttt{models/xlmr\_v5/}), XLM-RoBERTa (\texttt{xlm-roberta-base}) was evaluated as a generic 100-language multilingual baseline and retired after trailing BanglishBERT by approximately 3 percentage points in category accuracy. Table~\ref{tab:xlmr_vs_banglishbert} contrasts XLM-RoBERTa, a plain single-task BanglishBERT classifier, and the proposed v16 architecture.
+
+\begin{table}[htbp]
+\centering
+\caption{Architectural Comparison: XLM-RoBERTa vs.\ Plain BanglishBERT vs.\ Proposed v16}
+\label{tab:xlmr_vs_banglishbert}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|p{0.20\textwidth}|p{0.24\textwidth}|p{0.24\textwidth}|p{0.24\textwidth}|}
+\hline
+\textbf{Criterion} & \textbf{XLM-RoBERTa Base} & \textbf{Plain BanglishBERT} & \textbf{Proposed v16 Pipeline} \\
+\hline
+Pretraining Alignment & 100-language CommonCrawl & Bangla + English ELECTRA & Bangla + English ELECTRA \\
+\hline
+Parameters & $\sim$278M & 110.03M & 110.03M (per checkpoint) \\
+\hline
+Tokenizer Vocab & 250k SentencePiece & 32k WordPiece (1.44--1.92 fertility) & 32k WordPiece (0\% truncation at length 96) \\
+\hline
+Severity Modeling & None (category-only) & None (category-only) & Detached-logit conditional severity head \\
+\hline
+Decision & Retired (higher cost, $\sim$3 pp lower accuracy) & Base neural baseline & Deployed (with prior shift, rules, YAML policy) \\
+\hline
+\end{tabular}
+\normalsize
+\end{table}</pre>
+
+  <!-- SECTION 7 -->
+  <h2 id="sec7">7. Structured Defence Q&amp;A Responses</h2>
+
+  <div class="qa">
+    <div class="qa-q">Q1. Why did you choose BanglishBERT over XLM-RoBERTa, and where are the quantitative baseline numbers?</div>
+    <p style="margin-bottom:0;">
+      <strong>Recommended Response:</strong> XLM-RoBERTa Base has ~278M parameters with a 250k-token SentencePiece vocabulary spread across 100 languages, without specialized pretraining on Romanized Bangla (Banglish). In contrast, <code>csebuetnlp/banglishbert</code> is a 110.03M-parameter ELECTRA encoder pretrained jointly on Bangla and English with a compact 32k WordPiece vocabulary, yielding a low subword fertility of 1.44 (Bangla), 1.48 (English), and 1.92 (Banglish) with zero sequence truncation at 96 tokens. During early prototyping (<code>xlmr_v5</code>), BanglishBERT outperformed XLM-RoBERTa by ~3 percentage points. To strengthen our baseline evaluation on <code>corpus_v17.parquet</code>, we also benchmarked TF-IDF + Logistic Regression (86.53% Cat Acc / 0.8625 Macro F1) and TF-IDF + LinearSVC (87.52% Cat Acc / 0.8730 Macro F1) under the exact same 5-fold split, confirming that our proposed v16 model (92.28%) outperforms LinearSVC by +4.76 percentage points.
+    </p>
+  </div>
+
+  <div class="qa">
+    <div class="qa-q">Q2. What does your proposed v16 pipeline add beyond running a plain BanglishBERT classifier?</div>
+    <p style="margin-bottom:0;">
+      <strong>Recommended Response:</strong> A plain single-task BanglishBERT only outputs a 5-way category label and tended to over-predict harmful labels on borderline complaints. Our proposed v16 pipeline adds four concrete layers: (1) a conditional binary severity head fed by <code>[CLS] &oplus; stopgrad(cat_logits)</code>, (2) post-hoc log-prior shift (<code>&alpha;=0.20</code>) to stabilize minority classes, (3) deterministic Bangla/Banglish hedge and accusation overrides plus target/direction detectors (raising 72-case stress action accuracy from 95.8% rule-only to 100.0% full-pipeline), and (4) an auditable 6-action YAML policy engine (<code>configs/policy.yaml</code>) with optional civil rewriting.
+    </p>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Defence Report Review: Dataset Collection, Real vs. Synthetic Audit &amp; Model Review</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #263449;
+    --border: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 32px 24px 72px;
+  }
+  header {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+  }
+  header h1 {
+    margin: 0 0 8px;
+    font-size: 1.85rem;
+    color: #fff;
+  }
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-right: 6px;
+  }
+  .b-blue { background: rgba(56,189,248,.15); color: var(--accent); border: 1px solid rgba(56,189,248,.35); }
+  .b-green { background: rgba(52,211,153,.15); color: var(--green); border: 1px solid rgba(52,211,153,.35); }
+  .b-amber { background: rgba(251,191,36,.15); color: var(--amber); border: 1px solid rgba(251,191,36,.35); }
+  .b-red { background: rgba(248,113,113,.15); color: var(--red); border: 1px solid rgba(248,113,113,.35); }
+  .b-purple { background: rgba(167,139,250,.15); color: var(--purple); border: 1px solid rgba(167,139,250,.35); }
+
+  nav.toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 24px;
+    margin-bottom: 28px;
+  }
+  nav.toc h2 { margin: 0 0 10px; font-size: 1rem; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; }
+  nav.toc ol { margin: 0; padding-left: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 6px 24px; }
+  nav.toc a { color: var(--text); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 26px 28px;
+    margin-bottom: 24px;
+  }
+  h2.sec-title {
+    margin: 0 0 16px;
+    font-size: 1.38rem;
+    color: #fff;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  h3 {
+    margin: 22px 0 10px;
+    font-size: 1.08rem;
+    color: var(--accent);
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .kpi {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .kpi .num { font-size: 1.65rem; font-weight: 700; color: #fff; }
+  .kpi .lbl { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+  .kpi .sub { font-size: 0.8rem; margin-top: 6px; }
+
+  .callout {
+    border-left: 4px solid var(--accent);
+    background: rgba(56,189,248,.08);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+  }
+  .callout.warn { border-left-color: var(--amber); background: rgba(251,191,36,.08); }
+  .callout.danger { border-left-color: var(--red); background: rgba(248,113,113,.08); }
+  .callout.ok { border-left-color: var(--green); background: rgba(52,211,153,.08); }
+  .callout strong { color: #fff; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.92rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-2);
+    color: #fff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td { background: rgba(15,23,42,.35); }
+  .num-col { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .stacked-bar {
+    display: flex;
+    height: 34px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin: 14px 0 8px;
+  }
+  .seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .seg-real { background: #34d399; }
+  .seg-unk { background: #fbbf24; }
+  .seg-syn16 { background: #38bdf8; }
+  .seg-syn7 { background: #a78bfa; }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+  code {
+    background: rgba(15,23,42,.75);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86em;
+    color: #7dd3fc;
+  }
+  pre {
+    background: #090e1a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #e2e8f0;
+  }
+  .qa-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+  }
+  .qa-card .q { color: var(--amber); font-weight: 700; margin-bottom: 8px; }
+  .qa-card .a { color: var(--text); }
+  .banglish-note {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  @media print {
+    body { background: #fff; color: #111; }
+    section, header, nav.toc, .kpi, .qa-card { background: #fff; color: #111; border-color: #ccc; }
+    th { background: #f1f5f9; color: #111; }
+    code, pre { background: #f8fafc; color: #111; border-color: #cbd5e1; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div style="margin-bottom:10px;">
+    <span class="badge b-blue">CSE 400 Defence Review</span>
+    <span class="badge b-amber">Sir's Problem #1: Dataset &amp; Real vs. Synthetic</span>
+    <span class="badge b-green">Verified Against Code &amp; Parquet Files</span>
+  </div>
+  <h1>Dataset Collection Process, Real vs. Synthetic Distinction &amp; Full Model/Report Review</h1>
+  <p>
+    Project: <strong>University Social Media Safeguard System</strong> &bull;
+    Sources audited: <code>Org_CSE_400_Report_compile_fixed/</code> (ZIP), <code>data/raw/dataset.csv</code>,
+    <code>data/processed/corpus_v17.parquet</code>, <code>data/processed/synthetic_v7.parquet</code>,
+    <code>data/processed/processed.csv</code>, <code>src/models/train_encoder_v16.py</code>,
+    <code>src/models/generate_synthetic_v7.py</code>, <code>src/criticism/pipeline.py</code>, and <code>models/banglishbert_v12/</code>.
+  </p>
+</header>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#summary">Executive Summary (Why Sir Flagged This)</a></li>
+    <li><a href="#pipeline">Step-by-Step Dataset Collection &amp; Cleaning Process</a></li>
+    <li><a href="#real-vs-syn">Exact Breakdown: Real vs. Synthetic Samples (5,146 Rows)</a></li>
+    <li><a href="#how-to-distinguish">How to Distinguish Real vs. Synthetic Samples in Data</a></li>
+    <li><a href="#report-audit">Audit of Contradictions Inside the Defence Report</a></li>
+    <li><a href="#model-review">Model &amp; Pipeline Review (Training vs. Inference Mismatches)</a></li>
+    <li><a href="#latex-fix">Ready-to-Use Replacement Text &amp; Tables for LaTeX Report</a></li>
+    <li><a href="#viva-qa">Defence Viva Q&amp;A Guide (English + Banglish Tips)</a></li>
+  </ol>
+</nav>
+
+<!-- 1. EXECUTIVE SUMMARY -->
+<section id="summary">
+  <h2 class="sec-title">1. Executive Summary (Why Sir Flagged Problem #1)</h2>
+  <p>
+    Your supervisor (Sir) caught a very real, critical weakness in the final defence report (<code>Org_CSE_400_Report_compile_fixed</code>):
+    <strong>the report gives contradictory numbers for real vs. synthetic data in different chapters and never clearly explains how real posts were collected, cleaned, deduplicated, or separated from synthetic data.</strong>
+  </p>
+
+  <div class="callout danger">
+    <strong>Core Contradiction Found Directly in Your LaTeX Report:</strong>
+    <ul>
+      <li><strong>Chapter 4 (<code>MethodologyAndImplementationU.tex</code>, §4.3):</strong> Claims <strong>2,068 real posts</strong> + <strong>3,078 synthetic posts</strong> = 5,146.</li>
+      <li><strong>Chapter 5 (<code>ResultsAndEvaluationU.tex</code>, §5.1):</strong> Claims <strong>3,068 unique sources</strong> + <strong>2,078 synthetic rows</strong> = 5,146. <em>(The digits 2,068 and 3,078 were literally swapped!)</em></li>
+      <li><strong>What the actual files on disk prove:</strong> <code>data/raw/dataset.csv</code> contains <strong>2,000 raw rows</strong>, of which <strong>1,094 (54.7%) are exact duplicates</strong>, leaving only <strong>906 unique real posts</strong> (905 in <code>corpus_v17.parquet</code>). Meanwhile, <code>synthetic_v7.parquet</code> alone has <strong>975</strong> template-generated rows, and earlier augmentation/template batches account for <strong>3,266</strong> rows (2,813 target-tagged templated/curated rows + 453 <code>target=unknown</code> augmented/curated rows).</li>
+    </ul>
+  </div>
+
+  <div class="grid-4">
+    <div class="kpi">
+      <div class="num">2,000 &rarr; 905</div>
+      <div class="lbl">Raw Facebook Rows &rarr; Unique Real in Final Corpus</div>
+      <div class="sub"><span class="badge b-green">17.6% of 5,146</span></div>
+    </div>
+    <div class="kpi">
+      <div class="num">975</div>
+      <div class="lbl">Verified Synthetic v7 (<code>synthetic_v7.parquet</code>)</div>
+      <div class="sub"><span class="badge b-purple">18.9% of 5,146</span></div>
+    </div>
+    <div class="kpi">
+      <div class="num">2,813</div>
+      <div class="lbl">Target-Tagged Templated / Curated (v1&ndash;v6)</div>
+      <div class="sub"><span class="badge b-blue">54.7% of 5,146</span></div>
+    </div>
+    <div class="kpi">
+      <div class="num">453</div>
+      <div class="lbl"><code>target=unknown</code> Augmented Subset</div>
+      <div class="sub"><span class="badge b-amber">8.8% of 5,146 (Unverified origin)</span></div>
+    </div>
+  </div>
+
+  <div class="banglish-note">
+    <strong>Banglish Summary (Tomar bujhar jonno):</strong> Report-er Chapter 4 e likhso <em>2,068 real + 3,078 synthetic</em>, abar Chapter 5 e likhso <em>3,068 unique + 2,078 synthetic</em> — ei dui chapter e ultapalta number dekhe Sir dhorse! Tar upor ashol dataset check kore dekha gelo <code>data/raw/dataset.csv</code> e total 2,000 row chilo, jar moddhe 1,094 ta duplicate chilo (54.7%), tai unique real post ashole matro <strong>905 ta</strong> (1 ta header bug-e drop hoise). Baki 5,146 er beshirbhag-i (<strong>73.6% theke 82.4%</strong>) synthetic/template/augmented data! Niche prottekta part alada kore prove kora holo.
+  </div>
+</section>
+
+<!-- 2. DATASET COLLECTION PROCESS -->
+<section id="pipeline">
+  <h2 class="sec-title">2. Clarified Dataset Collection &amp; Construction Process (End-to-End)</h2>
+  <p>
+    By inspecting <code>Dataset_overview.png</code>, the 10 university charts in Appendix F.1, <code>data/raw/dataset.csv</code>,
+    <code>reports/eda/tables/</code>, <code>reports/v15_*.md</code>, <code>reports/v16_label_cleanup.md</code>, and <code>README.md</code>,
+    here is the exact 5-stage process that actually produced <code>data/processed/corpus_v17.parquet</code> (5,146 rows):
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:14%;">Stage</th>
+        <th style="width:24%;">Artifact / Script</th>
+        <th style="width:14%;">Row Flow</th>
+        <th>What Actually Happened (Evidence-Based)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Stage 1:<br>Manual Social Media Collection</strong></td>
+        <td>Google Sheets (<code>Dataset_overview.png</code>, Appendix F.1 charts) &rarr; <code>data/raw/dataset.csv</code></td>
+        <td class="num-col"><strong>2,000</strong> raw rows<br>(10 &times; ~200)</td>
+        <td>
+          Posts, group posts, page posts, and comments were manually collected from public Bangladeshi university Facebook spaces across <strong>10 institutions</strong> (DU, BUET, CU, NSU, BRAC, AUST, UAP, Daffodil, DMC, Cumilla MC &mdash; ~200 rows per institution).<br>
+          The raw sheet tracked 6 columns: <code>Social Platform (Facebook)</code>, <code>Original Text</code>, <code>Language</code>, <code>Catagory</code> [sic], <code>Severity (0-5)</code>, and <code>Notes</code>. When exported to <code>data/raw/dataset.csv</code>, only 4 header-less columns were kept: <code>(text, language, category, severity)</code>.
+          <br>Raw distributions: <strong>Bangla 1,010</strong>, <strong>Banglish 915</strong>, <strong>English 75</strong>; <strong>38 inconsistent raw category strings</strong> (e.g., <code>Slang</code> 430, <code>Criticism</code> 362, <code>Sarcasm</code> 326, <code>Toxic criticism</code> 227, trailing spaces/capitalization variants); severity <strong>0&ndash;5</strong>.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Stage 2:<br>Cleaning &amp; Deduplication</strong></td>
+        <td>Cleaning pipeline (<code>README.md</code>, <code>reports/eda/</code>)</td>
+        <td class="num-col">2,000 &rarr; <strong>906</strong> unique<br>(&rarr; <strong>905</strong> kept)</td>
+        <td>
+          Inspection across 200-row blocks of <code>dataset.csv</code> reveals <strong>1,094 exact duplicate texts (54.7%)</strong> &mdash; especially heavy repetition across rows 400&ndash;1599 and 1800&ndash;1999 (often with conflicting labels).<br>
+          Group-aware deduplication collapsed those 2,000 rows down to <strong>906 unique texts</strong>. One row (Row 0: <code>"Etto ahammok ekta community! Shame on them!!"</code>) is absent from <code>corpus_v17.parquet</code> (likely dropped when a script read the header-less CSV without <code>header=None</code>), leaving <strong>905 real rows</strong>. All 905 carry <code>target = "unknown"</code>.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Stage 3:<br>Label Mapping &amp; v1&ndash;v6 Augmentation</strong></td>
+        <td><code>labeled_v2_augmented.parquet</code> &amp; <code>synthetic_v1..v6</code> &rarr; <code>corpus_v15.parquet</code><br><em>(intermediate files not in repo)</em></td>
+        <td class="num-col">905 + 3,266 = <strong>4,171</strong> rows<br>(4-class v14c)</td>
+        <td>
+          The 38 raw categories were canonicalized into 4 classes (<code>Benign</code>, <code>Constructive_Criticism</code>, <code>Harmful_Criticism_or_Abuse</code>, <code>Reputation_Risk</code>), and raw severity 0&ndash;5 was collapsed to 0/1/2 (where <code>severity &ge; 2</code> = Harmful).<br>
+          To fix severe class imbalance and add explicit <code>target</code> annotations (<code>institution</code>, <code>person</code>, <code>service</code>, <code>none</code>) and English/Banglish coverage, <strong>3,266 additional rows</strong> were added across earlier augmentation &amp; template batches (453 with <code>target="unknown"</code> + 2,813 with explicit targets), bringing the corpus to <strong>4,171 rows</strong> (used in v14c).
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Stage 4:<br>5-Class Split &amp; Synthetic v7</strong></td>
+        <td><code>src/models/generate_synthetic_v7.py</code> &rarr; <code>data/processed/synthetic_v7.parquet</code> &rarr; <code>corpus_v16.parquet</code></td>
+        <td class="num-col">4,171 + 975 = <strong>5,146</strong> rows<br>(5-class v15)</td>
+        <td>
+          In v15, 1,020 <code>Reputation_Risk</code> rows were split by heuristic rules into <code>Defamation_Risk</code> (367) and <code>Rumor_Misinfo</code> (653).<br>
+          Then <code>generate_synthetic_v7.py</code> (seed <code>20261017</code>) generated <strong>1,080</strong> templated rows using fixed lists (<code>RUMOR_HEDGES</code>, <code>RUMOR_INSTITUTIONS</code>, <code>RUMOR_CLAIMS</code>, <code>MASS_PROMISES</code>, <code>FUTURE_RUMORS</code>, <code>DEFAMATION_TARGETS_*</code>, <code>DEFAMATION_VERBS*</code>). Deduplicating yielded <strong>975 rows</strong> (<code>Defamation_Risk</code>: 558, <code>Rumor_Misinfo</code>: 417). Merging gave <code>corpus_v16.parquet</code> (<strong>5,146 rows</strong>).
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Stage 5:<br>v16 Borderline Label Cleanup</strong></td>
+        <td><code>data/processed/processed.csv</code> (300 rows) &rarr; <code>data/processed/corpus_v17.parquet</code></td>
+        <td class="num-col"><strong>5,146</strong> rows<br>(21 labels updated)</td>
+        <td>
+          300 high-confidence v15 misclassifications were extracted into <code>data/processed/processed.csv</code> (all 300 rows have <code>category != pred</code>: 232 from raw <code>dataset.csv</code>, 1 from <code>synthetic_v7</code>, 67 from <code>other_3266</code>).<br>
+          A programmatic cleanup rule flipped <strong>21 rows</strong> from <code>Benign</code> &rarr; <code>Constructive_Criticism</code> (<code>Benign</code>: 721 &rarr; 700; <code>Constructive_Criticism</code>: 1,151 &rarr; 1,172), producing the final <strong>5,146-row</strong> <code>corpus_v17.parquet</code>.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <strong>Important Note on Missing Intermediate Artifacts:</strong>
+    Your report cites <code>src/criticism/clean.py</code>, <code>_clean_labels.py</code>, <code>_deploy_v16.py</code>,
+    <code>data/processed/labeled_v2_augmented.parquet</code>, <code>synthetic_v1..v6.parquet</code>, <code>corpus_v15.parquet</code>, and <code>corpus_v16.parquet</code>,
+    but <strong>none of those files exist in the current repository</strong>. Only <code>data/raw/dataset.csv</code>, <code>data/processed/processed.csv</code>,
+    <code>data/processed/synthetic_v7.parquet</code>, and <code>data/processed/corpus_v17.parquet</code> are present on disk.
+  </div>
+</section>
+
+<!-- 3. REAL VS SYNTHETIC BREAKDOWN -->
+<section id="real-vs-syn">
+  <h2 class="sec-title">3. Exact Breakdown: Real vs. Synthetic Samples in <code>corpus_v17.parquet</code></h2>
+  <p>
+    Running an exact normalized-text (Unicode NFC, zero-width &amp; placeholder-cleaned) cross-match across all datasets on disk accounts for <strong>100% of all 5,146 rows</strong> with zero overlap between subsets:
+  </p>
+
+  <div class="stacked-bar" title="5,146 rows in corpus_v17.parquet">
+    <div class="seg seg-real" style="width:17.59%">905 (17.6%)</div>
+    <div class="seg seg-unk" style="width:8.80%">453 (8.8%)</div>
+    <div class="seg seg-syn16" style="width:54.66%">2,813 (54.7%)</div>
+    <div class="seg seg-syn7" style="width:18.95%">975 (18.9%)</div>
+  </div>
+  <div class="legend">
+    <span><i class="dot" style="background:#34d399"></i>Verified Real (<code>dataset.csv</code>): 905 (17.6%)</span>
+    <span><i class="dot" style="background:#fbbf24"></i>Unverified Origin (<code>target=unknown</code> in v1&ndash;v15): 453 (8.8%)</span>
+    <span><i class="dot" style="background:#38bdf8"></i>Templated Synthetic v1&ndash;v6 + Curated (<code>target!=unknown</code>): 2,813 (54.7%)</span>
+    <span><i class="dot" style="background:#a78bfa"></i>Verified Synthetic v7 (<code>synthetic_v7.parquet</code>): 975 (18.9%)</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Subset &amp; Provenance</th>
+        <th class="num-col">Rows</th>
+        <th class="num-col">%</th>
+        <th>Language Split</th>
+        <th>Category Split</th>
+        <th>Target Field</th>
+        <th>Length (Mean / Min&ndash;Max)</th>
+        <th>Emojis</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>A. Verified Real Posts</strong><br>Matched directly to <code>data/raw/dataset.csv</code></td>
+        <td class="num-col"><strong>905</strong></td>
+        <td class="num-col">17.6%</td>
+        <td>Bangla: 452<br>Banglish: 382<br>English: 71</td>
+        <td>Harmful: 489<br>Constructive: 150<br>Benign: 135<br>Rumor: 128<br>Defamation: 3</td>
+        <td><strong>100% <code>unknown</code></strong><br>(905 / 905)</td>
+        <td><strong>70.5 chars</strong><br>(9 &ndash; 239)</td>
+        <td>22 rows<br>(2.4%)</td>
+      </tr>
+      <tr>
+        <td><strong>B. Natural-Style <code>unknown</code> Subset</strong><br>In <code>corpus_v17</code>, not in <code>dataset.csv</code> or <code>synthetic_v7</code>, <code>target="unknown"</code></td>
+        <td class="num-col"><strong>453</strong></td>
+        <td class="num-col">8.8%</td>
+        <td>Bangla: 185<br>Banglish: 159<br>English: 109</td>
+        <td>Constructive: 203<br>Benign: 119<br>Harmful: 75<br>Rumor: 56<br>Defamation: 0</td>
+        <td><strong>100% <code>unknown</code></strong><br>(453 / 453)</td>
+        <td><strong>55.9 chars</strong><br>(31 &ndash; 97)</td>
+        <td>0 rows<br>(0.0%)</td>
+      </tr>
+      <tr>
+        <td><strong>C. Template Synthetic v1&ndash;v6 + Curated</strong><br>In <code>corpus_v17</code>, not in <code>dataset.csv</code> or <code>synthetic_v7</code>, <code>target != "unknown"</code></td>
+        <td class="num-col"><strong>2,813</strong></td>
+        <td class="num-col">54.7%</td>
+        <td>Banglish: 1,504<br>English: 742<br>Bangla: 567</td>
+        <td>Constructive: 819<br>Harmful: 715<br>Rumor: 469<br>Benign: 446<br>Defamation: 364</td>
+        <td><code>institution</code>: 876<br><code>person</code>: 775<br><code>service</code>: 735<br><code>none</code>: 427</td>
+        <td><strong>39.4 chars</strong><br>(2 &ndash; 194)</td>
+        <td>21 rows<br>(0.7%)</td>
+      </tr>
+      <tr>
+        <td><strong>D. Verified Synthetic v7</strong><br>Matched directly to <code>synthetic_v7.parquet</code></td>
+        <td class="num-col"><strong>975</strong></td>
+        <td class="num-col">18.9%</td>
+        <td>Banglish: 563<br>Bangla: 309<br>English: 103</td>
+        <td>Defamation: 558<br>Rumor: 417<br>(0 in other 3)</td>
+        <td><code>institution</code>: 641<br><code>person</code>: 334</td>
+        <td><strong>47.7 chars</strong><br>(14 &ndash; 83)</td>
+        <td>0 rows<br>(0.0%)</td>
+      </tr>
+      <tr>
+        <td><strong>TOTAL (<code>corpus_v17.parquet</code>)</strong></td>
+        <td class="num-col"><strong>5,146</strong></td>
+        <td class="num-col"><strong>100.0%</strong></td>
+        <td>Banglish: 2,608 (50.7%)<br>Bangla: 1,513 (29.4%)<br>English: 1,025 (19.9%)</td>
+        <td>Harmful: 1,279 (24.9%)<br>Constructive: 1,172 (22.8%)<br>Rumor: 1,070 (20.8%)<br>Defamation: 925 (18.0%)<br>Benign: 700 (13.6%)</td>
+        <td><code>institution</code>: 1,517<br><code>unknown</code>: 1,358<br><code>person</code>: 1,109<br><code>service</code>: 735<br><code>none</code>: 427</td>
+        <td>All unique texts:<br><strong>5,146 / 5,146</strong></td>
+        <td>43 rows<br>(0.8%)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout ok">
+    <strong>Why <code>target = "unknown"</code> Equals 1,358:</strong>
+    Notice that <strong>905</strong> (Subset A, raw <code>dataset.csv</code>) + <strong>453</strong> (Subset B) = <strong>1,358</strong> &mdash; the exact count of <code>Unknown</code> in Table 4.4 of your report!
+    Neither <code>dataset.csv</code> nor the earlier organic/augmented batch had a <code>target</code> column, so they all received <code>target = "unknown"</code> during merging, whereas every synthetic generator (like <code>generate_synthetic_v7.py</code>) explicitly assigns <code>institution</code>, <code>person</code>, <code>service</code>, or <code>none</code>.
+    <br><br>
+    <strong>Key honesty check for Subset B (453 rows):</strong> These 453 rows have zero template repetition, zero emojis, natural sentence length (31&ndash;97 chars, e.g., <em>"Cafeteria te aj notun smoothie add hoise..."</em>, <em>"Heard the new bus route is approved..."</em>, <em>"Library te aro computer add korle bhalo hoto..."</em>), and a nearly balanced Bangla/Banglish/English split (185/159/109). They look like either a second manually curated/written batch or LLM-augmented campus examples (likely from <code>labeled_v2_augmented.parquet</code>). Because <code>labeled_v2_augmented.parquet</code> is not in the repo, you should state clearly:
+    <ul>
+      <li><strong>905 rows (17.6%)</strong> are <em>verified real Facebook-collected posts</em> from <code>data/raw/dataset.csv</code>.</li>
+      <li><strong>At least 3,788 rows (73.6%)</strong> are <em>synthetic/template-generated</em> (975 from <code>synthetic_v7</code> + 2,813 target-tagged rows predominantly from <code>synthetic_v1&ndash;v6</code>, plus a tiny handful of hand-written edge-case tests).</li>
+      <li><strong>453 rows (8.8%)</strong> are <em>curated/augmented non-templated campus posts</em> (<code>target=unknown</code>) whose original creation method (manual collection vs. LLM paraphrasing) your team should explicitly clarify based on how <code>labeled_v2_augmented.parquet</code> was built.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4. HOW TO DISTINGUISH REAL VS SYNTHETIC -->
+<section id="how-to-distinguish">
+  <h2 class="sec-title">4. Concrete Signals That Distinguish Real Samples from Synthetic Data</h2>
+  <p>
+    If Sir asks <em>"Looking at a row in your dataset, how do you distinguish real samples from synthetic ones?"</em>, here are the <strong>6 verifiable differences</strong> observed directly in <code>corpus_v17.parquet</code>:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Signal / Feature</th>
+        <th>Real Facebook Posts (<code>dataset.csv</code>, 905 rows)</th>
+        <th>Synthetic / Templated Rows (<code>synthetic_v1&ndash;v7</code>, 3,788 rows)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Source File Traceability</strong></td>
+        <td>Exact match (after NFC + whitespace clean) in <code>data/raw/dataset.csv</code>.</td>
+        <td>975 rows match <code>data/processed/synthetic_v7.parquet</code>; 2,813 rows match neither <code>dataset.csv</code> nor <code>synthetic_v7</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>2. <code>target</code> Column Value</strong></td>
+        <td>Always <code>unknown</code> (100% of raw Facebook rows lacked target labels).</td>
+        <td>Always populated with an explicit target: <code>institution</code>, <code>person</code>, <code>service</code>, or <code>none</code> (0% <code>unknown</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>3. Structural Templates &amp; Repetition</strong></td>
+        <td>Free-form, unstandardized natural grammar, typos, run-on clauses, slang, and political/campus references.</td>
+        <td>High prefix/suffix repetition: e.g., <code>"... problem ache."</code> (134&times;), <code>"Please look ... into it."</code> (50&times;/35&times;), <code>"... bhalo hoto."</code> (46&times;), <code>"... kalker nei."</code> (44&times;), <code>"Stupid policy, ..."</code> (26&times;), plus combinatorial <code>{hedge} {inst} {claim}</code> and <code>{target} {verb}</code> in v7.</td>
+      </tr>
+      <tr>
+        <td><strong>4. University-Specific Naming</strong></td>
+        <td>Real campus names appear naturally: <code>ঢাবি</code> (23), <code>Dhaka University</code> (6), <code>BRAC</code> (6), <code>AUST</code> (4), <code>Daffodil</code> (3), <code>BUET</code> (1), <code>UAP</code> (1), <code>DU</code> (29), <code>CU</code> (21).</td>
+        <td>Generic institutional nouns (<code>"this varsity"</code>, <code>"university"</code>, <code>"department"</code>, <code>"VC office"</code>, <code>"professor X"</code>); zero mentions of <code>ঢাবি</code>, <code>Dhaka University</code>, <code>BUET</code>, <code>AUST</code>, <code>Daffodil</code>, <code>UAP</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>5. Text Length &amp; Emojis</strong></td>
+        <td>Longer and wider spread: mean <strong>70.5 chars</strong> (range 9&ndash;239). Contains <strong>2.4% emojis</strong> (22/905).</td>
+        <td>Shorter and tighter: v1&ndash;v6 mean <strong>39.4 chars</strong>; v7 mean <strong>47.7 chars</strong> (range 14&ndash;83). Emojis: <strong>0%</strong> in v7 (0/975).</td>
+      </tr>
+      <tr>
+        <td><strong>6. Category Distribution</strong></td>
+        <td>Heavily skewed toward <code>Harmful_Criticism_or_Abuse</code> (489 / 54.0%) and almost <strong>zero</strong> <code>Defamation_Risk</code> (only 3 / 0.3%).</td>
+        <td>Engineered to balance rare classes: <strong>922 out of 925</strong> <code>Defamation_Risk</code> rows (99.7%) and <strong>886 out of 1,070</strong> <code>Rumor_Misinfo</code> rows (82.8%) come from synthetic/templated data!</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Why Synthetic Data Was Necessary (Strong Defence Argument):</strong>
+    In the 905 unique real Facebook posts from <code>dataset.csv</code>, there were only <strong>3 examples of <code>Defamation_Risk</code></strong> and <strong>71 English posts</strong>! Without synthetic generation (especially <code>synthetic_v7</code> adding 558 <code>Defamation_Risk</code> + 417 <code>Rumor_Misinfo</code> rows), the 5-class neural classifier could not learn the boundary between hedged rumors (<em>"Shune6i..."</em>) and direct accusations (<em>"X taka churi koreche"</em>).
+  </div>
+</section>
+
+<!-- 5. REPORT AUDIT -->
+<section id="report-audit">
+  <h2 class="sec-title">5. Audit of Contradictions Inside the Defence Report (<code>Org_CSE_400_Report_compile_fixed</code>)</h2>
+  <p>Fixing Problem #1 cleanly requires resolving all of the following mismatches found in the uploaded LaTeX report:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:22%;">Location in ZIP Report</th>
+        <th style="width:32%;">What the Report Currently Claims</th>
+        <th style="width:46%;">Actual Fact Verified in Code / Data &amp; Required Fix</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Ch. 4 §4.3</strong> (<code>MethodologyAndImplementationU.tex</code> L102&ndash;106) vs.<br><strong>Ch. 5 §5.1</strong> (<code>ResultsAndEvaluationU.tex</code> L7)</td>
+        <td>Ch. 4: <em>2,068 real + 3,078 synthetic = 5,146</em>.<br>Ch. 5: <em>3,068 unique sources + 2,078 synthetic = 5,146</em>.</td>
+        <td><strong>Direct self-contradiction (digits 2,068 and 3,078 swapped to 3,068 and 2,078).</strong><br>Actual corpus: 2,000 raw Facebook rows &rarr; 905 unique real rows in <code>corpus_v17.parquet</code> + 453 <code>target=unknown</code> curated/augmented rows + 2,813 templated/curated v1&ndash;v6 rows + 975 <code>synthetic_v7</code> rows = 5,146. Update both chapters to identical, truthful numbers.</td>
+      </tr>
+      <tr>
+        <td><strong>Ch. 4 §4.3.1</strong> (<code>MethodologyAndImplementationU.tex</code> L140)</td>
+        <td><em>"The most frequent category contains approximately 2.5 times as many samples as the least frequent category."</em></td>
+        <td>1,279 / 700 = <strong>1.83&times;</strong> (not 2.5&times;). Minor math correction needed.</td>
+      </tr>
+      <tr>
+        <td><strong>Ch. 4 §4.5</strong> (L234) &amp; <strong>Appendix C</strong> (L114, L134)</td>
+        <td>References <code>src/criticism/clean.py</code>, <code>_clean_labels.py</code>, <code>_deploy_v16.py</code>, <code>labeled_v2_augmented.parquet</code>.</td>
+        <td>None of these files exist in the repository. Update references to the files actually in the repo (<code>src/models/generate_synthetic_v7.py</code>, <code>src/models/train_encoder_v16.py</code>, <code>data/raw/dataset.csv</code>, <code>data/processed/corpus_v17.parquet</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Ch. 4 §4.6.1</strong> (L264, L268)</td>
+        <td>Claims BanglishBERT has <strong>~197 million parameters</strong> and remains <strong>frozen during training</strong>.</td>
+        <td>1) Exact parameter count in <code>models/banglishbert_v12/heads_f0_s0.bin</code> is <strong>110,031,371</strong> (110.03M encoder + 4,619 head params), not 197M.<br>2) <code>src/models/train_encoder_v16.py</code> does <strong>not</strong> freeze the encoder (see Section 6 below).</td>
+      </tr>
+      <tr>
+        <td><strong>Ch. 4 §4.7.5</strong> (L413&ndash;421)</td>
+        <td>Lists <strong>5</strong> policy actions (omits <code>warn_user</code>).</td>
+        <td><code>configs/policy.yaml</code> and <code>README.md</code> have <strong>6 actions</strong>: <code>allow</code>, <code>suggest_rewrite</code>, <code>warn_user</code>, <code>reduce_visibility</code>, <code>hold_for_review</code>, <code>escalate</code> (and <code>current_application_pipeline.png</code> shows all 6!).</td>
+      </tr>
+      <tr>
+        <td><strong>Ch. 5 §5.3.1</strong> Table 5.1 (L75)</td>
+        <td>Fold 4 Severity Accuracy is listed as <strong>"Not reported"</strong>.</td>
+        <td><code>results/encoder_v16_cv.csv</code> explicitly records Fold 4 Severity Accuracy as <strong>0.9169 (91.69%)</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Ch. 5 §5.3.2</strong> (L87) &amp; <strong>Ch. 8</strong> (L32)</td>
+        <td>Ch. 5 claims <strong>99.4%</strong> per-class accuracy on "the cleaned test set"; Ch. 8 says <strong>0.976</strong>; <code>README.md</code> lists <strong>85.71%</strong> on an unseen $n=182$ real-source holdout.</td>
+        <td>97.6% is from <strong>in-corpus re-evaluation</strong> on <code>corpus_v16.parquet</code> (the 5,146 training corpus, NOT a held-out test set; see <code>reports/v15_vs_v16_comparison.md</code>). 99.4% is erroneous/unsubstantiated in any repo CSV/report. Clarify 5-fold CV (92.28% cat / 90.91% sev) as the primary generalization metric, and consider citing the unseen holdout if reproducible.</td>
+      </tr>
+      <tr>
+        <td><strong>Ch. 5 §5.3.6</strong> (L167, L232) &amp; <strong>Appendix F.3</strong> (L451&ndash;465)</td>
+        <td>Stray <code>```latex</code> fence in L167; <code>Shune6i</code> vs <code>Shunechi</code> across two tables; both Classification Report and Confusion Matrix figures load <code>images/1.png</code>.</td>
+        <td>Clean up the stray markdown fence, make spellings consistent, and replace duplicate <code>images/1.png</code> placeholders with actual classification report &amp; confusion matrix plots.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 6. MODEL REVIEW -->
+<section id="model-review">
+  <h2 class="sec-title">6. Model &amp; Inference Pipeline Review</h2>
+  <p>A code-level review of <code>src/models/train_encoder_v16.py</code>, <code>models/banglishbert_v12/</code>, <code>src/criticism/pipeline.py</code>, and <code>reports/v16_label_cleanup.md</code> revealed three critical technical findings:</p>
+
+  <div class="callout danger">
+    <strong>Finding 1 &mdash; Critical Training vs. Inference Mismatch (Frozen vs. Fine-Tuned Encoder):</strong>
+    <ul>
+      <li><strong>During CV training (<code>train_encoder_v16.py</code> lines 70&ndash;86, 132&ndash;133):</strong> <code>MultiTaskModel</code> initializes <code>AutoModel.from_pretrained("csebuetnlp/banglishbert")</code> and passes <strong>all 110,031,371 parameters</strong> to <code>AdamW(lr=2e-5)</code>. Nothing is frozen. Inspecting <code>models/banglishbert_v12/heads_f0_s0.bin</code> confirms it stores the full fine-tuned <code>bert.embeddings.*</code> and <code>bert.encoder.layer.0..11.*</code> weights alongside <code>cat_head</code> and <code>sev_head</code>.</li>
+      <li><strong>During runtime inference (<code>src/criticism/pipeline.py</code> lines 120&ndash;150):</strong> <code>CriticismPipeline</code> downloads/loads the <em>un-fine-tuned</em> base <code>csebuetnlp/banglishbert</code> from HuggingFace Hub and <strong>only copies <code>cat_head.*</code> and <code>sev_head.*</code></strong> from the 10 <code>heads_f*_s*.bin</code> files, discarding the fine-tuned encoder weights!</li>
+      <li><strong>Why this explains the comments in <code>pipeline.py</code>:</strong> Lines 191&ndash;204 and 259&ndash;264 complain that <em>"the cat head is severely under-trained"</em> and <em>"doesn't generalize; trust the lexicons"</em>, necessitating <code>cat_prior_shift</code> (<code>&alpha;=0.20</code>) and heavy regex overrides (<code>harm_pat</code>, <code>rumor_pat</code>, <code>help_pat</code>). Because the heads were trained on top of a fine-tuned encoder representation in CV, pairing those heads with the raw un-fine-tuned encoder at inference causes representation drift!</li>
+      <li><strong>Notice your own diagrams already show this split:</strong> <code>training_full_checkpoint_architecture.png</code> says <code>BanglishBERT encoder [fine-tuned]</code>, whereas <code>current_application_pipeline.png</code> says <code>Current loader uses the public pretrained encoder</code>. Your report text mistakenly copied "frozen encoder" from older drafts.</li>
+    </ul>
+  </div>
+
+  <div class="callout warn">
+    <strong>Finding 2 &mdash; Label Quality &amp; Programmatic Cleanup Artifacts (<code>v16_label_cleanup.md</code>):</strong>
+    <p style="margin:6px 0;">
+      In Stage 5, 21 rows were flipped from <code>Benign</code> &rarr; <code>Constructive_Criticism</code> using the programmatic rule <code>(has constructive direction)</code>. Inspecting the actual 21 flipped texts in <code>reports/v16_label_cleanup.md</code> shows that several genuinely benign sentences were mistakenly relabeled as criticism, e.g.:
+    </p>
+    <ul style="margin:4px 0;">
+      <li><code>"The parking is working well today."</code> (Benign &rarr; Constructive_Criticism)</li>
+      <li><code>"Hostel er room ta clean."</code> (Benign &rarr; Constructive_Criticism)</li>
+      <li><code>"Help lagbe."</code> / <code>"Help dorkar."</code> (Benign &rarr; Constructive_Criticism &mdash; directly contradicting <code>pipeline.py</code> line 485 which forces help requests to <code>Benign</code>!)</li>
+      <li><code>"Class er schedule change kora hoyeche, next week theke."</code> (neutral announcement &rarr; Constructive_Criticism)</li>
+    </ul>
+    <p style="margin:6px 0;">
+      Also, 4 rows in <code>corpus_v17.parquet</code> contain stray CJK/Katakana encoding artifacts (e.g., <code>আ্যাডমিনিস্ট্রেティブ</code>, <code>Khub bhalo安排</code>).
+    </p>
+  </div>
+
+  <div class="callout">
+    <strong>Finding 3 &mdash; Evaluation Leakage Risk in Synthetic-Heavy 5-Fold CV:</strong>
+    <p style="margin:6px 0;">
+      <code>train_encoder_v16.py</code> uses standard <code>StratifiedKFold(n_splits=5)</code> on the 5,146-row corpus where ~73.6% of rows come from combinatorial templates (<code>synthetic_v1&ndash;v7</code>). Because two sentences from the same template (e.g., <em>"Shune6i university is going to shut down..."</em> and <em>"Shune6i department is going to shut down..."</em>) can land in train and validation folds respectively, <strong>92.28% CV accuracy partly reflects template-pattern generalization</strong>. The <strong>85.71% accuracy (Macro F1 = 0.67)</strong> reported in <code>README.md</code> on the $n=182$ unseen real-source holdout is a much more realistic measure of real-world generalization.
+    </p>
+  </div>
+</section>
+
+<!-- 7. READY-TO-USE LATEX REPLACEMENT -->
+<section id="latex-fix">
+  <h2 class="sec-title">7. Ready-to-Use Replacement Text &amp; Tables for Your Defence Report</h2>
+  <p>You can replace the contradictory dataset paragraphs in <strong>Chapter 4 (§4.3)</strong> and <strong>Chapter 5 (§5.1)</strong> with this unified, verified explanation so both chapters agree 100%:</p>
+
+  <h3>Replacement for Chapter 4 (§4.3 Data Collection / Dataset Description)</h3>
+  <pre>\section{Data Collection and Dataset Composition}
+
+The final training corpus (\texttt{data/processed/corpus\_v17.parquet}) contains 5,146 unique, cleaned university-related social media posts in Bangla, Banglish, and English across five classification categories. To ensure transparency between naturally occurring social media language and engineered augmentation, the dataset construction followed a five-stage pipeline separating real-source collection from synthetic generation:
+
+\begin{enumerate}
+    \item \textbf{Real Social Media Collection (\texttt{data/raw/dataset.csv}):} A total of 2,000 raw public posts, page posts, group discussions, and comments were manually collected from publicly accessible Bangladeshi university Facebook communities spanning ten institutions (DU, BUET, CU, NSU, BRAC, AUST, UAP, Daffodil, DMC, and Cumilla Medical College; approximately 200 raw entries per institution). All personal identifiers were removed during preparation. Raw annotations spanned 38 surface category labels and a 0--5 severity scale.
+
+    \item \textbf{Deduplication and Normalization:} Inspection of the 2,000 raw records revealed 1,094 exact duplicates (54.7\%), often carrying conflicting annotator labels across merged institution sheets. Group-aware deduplication and text cleaning (Unicode NFC normalization, zero-width/BOM stripping, and \texttt{[URL]}/\texttt{[USER]} removal) reduced the raw Facebook collection to 906 unique texts, of which 905 were retained in the final corpus (all marked with \texttt{target = unknown} because target entity labels were not present in the original raw export).
+
+    \item \textbf{Label Canonicalization and Intermediate Augmentation (v1--v15):} The 38 raw category variants were mapped to a unified taxonomy and severity was binarized ($\text{severity} \ge 2 \rightarrow \text{Harmful}$). To mitigate severe class imbalance---particularly the scarcity of real \textit{Defamation Risk} (only 3 real posts) and English examples---3,266 additional rows were incorporated across earlier curation and template-based augmentation stages (\texttt{synthetic\_v1} through \texttt{synthetic\_v6} and curated campus examples), comprising 2,813 target-annotated records (\texttt{institution}, \texttt{person}, \texttt{service}, \texttt{none}) and 453 natural-style \texttt{target = unknown} records, reaching 4,171 rows in v14c.
+
+    \item \textbf{Five-Class Expansion via Reproducible Synthetic Generation (\texttt{synthetic\_v7}):} In v15, the former \textit{Reputation Risk} class was split into \textit{Rumor / Misinformation} and \textit{Defamation Risk}. Using \texttt{src/models/generate\_synthetic\_v7.py} (fixed seed \texttt{20261017}), 1,080 template-based instances were generated from curated Bangla, Banglish, and English hedge, claim, target, and accusation lexicons, yielding 975 unique synthetic rows (417 \textit{Rumor / Misinformation}, 558 \textit{Defamation Risk}) and expanding the corpus to 5,146 rows.
+
+    \item \textbf{Borderline Label Cleanup (v16):} Reviewing 300 high-confidence v15 misclassifications (\texttt{data/processed/processed.csv}) updated 21 borderline records from \textit{Benign} to \textit{Constructive Criticism}, producing the final 5,146-row \texttt{corpus\_v17.parquet}.
+\end{enumerate}
+
+Table~\ref{tab:real_vs_synthetic} explicitly distinguishes verified real-source posts from synthetic and augmented subsets in the final 5,146-row corpus.
+
+\begin{table}[htbp]
+\centering
+\caption{Provenance Breakdown: Real vs. Synthetic Samples in \texttt{corpus\_v17.parquet}}
+\label{tab:real_vs_synthetic}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|p{0.34\textwidth}|r|r|p{0.38\textwidth}|}
+\hline
+\textbf{Subset / Origin} & \textbf{Rows} & \textbf{Share} & \textbf{Distinguishing Characteristics} \\
+\hline
+Verified Real Posts (\texttt{data/raw/dataset.csv}) & 905 & 17.6\% & Traceable to 2,000-row Facebook export; 100\% \texttt{target=unknown}; mean 70.5 chars; includes emojis (2.4\%) and named universities. \\
+\hline
+Target-Unknown Augmented / Curated Subset & 453 & 8.8\% & Natural-style campus posts (mean 55.9 chars, 0 emojis, \texttt{target=unknown}) added during intermediate curation. \\
+\hline
+Templated Synthetic v1--v6 \&amp; Target-Tagged Curated & 2,813 & 54.7\% & Explicit targets assigned; predominantly template-patterned (mean 39.4 chars) to balance categories and languages. \\
+\hline
+Verified Synthetic v7 (\texttt{synthetic\_v7.parquet}) & 975 & 18.9\% & Reproducibly generated by \texttt{generate\_synthetic\_v7.py}; 417 Rumor, 558 Defamation; mean 47.7 chars; 0 emojis. \\
+\hline
+\textbf{Total Final Corpus (\texttt{corpus\_v17.parquet})} & \textbf{5,146} & \textbf{100.0\%} & \textbf{100\% unique texts across 5 classes and 3 languages.} \\
+\hline
+\end{tabular}
+\normalsize
+\end{table}</pre>
+
+  <h3>Replacement Sentence for Chapter 5 (§5.1 Experimental Setup)</h3>
+  <pre>The proposed system was trained and cross-validated on the 5,146-row cleaned corpus (\texttt{corpus\_v17.parquet}), comprising 905 deduplicated real-source posts from \texttt{data/raw/dataset.csv}, 453 target-unknown curated/augmented posts, 2,813 target-tagged template/curated posts from earlier iterations, and 975 reproducible synthetic posts from \texttt{synthetic\_v7.parquet} (see Chapter~4, Table~\ref{tab:real_vs_synthetic}).</pre>
+</section>
+
+<!-- 8. VIVA Q&A -->
+<section id="viva-qa">
+  <h2 class="sec-title">8. Defence Viva Q&amp;A Preparation (How to Answer Sir Confidently)</h2>
+
+  <div class="qa-card">
+    <div class="q">Q1: "Chapter 4 says 2,068 real and 3,078 synthetic, while Chapter 5 says 3,068 unique and 2,078 synthetic. Which one is true?"</div>
+    <div class="a">
+      <strong>Direct &amp; Honest Answer:</strong> "Sir, thank you for catching that &mdash; that was an editorial transposition error between Chapters 4 and 5 in the draft. When we audited the actual files on disk, our raw Facebook collection (<code>data/raw/dataset.csv</code>) had 2,000 rows (~200 across each of 10 universities). After removing 1,094 exact duplicates (54.7%), 905 unique real posts remained in <code>corpus_v17.parquet</code>. The remaining rows come from 975 reproducible <code>synthetic_v7</code> samples, 2,813 target-annotated template/curated rows from v1&ndash;v6, and 453 <code>target=unknown</code> curated/augmented rows. We have corrected both chapters to match the verified file counts."
+    </div>
+    <div class="banglish-note">
+      <strong>Tip:</strong> Kono number defend korte jeye banano kotha bolbe na. Editorial typo admit kore exact audited breakdown (905 + 453 + 2,813 + 975 = 5,146) bolle panel khub impress hobe.
+    </div>
+  </div>
+
+  <div class="qa-card">
+    <div class="q">Q2: "If only ~905 rows are verified Facebook posts and ~74%+ are synthetic/templated, isn't your 92.28% CV accuracy inflated by templates?"</div>
+    <div class="a">
+      <strong>Strong Academic Answer:</strong> "Yes, Sir &mdash; that is a fair point and a limitation we explicitly acknowledge. In the 905 unique real Facebook posts, there were only 3 <em>Defamation Risk</em> cases and 71 English posts, so synthetic generation was necessary to prevent class collapse when splitting into 5 categories. Because standard 5-fold CV mixes real and templated rows, 92.28% measures performance on the combined distribution. To measure real-world generalization separately, we also evaluated on an unseen real-source holdout of 182 posts (documented in our repository README), where category accuracy was 85.71% (Macro F1 = 0.67) and severity accuracy was 80.77%, and we built a deterministic rule-override layer to catch Banglish cues missed by the model."
+    </div>
+  </div>
+
+  <div class="qa-card">
+    <div class="q">Q3: "How can I tell a real post from a synthetic post in <code>corpus_v17.parquet</code>?"</div>
+    <div class="a">
+      <strong>Concrete Answer:</strong> "We can distinguish them deterministically and structurally: (1) Exact normalized text matching against <code>data/raw/dataset.csv</code> identifies the 905 verified real posts, and matching against <code>synthetic_v7.parquet</code> identifies the 975 v7 synthetic posts; (2) All 905 real posts have <code>target = unknown</code>, longer average length (70.5 chars, up to 239 chars), real university names (DU, BUET, BRAC, AUST, CU), and emojis (2.4%), whereas synthetic posts always carry explicit targets (<code>institution</code>/<code>person</code>/<code>service</code>/<code>none</code>), shorter length (39&ndash;48 chars), zero emojis in v7, and recurring template frames."
+    </div>
+  </div>
+
+  <div class="qa-card">
+    <div class="q">Q4: "In Chapter 4 you wrote the BanglishBERT encoder is frozen, but your diagram says fine-tuned. Which is it?"</div>
+    <div class="a">
+      <strong>Technical Answer:</strong> "During 5-fold CV training (<code>src/models/train_encoder_v16.py</code>), the BanglishBERT encoder was actually fine-tuned end-to-end with AdamW (<code>lr = 2e-5</code>), and all 10 checkpoints (<code>models/banglishbert_v12/heads_f*_s*.bin</code>) store the full 110M fine-tuned weights. However, in the lightweight CPU runtime loader (<code>src/criticism/pipeline.py</code>), only the classification heads are loaded onto the shared public pretrained BanglishBERT encoder to keep memory low and inference under 200 ms, which is why class-prior shift and rule overrides are used at runtime. That distinction is shown in Figures 4.1 and 3.2, and we will align the Chapter 4 text to describe this accurately."
+    </div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

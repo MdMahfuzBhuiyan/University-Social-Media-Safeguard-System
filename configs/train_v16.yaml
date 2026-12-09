@@ -1,0 +1,41 @@
+# Reproducible training & evaluation configuration for v16 BanglishBERT model
+experiment:
+  name: banglishbert_v16
+  description: "5-class category + binary severity multi-task classifier on corpus_v17"
+  seed: 42
+
+data:
+  corpus_path: data/processed/corpus_v17.parquet
+  synthetic_v7_path: data/processed/synthetic_v7.parquet
+  raw_dataset_path: data/raw/dataset.csv
+  category_column: category
+  severity_column: severity
+  severity_harmful_threshold: 2  # severity >= 2 -> Harmful (1), else Acceptable (0)
+
+model:
+  backbone: csebuetnlp/banglishbert
+  max_length: 96
+  dropout: 0.2
+  freeze_encoder: false  # full encoder fine-tuning during 5-fold CV
+
+training:
+  n_folds: 5
+  n_seeds: 2
+  epochs: 6
+  batch_size: 16
+  eval_batch_size: 32
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.10
+  optimizer: AdamW
+  scheduler: cosine_with_warmup
+
+inference_calibration:
+  deployed_dir: models/banglishbert_v12
+  sev_threshold: 0.60
+  prior_alpha: 0.20
+
+outputs:
+  checkpoint_dir: models/banglishbert_v16
+  cv_csv: results/encoder_v16_cv.csv
+  cv_report: reports/v16_cv.md

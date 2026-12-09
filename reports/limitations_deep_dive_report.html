@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Limitations Analysis: Synthetic Data, Sarcasm, Contextual Ambiguity, and Dataset Bias</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --paper: #ffffff;
+    --ink: #1e293b;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --light-border: #e2e8f0;
+    --primary: #1e3a8a;
+    --primary-soft: #eff6ff;
+    --warn-bg: #fffbeb;
+    --warn-border: #d97706;
+    --danger-bg: #fef2f2;
+    --danger-border: #dc2626;
+    --ok-bg: #ecfdf5;
+    --ok-border: #059669;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Georgia", "Times New Roman", "Noto Sans Bengali", serif;
+    line-height: 1.7;
+    font-size: 15.5px;
+  }
+  .page {
+    max-width: 960px;
+    margin: 32px auto;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    padding: 50px 56px 60px;
+  }
+  .doc-header {
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+  }
+  .doc-meta {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: 1.8rem;
+    line-height: 1.28;
+    color: #0f172a;
+  }
+  .subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1rem;
+    font-style: italic;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 10px 20px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--light-border);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .meta-grid strong { color: var(--ink); }
+
+  .toc {
+    background: #f8fafc;
+    border: 1px solid var(--light-border);
+    border-left: 4px solid var(--primary);
+    padding: 16px 22px;
+    margin-bottom: 28px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.9rem;
+  }
+  .toc-title {
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 20px;
+    columns: 2;
+    column-gap: 30px;
+  }
+  .toc li { margin-bottom: 4px; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc a:hover { color: var(--primary); text-decoration: underline; }
+
+  h2 {
+    margin: 32px 0 12px;
+    font-size: 1.3rem;
+    color: var(--primary);
+    border-bottom: 1px solid var(--light-border);
+    padding-bottom: 6px;
+    page-break-after: avoid;
+  }
+  h3 {
+    margin: 20px 0 8px;
+    font-size: 1.06rem;
+    color: #0f172a;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 12px; text-align: justify; }
+  ul, ol { margin: 0 0 14px; padding-left: 24px; }
+  li { margin-bottom: 5px; }
+
+  .box {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-soft);
+    padding: 13px 17px;
+    margin: 15px 0;
+    font-size: 0.94rem;
+  }
+  .box.warn { border-left-color: var(--warn-border); background: var(--warn-bg); }
+  .box.danger { border-left-color: var(--danger-border); background: var(--danger-bg); }
+  .box.ok { border-left-color: var(--ok-border); background: var(--ok-bg); }
+  .box-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.83rem;
+    line-height: 1.46;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+    font-size: 0.91rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fafcff; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.84em;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  pre {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 13px 15px;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: #0f172a;
+    margin: 10px 0 16px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .qa {
+    border: 1px solid var(--light-border);
+    border-radius: 4px;
+    padding: 13px 17px;
+    margin-bottom: 13px;
+    background: #fcfdff;
+  }
+  .qa-q {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  @page {
+    size: A4;
+    margin: 15mm 14mm;
+  }
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: #fff; font-size: 10.2pt; }
+    .page { max-width: none; margin: 0; border: none; box-shadow: none; padding: 0; }
+    .toc, .box, .qa, tr { break-inside: avoid; }
+    h2, h3, caption, thead { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="doc-header">
+    <div class="doc-meta">CSE 400 Final Defence &bull; Critical Limitations &amp; Mitigation Report</div>
+    <h1>Detailed Analysis of System Limitations: Synthetic Data, Sarcasm, Contextual Ambiguity, and Dataset Bias</h1>
+    <p class="subtitle">Addressing Examiner Feedback Item #8 for the University Social Media Safeguard System</p>
+    <div class="meta-grid">
+      <div><strong>Project:</strong> University Social Media Safeguard System</div>
+      <div><strong>Sections Strengthened:</strong> Ch. 5 (&sect;5.6) &amp; Ch. 8 (&sect;8.3)</div>
+      <div><strong>Evidence Sources:</strong> <code>corpus_v17</code>, Fold 0 Errors, <code>direction.py</code></div>
+      <div><strong>Focus Areas:</strong> Synthetic, Sarcasm, Ambiguity, Bias</div>
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Report Contents</div>
+    <ol>
+      <li><a href="#sec1">Overview: Moving Beyond Generic Limitation Statements</a></li>
+      <li><a href="#sec2">Limitation 1: Synthetic Data Dependence &amp; Template Saturation</a></li>
+      <li><a href="#sec3">Limitation 2: Sarcasm and Irony Misinterpretation</a></li>
+      <li><a href="#sec4">Limitation 3: Contextual Ambiguity &amp; Code-Mixed Noise</a></li>
+      <li><a href="#sec5">Limitation 4: Multi-Dimensional Dataset &amp; Annotation Bias</a></li>
+      <li><a href="#sec6">Ready-to-Insert LaTeX Limitations Section (Ch. 5 &amp; Ch. 8)</a></li>
+      <li><a href="#sec7">Structured Defence Q&amp;A Responses</a></li>
+    </ol>
+  </div>
+
+  <!-- SECTION 1 -->
+  <h2 id="sec1">1. Overview: Moving Beyond Generic Limitation Statements</h2>
+  <p>
+    In the submitted report (Chapter 5 &sect;5.6 and Chapter 8 &sect;8.3), limitations regarding synthetic data, sarcasm, contextual ambiguity, and bias
+    are currently described in brief, generic two-line bullets without quantitative grounding. In response to Examiner Feedback Item #8 &mdash;
+    <em>&ldquo;Discuss limitations related to synthetic data, sarcasm, contextual ambiguity, and dataset bias.&rdquo;</em> &mdash;
+    this document provides an evidence-backed technical discussion anchored directly in our dataset audit, Fold 0 out-of-fold error analysis (<em>n</em> = 1,030),
+    and source-code inspection (<code>src/criticism/direction.py</code>, <code>lexicons.py</code>, <code>pipeline.py</code>, and <code>reports/v16_label_cleanup.md</code>).
+  </p>
+
+  <table>
+    <caption>Table 1: Summary Matrix of the Four Limitation Areas and Their Verified Empirical Indicators</caption>
+    <thead>
+      <tr>
+        <th style="width:20%;">Limitation Axis</th>
+        <th style="width:42%;">Empirical Evidence Observed in Data &amp; Code</th>
+        <th style="width:38%;">Operational Consequence &amp; Mitigation Path</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Synthetic Data</strong></td>
+        <td>73.6% of <code>corpus_v17</code> (3,788/5,146) is synthetic/templated; 0.00% error on <code>synthetic_v7</code> vs. <strong>30.11%</strong> on real Facebook rows in Fold 0; <code>LinearSVC</code> scores 87.52% via template n-grams.</td>
+        <td>Inflates 5-fold CV (92.28% vs. 85.71% real holdout). Mitigate via active-learning collection of real university posts and template-grouped CV splits.</td>
+      </tr>
+      <tr>
+        <td><strong>2. Sarcasm</strong></td>
+        <td><code>SARCASM_MARKERS</code> lists literal positive words (<code>shundor</code>, <code>darun</code>, <code>sure</code>, <code>হাহাহা</code>); praise anchors invert sarcasm polarity (e.g., <em>&ldquo;Great, bus ta 30 min late...&rdquo;</em> &rarr; <code>Benign</code> at 0.894 conf).</td>
+        <td>False sarcasm flags on neutral praise and missed bitter irony. Mitigate with dedicated sarcasm annotations and contextual contrast modeling.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Contextual Ambiguity</strong></td>
+        <td>11/235 Constructive posts flagged Harmful due to strong civic nouns (<code>Durnitir</code>, <code>গুন্ডা</code>); masked slang (<code>মাম*লা..😊</code>) drops to Benign; no thread/user history; 96-token limit.</td>
+        <td>False positives on legitimate complaints and false negatives on obfuscated abuse. Mitigate via mandatory human review and thread-level context.</td>
+      </tr>
+      <tr>
+        <td><strong>4. Dataset Bias</strong></td>
+        <td>99.7% of <code>Defamation_Risk</code> (922/925) is synthetic; 100% of real posts have <code>target=unknown</code>; Bangla (9.67%) &amp; Banglish (8.53%) error rates are 8&ndash;9&times; higher than English (1.03%); <code>তুমি</code> pronoun bias.</td>
+        <td>Over-triggering on benign 2nd-person Bangla sentences and lower reliability on native Bangla/Banglish vs. English. Mitigate via multi-annotator real sampling (&kappa;) and debiasing.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 2 -->
+  <h2 id="sec2">2. Limitation 1: Synthetic Data Dependence and Template Saturation</h2>
+  <p>
+    While synthetic augmentation was essential to prevent minority-class collapse (the 905 deduplicated real posts in <code>data/raw/dataset.csv</code>
+    contained only 3 <code>Defamation_Risk</code> examples and 71 English posts), heavy reliance on combinatorial templates introduces four concrete limitations:
+  </p>
+  <ul>
+    <li><strong>Low Real-to-Synthetic Ratio:</strong> Only <strong>905 rows (17.6%)</strong> of <code>corpus_v17.parquet</code> trace directly to <code>data/raw/dataset.csv</code>, while <strong>3,788 rows (73.6%)</strong> originate from synthetic/templated batches (<code>975</code> in <code>synthetic_v7</code> + <code>2,813</code> target-tagged <code>v1&ndash;v6</code>/curated rows), alongside <strong>453 rows (8.8%)</strong> of <code>target=unknown</code> curated/augmented entries.</li>
+    <li><strong>Template Saturation &amp; Optimistic Cross-Validation:</strong> On Fold 0 validation (<em>n</em> = 1,030), the v16 model achieved <strong>0.00% error (0/188)</strong> on <code>synthetic_v7</code> and <strong>3.60% error (24/666)</strong> on curated/<code>v1&ndash;v6</code> entries, compared to a <strong>30.11% error rate (53/176)</strong> on real Facebook posts. Because <code>StratifiedKFold</code> splits template variants across training and validation folds, 92.28% CV accuracy reflects partial template pattern recognition rather than pure real-world generalization (which drops to <strong>85.71%</strong> on the <em>n</em> = 182 unseen real-source holdout).</li>
+    <li><strong>Surface Distribution Mismatch:</strong> Verified real posts average <strong>70.5 characters</strong> (range 9&ndash;239), include <strong>2.4% emojis</strong>, and reference actual Bangladeshi institutions (<code>ঢাবি</code>, <code>BUET</code>, <code>BRAC</code>, <code>AUST</code>, <code>DU</code>, <code>CU</code>). By contrast, <code>synthetic_v7</code> averages <strong>47.7 characters</strong> (range 14&ndash;83) with <strong>0% emojis</strong> and generic slots (<code>"this varsity"</code>, <code>"professor X"</code>), while <code>v1&ndash;v6</code> averages 39.4 characters with high suffix repetition (e.g., <code>"... problem ache."</code> 134&times;).</li>
+    <li><strong>Surface Separability Artifact:</strong> Because templated phrases carry uniform lexical prefixes/suffixes, even a bag-of-ngrams <code>TF-IDF + LinearSVC</code> baseline achieves <strong>87.52%</strong> category accuracy on <code>corpus_v17.parquet</code>.</li>
+  </ul>
+
+  <!-- SECTION 3 -->
+  <h2 id="sec3">3. Limitation 2: Sarcasm and Irony Misinterpretation</h2>
+  <p>
+    Sarcasm is central to Bangladeshi university social media discourse (accounting for <strong>326 of 2,000 raw rows</strong> in <code>data/raw/dataset.csv</code>),
+    yet both the neural encoder and the lexicon detector exhibit systematic weaknesses when figurative irony conflicts with literal sentiment:
+  </p>
+  <ul>
+    <li><strong>Static Lexicon False Triggers in <code>direction.py</code> / <code>lexicons.py</code>:</strong> In <code>src/criticism/lexicons.py</code> (lines 429&ndash;438), <code>SARCASM_MARKERS</code> includes ordinary positive words such as <code>"shundor"</code>, <code>"darun"</code>, <code>"sure"</code>, <code>"amazing"</code>, <code>"great job"</code>, and <code>"হাহাহা"</code>. Because <code>direction.py</code> flags sarcasm solely by counting these static markers without checking context, a literal neutral weather remark such as <em>&ldquo;Ajker abahawa ta khub shundor&rdquo;</em> was labeled <code>Direction = Sarcastic</code> in Chapter 5 Table 5.3.</li>
+    <li><strong>Positive Lexical Anchors Masking Complaints:</strong> Conversely, the neural model relies heavily on positive tokens in sarcastic complaints. In Fold 0 validation, <em>&ldquo;Great, bus ta 30 min late, exact time maintain kore.&rdquo;</em> was misclassified as <code>Benign</code> (confidence <strong>0.894</strong>) because <code>Great</code> and <code>exact time maintain kore</code> outweighed <code>30 min late</code>. Similarly, <em>&ldquo;Exam er routine change hoye gelo ar, khub shundor planning.&rdquo;</em> shifted from <code>Benign</code> to <code>Constructive_Criticism</code> (conf <strong>0.967</strong>).</li>
+    <li><strong>Bitter Irony Over-Flagged as Abuse:</strong> When irony pairs mock praise with frustration &mdash; e.g., <em>&ldquo;আমাদের শিক্ষকরা তো ফেরেশতা উনারা কখনো ভুল প্রশ্ন করেন না, ভুল সব আমাদের মগজে&rdquo;</em> &mdash; the encoder flips between <code>Benign</code> (raw Sarcasm mapping) and <code>Harmful_Criticism_or_Abuse</code> (predicted at conf <strong>0.977</strong>).</li>
+    <li><strong>Taxonomy Collapse Loss:</strong> Collapsing the 326 raw <code>Sarcasm</code> entries into five moderation classes (<code>Benign</code>, <code>Constructive</code>, <code>Harmful</code>) created inconsistent boundary labels whenever sarcastic posts lacked overt slurs.</li>
+  </ul>
+
+  <!-- SECTION 4 -->
+  <h2 id="sec4">4. Limitation 3: Contextual Ambiguity and Code-Mixed Linguistic Noise</h2>
+  <p>
+    Moderation intent in Bangla, Banglish, and English depends heavily on discourse context, pragmatic target, and social framing that single-post classification cannot reliably capture:
+  </p>
+  <ul>
+    <li><strong>Overlapping Negative Lexicons Across Opposite Intents:</strong> Civic or policy criticism frequently employs strong negative terms (<code>durniti</code>, <code>গুন্ডা</code>, <code>ধিক্কার</code>, <code>baje hal</code>) without attacking an individual. On Fold 0, <strong>11 of 235</strong> <code>Constructive_Criticism</code> posts were misclassified as <code>Harmful_Criticism_or_Abuse</code> &mdash; e.g., <em>&ldquo;Durnitir takay jara faw bike chalay campus e oider license cancel kora dorkar shobgular.&rdquo;</em> (conf <strong>0.876</strong>) and <em>&ldquo;প্রশাসন পলিটিক্যাল গুন্ডাদের তোয়াজ করে চলে... ধিক্কার জানাই!&rdquo;</em> (conf <strong>0.979</strong>).</li>
+    <li><strong>Clause-Final Escalation in Long Posts:</strong> Multi-clause posts that open with a service complaint and conclude with an accusation confuse sequence pooling: e.g., <em>&ldquo;Ami jani na eira keno emon baje khabar daway, taka to thiki nay proti mash e admin ra chor.&rdquo;</em> was predicted <code>Constructive_Criticism</code> by the neural heads (conf <strong>0.874</strong>) before runtime regex interception.</li>
+    <li><strong>Masked Slang, Laughter Particles, and Emoji Dilution:</strong> Intentional character obfuscation (<code>মাম*লা</code>) breaks WordPiece subword tokens, while smiling emojis (<code>😊</code>) and laughter tokens (<code>হাহাহা</code>) shift polarity toward <code>Benign</code> (e.g., <em>&ldquo;এদিক সেদিক হলেই মাম*লা..😊&rdquo;</em> at conf <strong>0.895</strong>; <em>&ldquo;উচিৎ কথা বিচিতে লাগে হাহাহা&rdquo;</em> at conf <strong>0.811</strong>).</li>
+    <li><strong>Single-Post Isolation &amp; Sequence Cap:</strong> Each post is evaluated independently with no access to parent posts, reply threads (where banter among friends differs from targeted harassment), author violation history, or external facts, and inputs are truncated at <strong>96 WordPiece tokens</strong>.</li>
+  </ul>
+
+  <!-- SECTION 5 -->
+  <h2 id="sec5">5. Limitation 4: Multi-Dimensional Dataset and Annotation Bias</h2>
+  <p>
+    Auditing <code>data/raw/dataset.csv</code>, <code>corpus_v17.parquet</code>, and <code>reports/v16_label_cleanup.md</code> reveals five structural dataset biases that directly affect fairness and generalization:
+  </p>
+  <ol>
+    <li><strong>Class-by-Provenance Skew:</strong> In <code>corpus_v17.parquet</code>, <strong>99.7% (922/925)</strong> of <code>Defamation_Risk</code> and <strong>82.8% (886/1,070)</strong> of <code>Rumor_Misinfo</code> derive from synthetic/templated data, whereas <strong>54.0% (489/905)</strong> of verified real posts belong to <code>Harmful_Criticism_or_Abuse</code>. Consequently, the model learns real-world phrasing primarily for abuse/criticism and synthetic phrasing for defamation/rumors.</li>
+    <li><strong>Target-Metadata Confounding:</strong> <strong>100% (905/905)</strong> of real raw posts carry <code>target = "unknown"</code>, whereas <strong>100%</strong> of synthetic rows carry explicit target labels (<code>institution</code>, <code>person</code>, <code>service</code>, <code>none</code>).</li>
+    <li><strong>Second-Person Pronoun Bias:</strong> Because second-person Bangla/Banglish pronouns (<code>তুমি</code>, <code>তুই</code>) co-occur disproportionately with insults in training data, benign second-person statements can be falsely flagged as abusive &mdash; demonstrated by <em>&ldquo;তুমি একজন ভালো মানুষ।&rdquo;</em> (<em>&ldquo;You are a good person.&rdquo;</em>) being predicted as <code>Harmful_Criticism_or_Abuse</code> with <strong>0.970 confidence</strong> on Fold 0.</li>
+    <li><strong>Language &amp; Script Performance Disparity:</strong> In <code>data/raw/dataset.csv</code>, English represented only <strong>3.75% (75/2,000)</strong> of raw posts before synthetic augmentation raised English to 19.9% of <code>corpus_v17</code>. In Fold 0 evaluation, error rates on <strong>Bangla (9.67%, 32/331)</strong> and <strong>Banglish (8.53%, 43/504)</strong> are <strong>8&ndash;9&times; higher</strong> than on <strong>English (1.03%, 2/195)</strong>, reflecting both greater orthographic/transliteration variance in Banglish and higher template uniformity in English.</li>
+    <li><strong>Annotation &amp; Programmatic Cleanup Bias:</strong> All labels were produced by the project team without formal multi-annotator agreement metrics (e.g., Cohen&rsquo;s &kappa;); the raw 2,000-row CSV contained <strong>54.7% duplicate entries</strong> with conflicting labels; and the heuristic Stage-5 cleanup (<code>v16_label_cleanup.md</code>) mistakenly flipped benign sentences such as <em>&ldquo;The parking is working well today.&rdquo;</em>, <em>&ldquo;Hostel er room ta clean.&rdquo;</em>, and <em>&ldquo;Help lagbe.&rdquo;</em> to <code>Constructive_Criticism</code> (alongside 4 residual CJK/Katakana character artifacts such as <code>আ্যাডমিনিস্ট্রেティブ</code> and <code>Khub bhalo安排</code>).</li>
+  </ol>
+
+  <!-- SECTION 6 -->
+  <h2 id="sec6">6. Ready-to-Insert LaTeX Limitations Section (Chapter 5 &sect;5.6 / Chapter 8 &sect;8.3)</h2>
+  <p>
+    Replace the brief limitations bullets in <code>ResultsAndEvaluationU.tex</code> (&sect;5.6) or expand <code>ConclusionAndFutureWork.tex</code> (&sect;8.3) with the following evidence-backed subsections:
+  </p>
+
+  <pre>\section{Limitations}
+
+Although the proposed system achieves strong overall metrics in cross-validation and stress testing, empirical auditing reveals four core limitations that define the boundaries of the current prototype:
+
+\begin{itemize}
+    \item \textbf{Synthetic Data Dependence and Template Saturation:} Only 905 of the 5,146 rows (17.6\%) in \texttt{corpus\_v17.parquet} trace directly to real Facebook posts (\texttt{data/raw/dataset.csv}), whereas 3,788 rows (73.6\%) originate from synthetic or template-based augmentation. On Fold~0 out-of-fold validation ($n=1,030$), error rates are 0.00\% (0/188) on \texttt{synthetic\_v7} and 3.60\% (24/666) on curated/v1--v6 samples, compared with 30.11\% (53/176) on real Facebook posts. Consequently, 92.28\% CV accuracy overstates real-world generalization (85.71\% on the $n=182$ unseen real-source holdout).
+
+    \item \textbf{Sarcasm and Figurative Polarity Inversion:} Sarcasm represents 326 of 2,000 raw entries, yet remains challenging for both neural and lexicon layers. Static sarcasm cues in \texttt{src/criticism/lexicons.py} (e.g., \texttt{shundor}, \texttt{darun}, \texttt{sure}) can falsely flag literal neutral statements, while positive lexical anchors in sarcastic complaints (e.g., \textit{``Great, bus ta 30 min late, exact time maintain kore''}) frequently shift neural predictions toward \textit{Benign}.
+
+    \item \textbf{Contextual Ambiguity and Code-Mixed Obfuscation:} Identical negative nouns (e.g., \textit{durniti}, \textit{baje}, \textit{ধিক্কার}) appear in both legitimate civic critiques and personal abuse, leading to 11 false-positive \textit{Constructive} $\rightarrow$ \textit{Harmful} errors on Fold~0. Conversely, asterisk-masked slang (\textit{``মাম*লা..''}) and laughter/emoji cues (\textit{``হাহাহা''}, smiling emojis) dilute abusive embeddings toward \textit{Benign}. Moreover, single-post analysis within a 96-token window lacks reply-thread context, user history, and factual verification.
+
+    \item \textbf{Dataset, Language, and Annotation Bias:} Class provenance is skewed: 99.7\% of \textit{Defamation Risk} (922/925) and 82.8\% of \textit{Rumor / Misinformation} (886/1,070) derive from synthetic/templated data, while 54.0\% of real posts are \textit{Harmful}. Error rates on Fold~0 are substantially higher for Bangla (9.67\%) and Banglish (8.53\%) than for English (1.03\%), and second-person pronoun bias can misclassify benign statements (e.g., \textit{``তুমি একজন ভালো মানুষ''} flagged \textit{Harmful}). Finally, single-team annotation lacked formal inter-annotator agreement ($\kappa$), and heuristic cleanup mislabeled several benign statements.
+\end{itemize}</pre>
+
+  <!-- SECTION 7 -->
+  <h2 id="sec7">7. Structured Defence Q&amp;A Responses</h2>
+
+  <div class="qa">
+    <div class="qa-q">Q1. How does your synthetic data limitation affect real-world deployment, and how do you mitigate it?</div>
+    <p style="margin-bottom:0;">
+      <strong>Recommended Response:</strong> Because <code>synthetic_v7</code> and earlier templated batches saturate at 0%&ndash;3.6% error while real Facebook posts exhibit a 30.11% neural error rate in Fold 0, we cannot rely on the neural classifier alone in production. We mitigate this immediately by (1) combining the classifier with deterministic Banglish/Bangla overrides and a conservative YAML policy layer, (2) treating all outputs strictly as advisory recommendations requiring human review, and (3) proposing active-learning expansion toward 50,000+ real annotated posts in future work.
+    </p>
+  </div>
+
+  <div class="qa">
+    <div class="qa-q">Q2. What concrete dataset biases did you observe, and how should they be fixed in future iterations?</div>
+    <p style="margin-bottom:0;">
+      <strong>Recommended Response:</strong> We observed four specific biases: (1) class-provenance skew (99.7% of <code>Defamation_Risk</code> is synthetic), (2) script disparity (Bangla 9.67% and Banglish 8.53% error vs. 1.03% English on Fold 0), (3) second-person pronoun bias (<code>তুমি</code> over-associating with attacks), and (4) single-team annotation noise (54.7% raw duplicates and heuristic cleanup artifacts). In future work, these should be addressed through multi-annotator labeling with Cohen&rsquo;s &kappa;, targeted real-world sampling of Bangla/Banglish defamation and neutral 2nd-person posts, and counterfactual pronoun augmentation.
+    </p>
+  </div>
+
+</div>
+</body>
+</html>

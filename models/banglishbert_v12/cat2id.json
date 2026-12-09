@@ -1,0 +1,7 @@
+{
+  "Benign": 0,
+  "Constructive_Criticism": 1,
+  "Defamation_Risk": 2,
+  "Harmful_Criticism_or_Abuse": 3,
+  "Rumor_Misinfo": 4
+}
