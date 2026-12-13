@@ -1,147 +1,99 @@
 # University Social Media Safeguard System
 
-> An AI-powered, reputation-aware moderation system for university digital communities operating in **Bangla**, **English**, and **Banglish** (Romanized Bengali).
+> A moderation-support research prototype for university-related posts in **Bangla**, **Banglish** (Romanized Bangla), and **English**.
 
 [![Python](https://img.shields.io/badge/Python-3.11%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.12-ee4c2c?logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![Transformers](https://img.shields.io/badge/🤗_Transformers-5.7-ffd21e)](https://huggingface.co/docs/transformers)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![License](https://img.shields.io/badge/License-Academic-lightgrey)](#license)
-[![Phase](https://img.shields.io/badge/Phase-1_Complete-success)](#-results)
-[![Tests](https://img.shields.io/badge/Tests-21%2F21_unit_%2B_72%2F72_stress-brightgreen)](#-testing)
+[![Transformers](https://img.shields.io/badge/Transformers-5.7-ffd21e)](https://huggingface.co/docs/transformers)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 
-A **thesis project** that classifies short-form social media posts in mixed Bangla/English code into moderation actions: `allow`, `suggest_rewrite`, `warn_user`, `reduce_visibility`, `hold_for_review`, `escalate`. The system combines a fine-tuned **BanglishBERT** encoder with rule-based criticism-direction and target detectors, a YAML policy engine, and a FastAPI service.
+This B.Sc. thesis project classifies university-related text posts and **recommends** one of six moderation actions: `allow`, `suggest_rewrite`, `warn_user`, `reduce_visibility`, `hold_for_review`, or `escalate`.
+
+**The system does not apply those actions to a social-media platform.** An authorized human moderator should review the post and its context before any consequential decision.
 
 ---
 
 ## Table of contents
 
-- [Why this exists](#-why-this-exists)
-- [What it does](#-what-it-does)
-- [Architecture](#-architecture)
-- [Quick start](#-quick-start)
-- [How to use the system](#-how-to-use-the-system)
-- [Results](#-results)
-- [Repository layout](#-repository-layout)
-- [Data pipeline](#-data-pipeline)
-- [Model training](#-model-training)
-- [Testing](#-testing)
-- [API reference](#-api-reference)
-- [Policy engine](#-policy-engine)
-- [Limitations & known issues](#-limitations--known-issues)
-- [Roadmap](#-roadmap)
-- [Thesis context](#-thesis-context)
-- [Citation](#-citation)
-- [License](#-license)
+- [Why this exists](#why-this-exists)
+- [What it does](#what-it-does)
+- [Architecture](#architecture)
+- [Quick start](#quick-start)
+- [How to use the system](#how-to-use-the-system)
+- [Results](#results)
+- [Repository layout](#repository-layout)
+- [Data pipeline](#data-pipeline)
+- [Model training](#model-training)
+- [Testing](#testing)
+- [API reference](#api-reference)
+- [Policy engine](#policy-engine)
+- [Limitations and known issues](#limitations-and-known-issues)
+- [Roadmap](#roadmap)
+- [Thesis context](#thesis-context)
+- [Citation](#citation)
+- [License and reuse](#license-and-reuse)
 
 ---
 
 ## Why this exists
 
-Universities in Bangladesh run official Facebook pages, batch groups, and admission forums where every day students post in **Banglish** (Romanized Bengali), **Bangla** (native script), and **English** — often in the same sentence. The same moderator team must decide which posts are:
+University communities discuss teaching, services, administration, and campus life in Bangla, Banglish, English, and mixed-language text. A post may contain legitimate criticism, an insult, an unverified rumor, or an allegation about a person or institution. Short posts often lack the context needed to distinguish these reliably.
 
-- Polite feedback worth publishing untouched
-- Constructive criticism that needs a soft tone nudge
-- Unverified rumors that need a fact-check hold
-- Direct accusations of fraud/bribery that need senior moderator escalation
-- Personal attacks that must be escalated immediately
-
-Manually, this is slow and inconsistent. The goal of this thesis is to build a defensible, **fully reproducible** AI system that produces a decision for every post along with an *explanation* and, when possible, a *civil rewrite* — so a moderator can review in seconds instead of minutes, and so the same post gets the same decision every time.
+This project combines text classification and explicit rules to help moderators review such posts. It provides predicted attributes, an advisory action, and a reason. It cannot verify the truth of an allegation or replace a moderator's judgment.
 
 ---
 
 ## What it does
 
-Given one post, the system returns:
+Given one text post, the pipeline returns:
 
-| Output | Example |
+| Output | Values or meaning |
 |---|---|
-| **Category** (5 classes) | `Benign` / `Constructive_Criticism` / `Harmful_Criticism_or_Abuse` / `Rumor_Misinfo` / `Defamation_Risk` |
-| **Severity** (binary) | `Acceptable` or `Harmful` |
-| **Target** | `person` / `institution` / `service` / `none` |
-| **Criticism direction** | `constructive` / `destructive` / `sarcastic` / `neutral` |
-| **Moderation action** | `allow` / `suggest_rewrite` / `warn_user` / `reduce_visibility` / `hold_for_review` / `escalate` |
-| **Reason** | Plain-English justification pulled from the matched policy rule |
-| **Civil rewrite** | When the action is `suggest_rewrite`, an automatic toned-down version |
-| **Latency** | End-to-end time in milliseconds |
+| **Category** | `Benign`, `Constructive_Criticism`, `Harmful_Criticism_or_Abuse`, `Rumor_Misinfo`, or `Defamation_Risk` |
+| **Binary severity** | 0 = **Non-harmful**; 1 = **Harmful** |
+| **Target** | `person`, `institution`, `service`, or `none` |
+| **Criticism direction** | `constructive`, `destructive`, `sarcastic`, or `neutral` |
+| **Recommended action** | `allow`, `suggest_rewrite`, `warn_user`, `reduce_visibility`, `hold_for_review`, or `escalate` |
+| **Reason** | Explanation returned by the policy engine |
+| **Rewrite** | Optional rule-based suggestion |
+| **Latency** | Processing time for that request, in milliseconds |
 
-Example response (`POST /classify`):
+The current runtime and API display binary severity 0 as `Acceptable` for interface compatibility. In the **training labels**, severity 0 is more accurately called **Non-harmful** because it combines the original *Acceptable* and *Mild* annotations.
 
-```json
-{
-  "text": "Varsity system pura scam, administration sob chor",
-  "category": "Defamation_Risk",
-  "category_confidence": 0.97,
-  "severity": 1,
-  "severity_label": "Harmful",
-  "severity_confidence": 0.88,
-  "target": "institution",
-  "target_secondary": [],
-  "criticism_direction": "destructive",
-  "is_criticism": true,
-  "action": "hold_for_review",
-  "action_reason": "Destructive statement about institution; hold for review.",
-  "rewrite": "Varsity system pura scam, administration sob chor",
-  "rewrite_changed": false,
-  "latency_ms": 198.4,
-  "model_id": "banglishbert_v12",
-  "policy_id": "policy.yaml"
-}
-```
+A rewrite is attempted only when the recommended action is `suggest_rewrite` or `warn_user`. The rewriter may return the original text when it finds no suitable change.
 
 ---
 
 ## Architecture
 
-```
-                            ┌──────────────────────┐
-   raw post (text) ────────►│  BanglishBERT (HF)   │
-                            │  csebuetnlp/banglish- │
-                            │  bert (base encoder)  │
-                            └──────────┬───────────┘
-                                       │ [CLS] embedding
-                            ┌──────────▼───────────┐
-                            │ 10-head ensemble      │
-                            │ (5-fold × 2-seed)     │
-                            │ cat_logits + sev_head │
-                            └──────────┬───────────┘
-                                       │ (cat, sev, conf)
-                            ┌──────────▼───────────┐
-                            │  Rule overrides       │
-                            │  - harm pattern       │
-                            │  - rumor/defamation   │
-                            │  - help-request       │
-                            │  - prior shift        │
-                            └──────────┬───────────┘
-                                       │
-        ┌──────────────────────────────┼──────────────────────────────┐
-        │                              │                              │
-┌───────▼────────┐            ┌────────▼─────────┐           ┌────────▼────────┐
-│ detect_target  │            │ detect_direction │           │ rule_rewrite    │
-│ (lexicon)      │            │ (lexicon + cues) │           │ (when action    │
-│ person / inst  │            │ constructive /   │           │  needs rewrite) │
-│ / service / ?  │            │ destructive /    │           └─────────────────┘
-└───────┬────────┘            │ sarcastic /      │
-        │                     │ neutral          │
-        │                     └────────┬─────────┘
-        │                              │
-        └──────────────┬───────────────┘
-                       │ (cat, sev, target, direction)
-                ┌──────▼──────────────────────┐
-                │  Policy Engine (YAML)      │
-                │  configs/policy.yaml       │
-                │  → 1 of 6 actions + reason  │
-                └──────┬──────────────────────┘
-                       │
-                ┌──────▼──────────────────────┐
-                │  FastAPI service            │
-                │  POST /classify             │
-                │  POST /batch                │
-                │  GET  /health | /policy     │
-                └─────────────────────────────┘
+```text
+Input post
+    │
+    ├──► Target detector ──────────────┐
+    │                                  │
+    ├──► Criticism-direction detector ─┤
+    │                                  │
+    └──► BanglishBERT encoder           │
+              │                        │
+              └──► 10 saved category   │
+                   and severity head   │
+                   pairs               │
+                        │              │
+                        ▼              │
+                 Aggregated scores     │
+                 + class-prior shift   │
+                 + rule overrides ◄────┘
+                        │
+                        ▼
+                YAML policy engine
+                        │
+                        ├──► Advisory action and reason
+                        └──► Optional rule-based rewrite
 ```
 
-The encoder gives a soft judgment. The lexicons fix the systematic mistakes the encoder makes on rule-shaped cues ("I heard…", "you are useless", "I need help"). The policy decides what humans should do about the judgment. The API exposes all of it.
+**Training and runtime use different encoder arrangements.** The reported v16 cross-validation evaluates full fine-tuned checkpoints. The deployed pipeline loads one **public pretrained BanglishBERT encoder** and the task-head parameters from ten saved checkpoint files. It does not load the ten fine-tuned encoders for runtime inference. Therefore, the cross-validation accuracy below is **not** a direct accuracy measurement of the deployed assembly.
+
+The local FastAPI wrapper exposes the pipeline. There is no direct Facebook or other social-media platform integration, automatic enforcement, persistent moderation database, or web-based moderator dashboard.
 
 ---
 
@@ -149,62 +101,65 @@ The encoder gives a soft judgment. The lexicons fix the systematic mistakes the 
 
 ### 1. Prerequisites
 
-- Python **3.11+**
-- Windows / macOS / Linux
-- ~5 GB disk for the base Hugging Face encoder (`csebuetnlp/banglishbert`) + 10-checkpoint ensemble (optional; rule-only unit tests run offline with ~0 MB extra)
-- CPU is fine (CUDA optional, ~10× speedup at inference)
+- A Python environment compatible with [`requirements.txt`](requirements.txt)
+- The public `csebuetnlp/banglishbert` model for neural inference
+- Ten deployed checkpoint files for full neural inference
+- Sufficient storage and memory for the model files
+
+Some dependencies in `requirements.txt` have exact versions; others specify minimum versions. It is therefore not a fully locked environment.
 
 ### 2. Install
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/MdMahfuzBhuiyan/University-Social-Media-Safeguard-System.git
 cd University-Social-Media-Safeguard-System
 
-# Create and activate a venv
-python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# Linux / macOS
+python3 -m venv .venv
+
+# Linux/macOS
 source .venv/bin/activate
 
-# Pin exact versions used to produce the v16 model
-pip install -r requirements.txt
+# Windows PowerShell
+# .venv\Scripts\Activate.ps1
+
+python3 -m pip install -r requirements.txt
 ```
 
-### 3. Download checkpoints (or run rule-only offline)
+### 3. Check the model files
 
-Because `models/banglishbert_v12/*.bin` checkpoint binaries exceed GitHub's 100 MB per-file limit, `.gitignore` excludes `*.bin` files. After cloning from GitHub, fetch the 10 ensemble heads (`heads_f{0..4}_s{0,1}.bin`, ~4.2 GB total) from your hosted checkpoint release or Hugging Face repo:
+The large `.bin` files are ignored by Git and are **not included in a normal clone**.
 
 ```bash
-# Check local checkpoint presence
 python3 scripts/download_checkpoints.py --verify
-
-# Download from Hugging Face Hub (recommended) or GitHub Releases
-python3 scripts/download_checkpoints.py --hf-repo <user>/<repo>
-# or:
-python3 scripts/download_checkpoints.py --release-base-url https://github.com/<user>/<repo>/releases/download/v16
 ```
 
-*(Or train them from scratch using `make train && make deploy` with the committed `configs/train_v16.yaml` and `data/processed/corpus_v17.parquet`.)*
-
-### 4. Verify everything works
+If you host the ten files in a Hugging Face model repository or as release assets, the repository includes a downloader:
 
 ```bash
-# 1. Inspect stored CV metrics and run offline rule tests
-python3 -m src.show_results
-python3 -m tests.test_criticism
-python3 -m tests.test_defamation_multilingual
+python3 scripts/download_checkpoints.py --hf-repo YOUR_ORG/YOUR_MODEL_REPO
 
-# 2. Run the full neural + policy test suites (requires checkpoints + HF encoder)
+# Or:
+python3 scripts/download_checkpoints.py \
+  --release-base-url YOUR_RELEASE_ASSET_URL
+```
+
+This README does not claim that a verified public download URL for these project checkpoints is currently available.
+
+The deployment directory is `models/banglishbert_v12/`. Its name is historical. The ten `heads_f*_s*.bin` files are copies of v16 checkpoint files; at runtime, the pipeline reads their **task-head parameters** and loads one shared public encoder separately.
+
+### 4. Run the available checks
+
+```bash
+# Rule-only functional checks; no neural model load
+python3 -m tests.test_criticism
+
+# Full pipeline checks; requires model files and the public encoder
 python3 -m tests.test_criticism --full
 python3 -m tests.test_stress
 
-# 3. (Optional) Boot the API
-make api
-# then open http://127.0.0.1:8000/docs
+# Additional multilingual regression cases
+python3 -m tests.test_defamation_multilingual
 ```
-
-If `python3 -m tests.test_criticism` passes 21/21 unit tests and `python3 -m tests.test_stress` passes 72/72 action checks, the install is healthy.
 
 ---
 
@@ -215,371 +170,338 @@ If `python3 -m tests.test_criticism` passes 21/21 unit tests and `python3 -m tes
 ```python
 from src.criticism.pipeline import get_pipeline
 
-p = get_pipeline()                  # loads model once, reuses it
-result = p.analyze("VC ta taka churi koreche")
+pipeline = get_pipeline()
+result = pipeline.analyze("Canteen er khabarer quality bhalo na")
 print(result.to_dict())
 ```
 
-The pipeline is **stateful but thread-safe** — call `get_pipeline()` once and share it. Re-calling it returns the same instance.
+`get_pipeline()` caches one pipeline instance within the process. The repository does not establish that sharing this instance across concurrent threads is safe for production.
 
-### B. As an HTTP service
-
-```bash
-# start the server
-uvicorn src.api.app:app --host 0.0.0.0 --port 8000
-```
+### B. As a command-line application
 
 ```bash
-# classify a single post
-curl -X POST http://127.0.0.1:8000/classify \
-     -H "Content-Type: application/json" \
-     -d '{"text": "Class er pore library te jabo."}'
-
-# batch up to 200 posts
-curl -X POST http://127.0.0.1:8000/batch \
-     -H "Content-Type: application/json" \
-     -d '{"texts": ["post 1...", "post 2..."]}'
-
-# inspect the loaded policy
-curl http://127.0.0.1:8000/policy
-```
-
-Interactive Swagger UI lives at `/docs` once the server is up.
-
-### C. From the command line
-
-```bash
-# interactive CLI REPL
 python3 -m src.criticism.interactive
-
-# print CV results, run suites, and score 9 representative posts
-python3 -m src.show_results
-
-# run 5-fold classical TF-IDF baselines (saves results/classical_baselines_cv.csv)
-make baseline
 ```
 
-### D. As a headless batch scorer
+### C. As a local HTTP service
+
+```bash
+uvicorn src.api.app:app --host 127.0.0.1 --port 8000
+```
+
+Then open `http://127.0.0.1:8000/docs` for the interactive API documentation.
+
+```bash
+curl -X POST http://127.0.0.1:8000/classify \
+  -H 'Content-Type: application/json' \
+  -d '{"text":"Canteen er khabarer quality bhalo na"}'
+```
+
+The `/classify` request accepts 1–2,000 characters. `/batch` accepts up to 200 texts. The inference tokenizer truncates each text to **96 tokens**. The command-line interface does not enforce a 200-character limit.
+
+### D. As a batch scorer in Python
 
 ```python
 import json
 from src.criticism.pipeline import get_pipeline
 
-p = get_pipeline()
-with open("posts.jsonl") as f:
-    for line in f:
-        post = json.loads(line)["text"]
-        print(json.dumps(p.analyze(post).to_dict(), ensure_ascii=False))
+pipeline = get_pipeline()
+
+with open("posts.jsonl", encoding="utf-8") as source:
+    for line in source:
+        text = json.loads(line)["text"]
+        result = pipeline.analyze(text)
+        print(json.dumps(result.to_dict(), ensure_ascii=False))
 ```
 
 ---
 
 ## Results
 
-### v16 (5-class, cleaned labels) — current production model
+### v16 five-class cross-validation
 
-**Cross-validation: 5-fold × 2-seed = 10 ensemble heads**
+The evaluated corpus contains **5,146 records** with mixed provenance. The saved v16 results are from **five stratified folds with two training seeds per fold**. Each fold value is the mean of its two checkpoint results.
 
-| Fold | Category acc | Severity acc |
+| Fold | Category accuracy | Binary severity accuracy |
 |---:|---:|---:|
-| 0 | 91.94 % | 91.41 % |
-| 1 | 92.91 % | 91.16 % |
-| 2 | 91.93 % | 89.07 % |
-| 3 | 91.25 % | 91.21 % |
-| 4 | 93.34 % | 91.69 % |
-| **Mean** | **92.28 %** | **90.91 %** |
+| 0 | 91.94% | 91.41% |
+| 1 | 92.91% | 91.16% |
+| 2 | 91.93% | 89.07% |
+| 3 | 91.25% | 91.21% |
+| 4 | 93.34% | 91.69% |
+| **Mean** | **92.28%** | **90.91%** |
 
-**Unseen real-source holdout ($n = 182$ real-world posts, excluded from training/CV)**
+Source: [`results/encoder_v16_cv.csv`](results/encoder_v16_cv.csv) and [`reports/v16_cv.md`](reports/v16_cv.md).
 
-| Task | Correct | Total | Accuracy | Weighted F1 | Macro F1 |
-|---|---:|---:|---:|---:|---:|
-| Category classification | 156 | 182 | **85.71 %** (86 %) | 0.86 | 0.67 |
-| Severity classification | 147 | 182 | **80.77 %** (81 %) | 0.81 | 0.80 |
+Checkpoint validation classifies severity with a **positive logit**, equivalent to a sigmoid probability **greater than 0.50**. The deployed pipeline instead averages its severity-head probabilities and uses **0.60**, a setting inherited from an earlier v12 holdout calibration. The 90.91% CV result is **not** a runtime accuracy result measured at 0.60.
 
-**Per-class accuracy on the in-corpus re-evaluation (`corpus_v16.parquet`, 5,146 rows)**
+### Retrospective raw-source holdout
 
-| Class | Accuracy |
-|---|---:|
-| Benign | 93.5 % |
-| Constructive_Criticism | 98.4 % |
-| Defamation_Risk | 99.9 % |
-| Harmful_Criticism_or_Abuse | 97.3 % |
-| Rumor_Misinfo | 97.9 % |
-| **Overall** | **97.6 %** |
+A separate experiment excluded **182 raw-source comments** from training and used a different **frozen-encoder** setup.
 
-**Deterministic Policy & Rule Verification**
+| Task | Correct | Total | Accuracy |
+|---|---:|---:|---:|
+| Category classification | 89 | 182 | **48.90%** |
+| Binary severity classification | 111 | 182 | **60.99%** |
 
-- 21 / 21 unit tests pass (`python -m tests.test_criticism --full`, or rule-only without `--full`)
-- 72 / 72 stress-test cases pass (**policy-action consistency** 100 % on hand-curated cases; distinct from statistical generalization)
-- 9 / 9 live demo cases (one category, one action each) pass full-match
-- Latency ≈ 160–200 ms per post on CPU with the 10-head ensemble
+The labels were inherited from the prepared corpus rather than independently re-annotated. This is an internal retrospective holdout, **not** a newly collected external test dataset. Its model setup also differs from v16 checkpoint cross-validation, so the gap between these figures cannot be attributed to one cause.
 
-### Phase I model comparison
+### Other results that have different scopes
 
-| Model | cat_acc | sev_acc (t=0.5) | sev_F1 | sev_QWK |
-|---|---:|---:|---:|---:|
-| v11 (3-fold × 3 seeds) | 86.5 % | 82.4 % | 0.721 | 0.455 |
-| v12 (5-fold × 3 seeds) | 86.5 % | 81.1 % | 0.692 | 0.401 |
-| v12 (5-fold, t = 0.60) | 86.5 % | 85.1 % | 0.776 | 0.557 |
-| **v16 (5-fold × 2 seeds)** | **97.6 %** | **—** | **—** | **—** |
+- A **97.6%** category score appears in the historical v15-versus-v16 comparison. It is a **same-text re-evaluation** using the earlier-label `corpus_v16.parquet`, not unseen-post accuracy.
+- TF-IDF + Logistic Regression reached **85.74%** mean category accuracy and TF-IDF + LinearSVC reached **87.52%** in the saved five-fold classical baseline results on the 5,146-row corpus.
+- There is no archived, same-split five-class result for a single-task BanglishBERT model or XLM-RoBERTa. This README makes no numerical superiority claim over either transformer baseline.
+- The project summary reports approximately **160 ms per post on CPU**. A reproducible component-level timing record and latency distribution are not retained.
 
-The v16 jump is driven by (a) the cleaned 5-class label space (`v15_corpus_v16.md`) and (b) the addition of a soft class-prior shift to compensate for the under-trained category head.
+### Functional and moderation-action checks
 
-> Full per-fold notes and decision log live in `reports/`. See `reports/v16_cv.md`, `reports/v15_label_cleanup.md`, `reports/v15_vs_v16_comparison.md`.
+- **21/21** hand-curated functional cases passed in the reported full-pipeline check.
+- **72/72** hand-curated stress cases matched the expected **moderation action**.
+
+The 72/72 pass rate measures expected actions on selected cases. It is **not** category accuracy, severity accuracy, or evidence of perfect generalization to new real-world posts.
 
 ---
 
 ## Repository layout
 
-```
+```text
 .
-├── requirements.txt                    # pinned dependencies used for v16 + FastAPI
-├── Makefile                            # env / baseline / train / deploy / test / api targets
-│
+├── README.md
+├── requirements.txt
+├── Makefile
 ├── configs/
-│   ├── policy.yaml                     # 6-action moderation policy (YAML)
-│   └── train_v16.yaml                  # reproducible training, inference, and path config
-│
+│   ├── policy.yaml
+│   └── train_v16.yaml
 ├── data/
-│   ├── raw/                            # dataset.csv (never modified)
-│   └── processed/                      # tracked reproducible corpora: corpus_v17.parquet,
-│                                       # synthetic_v7.parquet, processed.csv
+│   ├── raw/
+│   │   └── dataset.csv
+│   └── processed/
+│       ├── corpus_v17.parquet
+│       ├── synthetic_v7.parquet
+│       └── processed.csv
 ├── models/
-│   └── banglishbert_v12/               # deployed 10-head ensemble + tokenizer
-│       ├── heads_f{0..4}_s{0,1}.bin   # 10 trained checkpoints (~4.2 GB, gitignored)
-│       ├── cat2id.json                 # tracked 5-class label map
-│       ├── tokenizer.json              # tracked BanglishBERT tokenizer
-│       └── tokenizer_config.json       # tracked tokenizer config
-│
+│   └── banglishbert_v12/
+│       ├── cat2id.json
+│       ├── tokenizer.json
+│       ├── tokenizer_config.json
+│       └── heads_f*_s*.bin          # large files; ignored by Git
 ├── scripts/
-│   └── download_checkpoints.py         # verify or download *.bin checkpoints (HF / HTTP)
-│
+│   └── download_checkpoints.py
 ├── src/
-│   ├── criticism/                      # thesis core hybrid module
-│   │   ├── pipeline.py                 # CriticismPipeline class (entry point)
-│   │   ├── target.py                   # target-entity detector (lexicon)
-│   │   ├── direction.py                # constructive/destructive/sarcastic detector
-│   │   ├── policy.py                   # policy-engine loader + decision logic
-│   │   ├── rewriter.py                 # rule-based civil rewrite
-│   │   ├── lexicons.py                 # shared Bangla / Banglish keyword lists
-│   │   └── interactive.py              # CLI REPL
 │   ├── api/
-│   │   └── app.py                      # FastAPI service
-│   ├── data/
-│   │   ├── env_report.py               # environment & package audit
-│   │   └── build_synthetic_v7.py       # synthetic v7 corpus generator
+│   │   └── app.py
+│   ├── criticism/
+│   │   ├── direction.py
+│   │   ├── interactive.py
+│   │   ├── lexicons.py
+│   │   ├── pipeline.py
+│   │   ├── policy.py
+│   │   ├── rewriter.py
+│   │   └── target.py
 │   ├── models/
-│   │   ├── run_baselines.py            # 5-fold TF-IDF + LR / LinearSVC baselines
-│   │   ├── train_encoder_v16.py        # YAML-configured 5-fold × 2-seed training
-│   │   └── deploy_v16.py               # copy head_f*_s*.bin -> deployed heads_f*_s*.bin
-│   └── show_results.py                 # terminal-friendly results & demo runner
-│
+│   │   ├── deploy_v16.py
+│   │   ├── generate_synthetic_v7.py
+│   │   ├── run_baselines.py
+│   │   └── train_encoder_v16.py
+│   └── show_results.py
 ├── tests/
-│   ├── test_criticism.py               # 21 unit tests (rule + full pipeline)
-│   ├── test_defamation_multilingual.py # 28 multilingual defamation & safeguard tests
-│   └── test_stress.py                  # 72 stress tests across all classes
-│
+│   ├── test_criticism.py
+│   ├── test_defamation_multilingual.py
+│   └── test_stress.py
 ├── results/
-│   ├── encoder_v16_cv.csv              # tracked 5-fold × 2-seed v16 CV metrics
-│   ├── classical_baselines_cv.csv      # tracked 5-fold TF-IDF baseline CV metrics
-│   └── phase_i_comparison.csv          # v11 vs v12 vs v16 progression
-│
-└── reports/                            # markdown / PDF technical & defence reports
+│   ├── classical_baselines_cv.csv
+│   ├── encoder_v16_cv.csv
+│   └── phase_i_comparison.csv
+└── reports/
+    ├── v15_vs_v16_comparison.md
+    ├── v16_cv.md
+    ├── v16_label_cleanup.md
+    └── ...
 ```
+
+The diagram shows the main files, not every file in the repository. The `models/banglishbert_v12/*.bin` files exist in a configured local environment but are excluded from Git by `.gitignore`.
 
 ---
 
-## Reproducible pipeline & configurations
+## Data pipeline
 
-All training, calibration, and baseline parameters are centralized in `configs/train_v16.yaml`:
+The project's initial collection contained **2,000** university-related social-media entries. The evaluated 5,146-record corpus contains:
 
-```
-make env             # print Python / PyTorch / Transformers / GPU environment report
-make synthetic       # regenerate data/processed/synthetic_v7.parquet
-make baseline        # 5-fold CV for TF-IDF + LogisticRegression and TF-IDF + LinearSVC
-make train           # 5-fold × 2-seed BanglishBERT v16 training (--config configs/train_v16.yaml)
-make deploy          # copy checkpoints to models/banglishbert_v12/heads_f*_s*.bin + cat2id.json
-make verify-models   # verify presence/size of all 10 deployed checkpoint files
-```
+| Subset | Records | Share | Interpretation |
+|---|---:|---:|---|
+| Raw texts retained from the initial collection | 1,358 | 26.4% | Collected text after cleaning and deduplication |
+| Earlier curated or template-based records | 2,813 | 54.7% | Added during earlier preparation and augmentation |
+| Reproducible v7 synthetic records | 975 | 18.9% | Generated from linguistic templates |
+| **Total** | **5,146** | **100.0%** | Mixed-provenance evaluated corpus |
 
-Highlights:
+The 975 reproducible v7 records consist of **417 Rumor or Misinformation** and **558 Defamation Risk** examples. The final five-class counts are:
 
-- **Header-less source CSV** (`data/raw/dataset.csv`) is read with `header=None, names=[text, language, category, severity]`.
-- **~54 % of raw rows are exact or near-duplicates** carrying conflicting labels; deduplication and 5-fold stratified splitting (`seed=42`) prevent text leakage across folds.
-- **Reproducible benchmark data (`data/processed/corpus_v17.parquet`) and CSV outputs (`results/*.csv`)** are explicitly whitelisted in `.gitignore` so baselines and training can be reproduced directly after `git clone`.
+| Category | Records | Share |
+|---|---:|---:|
+| Harmful Criticism or Abuse | 1,279 | 24.85% |
+| Constructive Criticism | 1,172 | 22.78% |
+| Rumor or Misinformation | 1,070 | 20.79% |
+| Defamation Risk | 925 | 17.98% |
+| Benign | 700 | 13.60% |
+| **Total** | **5,146** | **100.00%** |
+
+The raw `data/raw/dataset.csv` is headerless. Read it with the column names `text`, `language`, `category`, and `severity`.
+
+The original severity annotations have three groups: **Acceptable (0)**, **Mild (1)**, and **Harmful (2 or higher)**. Binary model training combines Acceptable and Mild into **Non-harmful (0)** and maps Harmful to **1**.
+
+`src/models/generate_synthetic_v7.py` regenerates only the v7 synthetic subset. A standalone script that reconstructs the exact 5,146-row `corpus_v17.parquet` snapshot from every earlier source file is **not retained**. The tracked corpus and saved result CSVs support further analysis, but the original data preparation is not fully reproducible from a single command.
 
 ---
 
-## Model training & GitHub weight hosting
+## Model training
 
-The v16 ensemble uses `csebuetnlp/banglishbert` with two task heads:
-
-- **Category head**: 5-way softmax over the cleaned label space.
-- **Severity head**: sigmoid over `[CLS] ⊕ cat_logits` (conditioned on category).
-
-Training hyperparameters are loaded from `configs/train_v16.yaml` (`seed=42`, `n_folds=5`, `n_seeds=2`, `epochs=6`, `batch_size=16`, `eval_batch_size=32`, `learning_rate=2.0e-5`, `weight_decay=0.01`, `warmup_ratio=0.10`, `max_length=96`, `dropout=0.2`):
+The v16 experiment uses `csebuetnlp/banglishbert` with a five-class category head and a binary severity head. Its settings are in [`configs/train_v16.yaml`](configs/train_v16.yaml): five folds, two training seeds per fold, six epochs, batch size 16, maximum input length 96 tokens, and a learning rate of `2e-5`.
 
 ```bash
+# Generate only the reproducible v7 synthetic subset
+python3 -m src.models.generate_synthetic_v7
+
+# Run the classical baselines
+python3 -m src.models.run_baselines --config configs/train_v16.yaml
+
+# Train v16 on the available corpus snapshot
 python3 -m src.models.train_encoder_v16 --config configs/train_v16.yaml
+
+# Copy checkpoint files to the inference directory
 python3 -m src.models.deploy_v16 --config configs/train_v16.yaml
 ```
 
-> Note: FastAPI dependencies (`fastapi`, `uvicorn`) are included in `requirements.txt`. Running the full neural pipeline downloads `csebuetnlp/banglishbert` from Hugging Face Hub on first run; rule-only unit tests (`python3 -m tests.test_criticism`) run offline without downloading weights.
+Training creates large checkpoint files that Git ignores. The deployment step copies ten checkpoint files to `models/banglishbert_v12/`. The runtime reads their task-head parameters and uses one shared public pretrained encoder.
 
-Training outputs:
-
-- `models/banglishbert_v16/head_f{fold}_s{seed}.bin` — raw per-fold checkpoints written by training
-- `models/banglishbert_v12/heads_f{fold}_s{seed}.bin` — deployed 10-checkpoint ensemble used by `src/criticism/pipeline.py`
-- `models/banglishbert_v12/cat2id.json` — label map
-- `results/encoder_v16_cv.csv` — per-fold accuracies
-- `reports/v16_cv.md` — Markdown training summary
-
-A `cat_prior_shift` of `log(1/p)^0.20` (`prior_alpha: 0.20`, `sev_threshold: 0.60` in `configs/train_v16.yaml`) is applied at inference.
-
-### Publishing to GitHub without exceeding size limits
-
-Locally, `models/banglishbert_v12/*.bin` consumes **~8.3 GB** (`10 × ~420 MB` ensemble checkpoints `heads_f{0..4}_s{0,1}.bin` = ~4.2 GB, plus a redundant 4.1 GB `heads.bin` archive), which cannot be pushed directly to GitHub (100 MB per-file limit).
-
-1. **Push lightweight code, configs, data, and results to GitHub** (`.gitignore` excludes `*.bin`, `*.pt`, `*.safetensors` automatically):
-   ```bash
-   git add .
-   git commit -m "Add reproducible configs, training/baseline scripts, and documentation"
-   git push -u origin main
-   ```
-2. **Host only the 10 active `heads_f{0..4}_s{0,1}.bin` checkpoints (~4.2 GB)** externally (skip `heads.bin`):
-   - **Option A — Hugging Face Hub (recommended):**
-     ```bash
-     hf repo create <your-username>/banglishbert-safeguard-v16 --type model
-     hf upload <your-username>/banglishbert-safeguard-v16 models/banglishbert_v12 \
-       --include "heads_f*.bin" --include "cat2id.json" --include "tokenizer*.json"
-     ```
-   - **Option B — GitHub Releases:** Upload the 10 `heads_f*_s*.bin` files as individual release assets (~420 MB each; well under GitHub Releases' 2 GB per-asset limit) under tag `v16`.
-
-3. **Collaborators restore weights after cloning** via:
-   ```bash
-   python3 scripts/download_checkpoints.py --hf-repo <your-username>/banglishbert-safeguard-v16
-   ```
+The current Makefile's `env` and `synthetic` targets point to `src.data` modules that are not present in this repository. Use the direct v7 command above. The `baseline`, `train`, `deploy`, `test`, `test-full`, and `api` targets point to existing modules.
 
 ---
 
 ## Testing
 
-Two test suites cover the system:
-
 ```bash
-# 21 unit tests: hand-curated cases from the thesis brief + dataset
-python -m tests.test_criticism            # rule-only, no model load
-python -m tests.test_criticism --full     # also runs the full pipeline
+# Functional cases without loading the neural model
+python3 -m tests.test_criticism
 
-# 72 stress tests: 60+ posts across Banglish, Bangla, English, code-mixed,
-# sarcasm, rumor, defamation, capability insults, and edge cases
-python -m tests.test_stress
+# Functional cases with the complete pipeline
+python3 -m tests.test_criticism --full
+
+# Hand-curated moderation-action stress cases
+python3 -m tests.test_stress
+
+# Additional multilingual regression cases
+python3 -m tests.test_defamation_multilingual
 ```
 
-The pass criterion for the stress suite is that the **action** is correct. Category and direction are reported but a mismatch still passes when the action is right and the (cat, sev) pair is reasonable.
+The stress-test pass criterion is the **expected moderation action**. An intermediate category prediction may differ while the action still matches. These tests are separate from the five-fold category and severity evaluation.
 
 ---
 
 ## API reference
 
-All endpoints return JSON. The model is loaded once at startup.
+The local FastAPI wrapper is in [`src/api/app.py`](src/api/app.py). It loads the pipeline for requests.
 
-| Method | Path | Body | Returns |
-|---|---|---|---|
-| `GET`  | `/health`    | — | `{status, model_id, policy_id, device}` |
-| `GET`  | `/actions`   | — | list of all valid action strings |
-| `GET`  | `/policy`    | — | full policy rules as JSON |
-| `POST` | `/classify`  | `{"text": str, "include_rewrite": bool}` | one `PipelineResponse` |
-| `POST` | `/batch`     | `{"texts": [str, ...]}` (max 200) | list of `PipelineResponse` |
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/health` | Service, model, policy, and device status |
+| `GET` | `/actions` | Available action names |
+| `GET` | `/policy` | Loaded policy rules |
+| `POST` | `/classify` | Classify one text |
+| `POST` | `/batch` | Classify up to 200 texts |
 
-Open `http://127.0.0.1:8000/docs` after `uvicorn` is up for the interactive Swagger UI.
+Example:
+
+```bash
+uvicorn src.api.app:app --host 127.0.0.1 --port 8000
+
+curl -X POST http://127.0.0.1:8000/classify \
+  -H 'Content-Type: application/json' \
+  -d '{"text":"Class er pore library te jabo."}'
+```
+
+`POST /classify` accepts a nonempty `text` of at most 2,000 characters and an optional `include_rewrite` flag. The batch endpoint accepts 1–200 nonempty texts. The model still truncates each text to 96 tokens.
+
+The local API wrapper has not been established as a secure production moderation service. It has no built-in moderator authentication or platform enforcement.
 
 ---
 
 ## Policy engine
 
-`configs/policy.yaml` is a flat list of `when` → `action` rules, evaluated top-to-bottom, first match wins. The rule shape is:
+[`configs/policy.yaml`](configs/policy.yaml) stores ordered `when` → `action` rules. The first matching rule determines the **recommendation** and its reason.
 
 ```yaml
 - when:
-    category: Constructive_Criticism   # or "any"
-    severity_le: 2                     # numeric comparison
-    target: service                    # person | institution | service | none | any
-    criticism_direction: constructive  # optional
+    category: Constructive_Criticism
+    target: service
   action: allow
   reason: "Constructive feedback on a service; freedom of expression."
 ```
 
-Defaults follow the thesis brief:
-
-- Constructive criticism of a service → `allow`
-- Constructive criticism of a person → `suggest_rewrite` (the line between criticism and attack)
-- Destructive criticism of a person → **`escalate` always** (freedom-of-expression guards do not apply to personal attacks)
-- Destructive criticism of an institution → `hold_for_review`
-- `Defamation_Risk` with severity ≥ 2 → `escalate`
-- `Rumor_Misinfo` → `reduce_visibility` or `hold_for_review`
-- `Harmful_Criticism_or_Abuse` → `escalate` (must come before the destructive+target fallback)
-- High severity (≥ 4) of anything → `escalate`
-- Default → `allow`
-
-Editing the policy is a config change, not a code change. `python -m src.show_results` will pick up the new policy on the next pipeline load.
+The actual result can depend on category, binary severity, target, criticism direction, and rule-based overrides. Do not assume that a category always maps to one fixed action. Editing the policy can change recommendations without retraining the classifier; changes should be tested before use.
 
 ---
 
-## Limitations & known issues
+## Limitations and known issues
 
-- **English-only posts** are rare in the training corpus (≈ 2 % after dedup) and metrics for them have higher variance. Report per-language accuracy before relying on the model for English-only moderation.
-- **Emoji + heavy code-mixing** posts above ~128 tokens are truncated at inference. Mean post length is 76 chars, so this is rare in practice, but a real feed should chunk long posts first.
-- **Class-prior shift** is a hack to make a small-data head usable. With more data, the shift should be re-tuned or removed.
-- **The cat head is softmax-then-prior**, not Bayesian. It does not return calibrated probabilities. Use `category_confidence` as a *ranking* signal, not a probability.
-- **Two thresholds only**: `sev_threshold = 0.60` is hard-coded. Sweep it on a held-out set when more labeled data is available.
-- **The policy engine has no explainability beyond `action_reason`** — the matched rule. For a moderator audit trail, log the rule ID too (small change in `policy.py`).
-- **No multi-turn context.** Each post is classified in isolation. Threads, replies, and quote-posts are not modeled.
+- The evaluated corpus mixes collected raw text with curated, template-based, and synthetic records. Its cross-validation accuracy does not estimate accuracy on newly collected real posts.
+- The separate 182-post raw-source holdout reported lower performance and used a different frozen-encoder setup.
+- The saved full-checkpoint CV scores do not directly evaluate the deployed public-encoder-plus-heads assembly.
+- Sarcasm, short or ambiguous text, inconsistent Banglish spelling, and missing conversation context can cause errors.
+- Some classes rely heavily on curated or synthetic examples. Formal inter-annotator agreement was not measured.
+- A 96-token limit can discard later parts of longer posts.
+- `category_confidence` should not be treated as a calibrated probability.
+- The runtime severity threshold is 0.60; v16 checkpoint CV used a 0.50-equivalent cut-off.
+- The project does not verify factual allegations or determine legal liability.
+- The local API has no built-in production authentication, moderation dashboard, or direct social-media integration.
+- There is no archived same-split single-task BanglishBERT or XLM-RoBERTa result. The contribution of each model component cannot be inferred from an unrun comparison.
 
 ---
 
 ## Roadmap
 
-| Phase | Goal | Status |
-|---|---|---|
-| 1 | Category + severity classifier with 5-class cleaned labels | **done** (v16, 97.6 % per-class) |
-| 1b | Constructive-vs-destructive criticism module | **done** (this repo) |
-| 2 | Reputation-risk score across a user/post history | next |
-| 2 | Moderator dashboard with review queues | next |
-| 2 | Real-time stream consumer + alerts | next |
-| 3 | Human-in-the-loop active-learning relabeling of disagreements | planned |
-| 3 | Multi-lingual extension (Hindi, Urdu code-mix) | stretch |
+| Goal | Status |
+|---|---|
+| Five-class category and binary severity prototype | Implemented |
+| Target and criticism-direction detectors | Implemented |
+| Advisory YAML policy and optional rule-based rewrite | Implemented |
+| Independently collected, newly annotated real-world test set | Future work |
+| Controlled single-task BanglishBERT and XLM-RoBERTa baselines | Future work |
+| Authenticated moderator dashboard and review workflow | Future work |
+| Direct platform integration | Future work |
+| Broader context and longer-post handling | Future work |
+
+“Implemented” describes available code. It does not imply production deployment or independently verified real-world accuracy.
 
 ---
 
 ## Thesis context
 
-- **Title:** *AI-Powered Reputation-Aware Moderation System for University Digital Communities*
-- **Phase-1 brief:** `PRD.md` (the source of truth for label scheme, success criteria, and the analysis order)
-- **Original brief (PDF/DOCX):** `university_social_media_safeguard_thesis_brief-1.docx`
-- **Final report:** `reports/FINAL_REPORT.md`
-- **Per-phase reports:** `reports/v15_*.md`, `reports/v16_*.md`
+- **Project title:** *University Social Media Safeguard System*
+- **Degree:** B.Sc. in Computer Science and Engineering
+- **Institution:** University of Asia Pacific
+- **Authors:** Mazida Hakim Anisha, Md. Mahfuz Bhuiyan, and Sathi Rani Das
+- **Date:** December 2026
 
-All headline numbers in this README come from `results/encoder_v16_cv.csv` (5-fold × 2-seed) and the unit + stress test suites. The terminal-friendly summary is at `python -m src.show_results`.
+The LaTeX final report is the reference for the project's scope, evaluations, and limitations. Some older files in `reports/` document historical experiments with different datasets or model settings; their scores should not be compared as if they came from one common test.
 
 ---
 
 ## Citation
 
-If you use this work in academic research, please cite the thesis:
+If you cite the project, use the actual thesis details:
 
 ```bibtex
-@thesis{mahfuz2026safeguard,
-  title  = {AI-Powered Reputation-Aware Moderation System for University Digital Communities},
-  author = {Mahfuz, <Your Name>},
+@thesis{anisha2026universitysafeguard,
+  title  = {University Social Media Safeguard System},
+  author = {Anisha, Mazida Hakim and Bhuiyan, Md. Mahfuz and Das, Sathi Rani},
   year   = {2026},
-  school = {<Your University>},
-  type   = {{B.Sc./M.Sc.} Thesis, Department of <Your Department>}
+  school = {University of Asia Pacific},
+  type   = {B.Sc. Thesis, Department of Computer Science and Engineering}
 }
 ```
 
 ---
 
-## License
+## License and reuse
 
-This repository is released for **academic use** as part of the cited thesis. The underlying `csebuetnlp/banglishbert` model is governed by its own license on the Hugging Face Hub. Please consult both before any non-academic reuse.
+This repository does not currently contain a `LICENSE` file. Do not assume that the code, dataset, or model weights have an open-source license based on this README. The public BanglishBERT model and collected social-media content may have separate usage conditions.
